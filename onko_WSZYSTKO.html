@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>ONKOLOGIA — Pełne kompendium egzaminacyjne (wszystkie pliki)</title>
+<style>
+
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--text:#e8e8ec;--muted:#9aa1ac;
+--accent:#7cc4ff;--green:#5fd88f;--yellow:#f2c94c;--red:#ff6b6b;--purple:#c99cff;--border:#2b303a;}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0;line-height:1.55;}
+.wrap{display:flex;max-width:1600px;margin:0 auto;}
+nav{width:300px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--border);padding:14px;flex-shrink:0;}
+nav h3{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 6px;}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:5px 6px;border-radius:4px;}
+nav a:hover{background:var(--panel2);color:var(--accent);}
+main{flex:1;padding:26px 40px;max-width:1150px;min-width:0;}
+h1{color:var(--accent);border-bottom:2px solid var(--border);padding-bottom:10px;}
+h2{color:var(--green);margin-top:44px;border-left:4px solid var(--green);padding-left:10px;}
+h3{color:var(--purple);margin-top:22px;}
+.section{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:18px;}
+.q{background:var(--panel2);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:10px 0;cursor:pointer;}
+.q .head{font-weight:600;color:var(--text);}
+.q .ans{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:var(--muted);}
+.q.open .ans{display:block;}
+.correct{color:var(--green);font-weight:700;}
+.trap{color:var(--yellow);}
+.note{background:#241d10;border:1px solid var(--yellow);border-radius:6px;padding:8px 12px;margin:8px 0;color:var(--yellow);font-size:14px;}
+.danger{background:#2a1515;border:1px solid var(--red);border-radius:6px;padding:8px 12px;margin:8px 0;color:#ffb3b3;font-size:14px;}
+.scheme{background:#101820;border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;font-family:monospace;font-size:13px;color:#9be29b;white-space:pre;overflow-x:auto;}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--accent);}
+tr:nth-child(even){background:var(--panel2);}
+.tag{display:inline-block;background:var(--panel2);color:var(--accent);border-radius:4px;padding:1px 8px;font-size:11px;margin-left:6px;}
+.drug{color:var(--yellow);font-weight:600;}
+.target,.gene,.stage,.name{color:var(--purple);}
+.ae,.tox{color:var(--red);font-weight:600;}
+.dur{color:var(--yellow);font-weight:700;}
+.filepart{margin-bottom:10px;}
+.filetitle{font-size:22px;color:var(--accent);font-weight:700;margin:40px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--accent);}
+.sep{border:none;border-top:2px dashed var(--border);margin:50px 0;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:#333;border-radius:4px;}
+
+</style>
+</head>
+<body>
+<script>
+function toggleQ(el){ el.classList.toggle('open'); }
+</script>
+<div class="wrap">
+<nav>
+<h3>Spis wszystkich plików</h3>
+<a href="#part-kompendium">📚 Duże kompendium (wszystkie pytania z baz)</a>
+<a href="#part-leczenie">💊 Schematy leczenia wg nowotworu i stadium</a>
+<a href="#part-czas">⏱️ Czas leczenia wg skal (Gleason/FIGO/TNM)</a>
+<a href="#part-markery">🧪 Markery nowotworowe</a>
+<a href="#part-mab_krotki">💉 Leki -mab/-nib — klucz i przegląd</a>
+<a href="#part-mab_pelny">💉 Pełna lista przeciwciał monoklonalnych</a>
+<a href="#part-chemia">🧪 Pełna lista chemioterapii klasycznej</a>
+<a href="#part-dzialania">⚡ Lek → najbardziej charakterystyczne działanie niepożądane</a>
+<a href="#part-skale">📐 Wszystkie skale i klasyfikacje</a>
+<a href="#part-zespoly">🧬 Zespoły dziedziczne i paranowotworowe</a>
+<h3>Duże kompendium — podrozdziały</h3>
+<a href="#basics">Podstawy klasyfikacji</a>
+<a href="#breast">Rak piersi</a>
+<a href="#gyn">Ginekologia onk.</a>
+<a href="#gi">Przewód pokarmowy</a>
+<a href="#lung">Płuco</a>
+<a href="#gu">Urologia onk.</a>
+<a href="#skin">Skóra/czerniak</a>
+<a href="#hn">Głowa i szyja</a>
+<a href="#cns">OUN</a>
+<a href="#heme">Hematologia/zespoły paranowotw.</a>
+<a href="#emerg">Stany nagłe</a>
+<a href="#supportive">Leczenie wspomagające/ból</a>
+<a href="#pharma">Farmakologia/toksyczność</a>
+<a href="#rt">Radioterapia</a>
+<a href="#immuno">Immunoterapia</a>
+<a href="#stats">RECIST/biostatystyka</a>
+<a href="#genetics">Genetyka</a>
+<a href="#screening">Profilaktyka</a>
+</nav>
+<main>
+<h1>🎗️ ONKOLOGIA — Pełne kompendium egzaminacyjne</h1>
+<p style="color:var(--muted)">Wszystkie dotychczas przygotowane materiały połączone w jednym pliku: duże kompendium pytań z baz, schematy leczenia, czas leczenia wg skal, markery, leki (-mab i chemia klasyczna), działania niepożądane, wszystkie skale/klasyfikacje oraz zespoły dziedziczne i paranowotworowe. Kliknij w lewym menu, aby przejść do dowolnej sekcji.</p>
+<hr class="sep">
+<section id="part-kompendium" class="filepart">
+<div class="filetitle">📚 Duże kompendium (wszystkie pytania z baz)</div>
+
+<h1>🎗️ ONKOLOGIA — Kompendium egzaminacyjne</h1>
+<p class="note">Materiał zebrany z baz pytań (2024/2025) + adnotacji studentów + uzupełnień własnych. Punkty oznaczone <span class="danger" style="display:inline;padding:2px 6px;">⚠</span> to miejsca sporne między studentami/wykładowcą — sprawdź samodzielnie w razie wątpliwości. Kliknij pytanie, aby rozwinąć odpowiedź.</p>
+
+<h2 id="basics">📚 Podstawy klasyfikacji nowotworów</h2>
+<div class="section">
+
+<h3>Jak w ogóle dzielimy nowotwory?</h3>
+<p>Nowotwór złośliwy opisuje się w praktyce klinicznej na kilku niezależnych "osiach". Egzamin lubi łączyć je w jednym pytaniu (np. przypadku klinicznym), więc warto rozumieć, że to <b>4 różne szufladki</b>, które nie zastępują się nawzajem:</p>
+<div class="scheme">1. TYP HISTOLOGICZNY   – z jakiej komórki/tkanki powstał nowotwór (np. gruczolakorak,
+                          rak płaskonabłonkowy, mięsak) – ustala patolog pod mikroskopem
+2. STOPIEŃ ZŁOŚLIWOŚCI – jak bardzo komórki różnią się od prawidłowych (grading, "G")
+   (GRADING)             – też patolog, na podstawie wycinka/preparatu
+3. ZAAWANSOWANIE        – jak daleko nowotwór "zaszedł" w organizmie (staging, TNM)
+   (STAGING)             – łączy badania obrazowe + operacyjne + patomorfologiczne
+4. PROFIL MOLEKULARNY   – jakie białka/mutacje/receptory ma guz (np. ER/PR/HER2,
+                          EGFR, BRAF, MSI) – decyduje o leczeniu celowanym</div>
+
+<h3>1. Typ histologiczny — "z czego" jest nowotwór</h3>
+<p>To najbardziej podstawowy podział — patolog ogląda komórki pod mikroskopem i mówi, jaki typ tkanki/nabłonka je przypomina. Najważniejsze kategorie, które przewijają się przez cały egzamin:</p>
+<table>
+<tr><th>Typ</th><th>Skąd się bierze</th><th>Przykłady</th></tr>
+<tr><td><b>Rak (carcinoma)</b></td><td>z nabłonka</td><td>gruczolakorak (adenocarcinoma – z nabłonka gruczołowego, np. jelito, żołądek, płuco, trzustka), rak płaskonabłonkowy (squamous cell carcinoma – z nabłonka płaskiego, np. skóra, przełyk, kanał odbytu, głowa i szyja, szyjka macicy)</td></tr>
+<tr><td><b>Mięsak (sarcoma)</b></td><td>z tkanki łącznej/mezenchymalnej</td><td>kości, mięśni, tłuszczu, naczyń</td></tr>
+<tr><td><b>Chłoniak (lymphoma)</b></td><td>z limfocytów</td><td>Hodgkin, non-Hodgkin</td></tr>
+<tr><td><b>Białaczka (leukemia)</b></td><td>ze szpiku/krwiotworzenia</td><td>ostra/przewlekła, mieloidalna/limfoidalna</td></tr>
+<tr><td><b>Czerniak (melanoma)</b></td><td>z melanocytów</td><td>skóra, błona naczyniowa oka, błony śluzowe</td></tr>
+<tr><td><b>Nowotwór neuroendokrynny (NET/NEC)</b></td><td>z komórek neuroendokrynnych</td><td>rakowiak, guzy trzustki wydzielające hormony</td></tr>
+<tr><td><b>Nowotwór zarodkowy (germinalny)</b></td><td>z komórek płciowych/zarodkowych</td><td>rozrodczak/seminoma, zarodczak, guz pęcherzyka żółtkowego, potworniak</td></tr>
+<tr><td><b>Glejak (glioma)</b></td><td>z komórek glejowych OUN</td><td>astrocytoma, oligodendroglioma, glejak wielopostaciowy (GBM)</td></tr>
+</table>
+<p>Dodatkowo w opisie histopatologicznym pojawia się <b>NOS</b> (not otherwise specified) — oznacza, że nie udało się/nie trzeba było dokładniej podtypować guza, np. "rak naciekający przewodu NOS" to najczęstszy podtyp raka piersi (dawniej nazywany "rak przewodowy inwazyjny").</p>
+
+<h3>2. Stopień złośliwości histologicznej — Grading (G)</h3>
+<p>Ocenia, <b>jak bardzo komórki nowotworu różnią się od prawidłowych</b> (różnicowanie) i jak szybko się dzielą. Im wyższy stopień, tym bardziej agresywny, szybciej rosnący nowotwór.</p>
+<table>
+<tr><th>Stopień</th><th>Znaczenie</th></tr>
+<tr><td>G1</td><td>wysoko zróżnicowany — komórki najbardziej przypominają prawidłową tkankę, wolniejszy wzrost, lepsze rokowanie</td></tr>
+<tr><td>G2</td><td>średnio zróżnicowany</td></tr>
+<tr><td>G3</td><td>słabo zróżnicowany — komórki bardzo nietypowe, szybki wzrost, gorsze rokowanie</td></tr>
+<tr><td>G4 (rzadziej używane)</td><td>niezróżnicowany/anaplastyczny</td></tr>
+</table>
+<p>Grading to <b>nie to samo co staging</b> — grading mówi "jak agresywny jest guz pod mikroskopem", staging mówi "jak daleko zaszedł w ciele". Guz może być mały (niskie T) ale bardzo agresywny (wysokie G), albo duży (wysokie T) ale wolno rosnący (niskie G).</p>
+
+<h3>3. Zaawansowanie — klasyfikacja TNM i staging</h3>
+<p>TNM to system opisujący zaawansowanie anatomiczne nowotworu w trzech niezależnych kategoriach:</p>
+<div class="scheme">T (Tumor)      – wielkość/zasięg miejscowy guza pierwotnego (T0-T4;
+                 T0 = brak guza pierwotnego, Tis = rak in situ)
+N (Nodes)      – zajęcie regionalnych węzłów chłonnych (N0-N3;
+                 N0 = brak przerzutów węzłowych)
+M (Metastasis) – przerzuty odległe (M0 = brak, M1 = obecne)</div>
+<p>Te trzy litery łączy się w <b>stopnie zaawansowania klinicznego I–IV</b> (różne dla każdego nowotworu, ustalane wg tabel AJCC/UICC), np. cT2N2M0 = zaawansowanie miejscowo-regionalne, zwykle odpowiadające III stopniowi.</p>
+<table>
+<tr><th>Przedrostek</th><th>Znaczenie</th></tr>
+<tr><td>c (clinical)</td><td>ocena kliniczna/obrazowa PRZED leczeniem, np. cT2N1M0</td></tr>
+<tr><td>p (pathological)</td><td>ocena patomorfologiczna PO zabiegu operacyjnym (najbardziej wiarygodna) — np. pT2N1M0</td></tr>
+<tr><td>y (post-therapy)</td><td>ocena PO leczeniu neoadjuwantowym (przed- lub po chemio/radioterapii), np. ypT0N0 = całkowita odpowiedź patologiczna na leczenie przedoperacyjne</td></tr>
+<tr><td>r (recurrent)</td><td>ocena przy WZNOWIE nowotworu, np. rT2N4M0</td></tr>
+<tr><td>a (autopsy)</td><td>rozpoznanie ustalone przy autopsji (pośmiertnie)</td></tr>
+</table>
+<p>W klasyfikacji M można dodać skrót lokalizacji przerzutu w nawiasie, np. <b>M1 (LYM)</b> = przerzuty do węzłów chłonnych odległych (poza regionalnymi), inne skróty: PUL (płuco), HEP (wątroba), OSS (kości), BRA (mózg).</p>
+<div class="note">Pułapka egzaminacyjna: zapis "aT0N2M1(LYM)" jest nieprawidłowy formalnie tylko jeśli kombinacja liter/cyfr jest niemożliwa wg zasad TNM (np. przedrostek "a" zwykle nie łączy się w typowych pytaniach z pozostałymi kategoriami w sposób standardowy) — w pytaniach z bazy szukano zapisów wewnętrznie niespójnych lub nieistniejących w klasyfikacji danego nowotworu.</div>
+
+<h3>4. Profil molekularny (biomarkery) — najważniejszy dla leczenia celowanego</h3>
+<p>To ocena obecności konkretnych białek (immunohistochemia, IHC), mutacji (sekwencjonowanie) czy rearanżacji genów w komórkach guza. Determinuje, jakie leki celowane/hormonoterapię/immunoterapię można zastosować.</p>
+<table>
+<tr><th>Biomarker</th><th>Co oznacza</th><th>Nowotwór</th></tr>
+<tr><td>ER, PgR (receptory steroidowe)</td><td>guz "hormonozależny" — rośnie pod wpływem estrogenu/progesteronu → odpowiada na hormonoterapię</td><td>rak piersi</td></tr>
+<tr><td>HER2 (nadekspresja/amplifikacja)</td><td>guz ma nadmiar receptora HER2 na powierzchni komórek → odpowiada na leki anty-HER2 (trastuzumab)</td><td>rak piersi, żołądka</td></tr>
+<tr><td>Ki-67</td><td>wskaźnik proliferacji — % komórek w aktywnym podziale, wysoki = guz szybko rośnie</td><td>rak piersi i inne</td></tr>
+<tr><td>EGFR (mutacja)</td><td>aktywująca mutacja pobudzająca wzrost komórki → cel dla TKI (gefitynib i inne)</td><td>NDRP płuca</td></tr>
+<tr><td>MSI-H/dMMR</td><td>niestabilność mikrosatelitarna — guz "źle naprawia DNA" → dobrze odpowiada na immunoterapię</td><td>jelito grube, endometrium i inne</td></tr>
+<tr><td>RAS/BRAF (mutacja)</td><td>gdy obecna — blokuje skuteczność leków anty-EGFR</td><td>jelito grube</td></tr>
+</table>
+
+<h3>Co to znaczy "potrójnie ujemny" rak piersi (TNBC)?</h3>
+<p>To nazwa opisująca <b>profil molekularny</b> (punkt 4 powyżej), nie typ histologiczny czy stopień zaawansowania. "Potrójnie ujemny" = guz, który w badaniu immunohistochemicznym wypada <b>ujemnie we wszystkich trzech kluczowych badaniach receptorowych</b>:</p>
+<div class="scheme">ER  (receptor estrogenowy)      – UJEMNY (0%)
+PgR (receptor progesteronowy)  – UJEMNY (0%)
+HER2                            – UJEMNY (brak nadekspresji/amplifikacji)
+   = TRIPLE NEGATIVE BREAST CANCER (TNBC)</div>
+<p>Konsekwencje kliniczne bycia "potrójnie ujemnym":</p>
+<ul>
+<li><b>Hormonoterapia nie ma sensu</b> — guz nie ma receptorów, na które te leki działają (nie ma "za co złapać").</li>
+<li><b>Leki anty-HER2 (trastuzumab) nie mają sensu</b> — brak celu molekularnego.</li>
+<li>Jedyną skuteczną opcją systemową pozostaje <b>chemioterapia</b> (± immunoterapia w wybranych przypadkach, np. przy wysokiej ekspresji PD-L1, ± inhibitory PARP przy mutacji BRCA).</li>
+<li>TNBC częściej występuje u młodszych kobiet, częściej wiąże się z mutacją BRCA1, zwykle ma wyższy Ki-67 (szybciej rośnie) i wyższe G (mniej zróżnicowany), ale paradoksalnie — jeśli dobrze odpowie na chemioterapię przedoperacyjną — rokowanie bywa zaskakująco dobre.</li>
+</ul>
+<div class="note">Zapamiętaj mechanizm, nie tylko definicję: "potrójnie ujemny" nie znaczy "trzy razy bardziej agresywny" — to znaczy, że guz nie ma żadnego z trzech głównych "uchwytów molekularnych", na których opierają się najłatwiejsze do zastosowania terapie celowane (hormony, anty-HER2). Dlatego leczenie ogranicza się głównie do chemioterapii, czyli metody "mniej precyzyjnej".</p></div>
+
+<h3>Analogiczne "profile receptorowe" w innych nowotworach</h3>
+<table>
+<tr><th>Nowotwór</th><th>Kluczowy podział wg biomarkerów</th></tr>
+<tr><td>Rak żołądka</td><td>HER2+ (kandydat do trastuzumabu) vs HER2-</td></tr>
+<tr><td>Rak jelita grubego</td><td>RAS/BRAF wild-type (kandydat do anty-EGFR) vs zmutowany; MSI-H (kandydat do immunoterapii) vs MSS</td></tr>
+<tr><td>NDRP płuca</td><td>EGFR+/ALK+/ROS1+ (terapia celowana) vs "wild type" z wysokim PD-L1 (immunoterapia) vs pozostałe (chemioterapia ± immunoterapia)</td></tr>
+<tr><td>Czerniak</td><td>BRAF V600 zmutowany (inhibitory BRAF/MEK) vs wild-type (immunoterapia)</td></tr>
+<tr><td>GIST</td><td>ekspresja CD117/c-KIT (kandydat do imatynibu)</td></tr>
+</table>
+
+<h3>Podtypy biologiczne raka piersi — powtórzenie z użyciem powyższej logiki</h3>
+<p>Widzisz teraz, że "podtypy biologiczne" raka piersi (luminalny A/B, HER2+, TNBC) to po prostu <b>kombinacja wyników trzech biomarkerów (ER/PgR, HER2) + Ki-67</b>, czyli zastosowanie punktu 4 (profil molekularny) jako praktycznego, klinicznego podziału zastępującego bardziej skomplikowaną klasyfikację genomową (np. PAM50). Dlatego pytanie "na podstawie czego dzielimy podtypy biologiczne" ma odpowiedź: ekspresja receptorów steroidowych + HER2 + Ki-67 — to są jedyne 3 "wejścia" do tego podziału.</p>
+</div>
+
+<h2 id="breast">🎀 Rak piersi</h2>
+<div class="section">
+
+<h3>Profilaktyka pierwotna vs wtórna</h3>
+<div class="scheme">PROFILAKTYKA PIERWOTNA (zapobieganie zachorowaniu):
+ - utrzymanie prawidłowej masy ciała
+ - aktywność fizyczna
+ - ograniczenie alkoholu
+ - unikanie palenia tytoniu
+ - ograniczenie HTZ
+ (samobadanie piersi to NIE profilaktyka pierwotna — to wykrywanie, czyli wtórna)
+
+PROFILAKTYKA WTÓRNA (wczesne wykrycie):
+ - samobadanie piersi
+ - mammografia przesiewowa (populacyjna: 45–74 r.ż., co 2 lata w Polsce)
+ - USG piersi (młodsze kobiety, gęsty gruczoł)
+ - u nosicielek BRCA1/2: MR piersi od 25 r.ż. co 12 mies., mammografia od 30 r.ż. co 12 mies.,
+   coroczne badanie ginekologiczne, samobadanie od ok. 20 r.ż.
+ - mastektomia/adneksektomia profilaktyczna = profilaktyka PIERWOTNA (usuwa tkankę zanim
+   powstanie nowotwór), mimo że stosowana u nosicielek mutacji</div>
+
+<h3>Podtypy biologiczne raka piersi</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Na podstawie czego dzielimy podtypy biologiczne raka piersi?</div>
+<div class="ans">Na podstawie ekspresji <b>receptorów steroidowych (ER/PgR), HER2 i Ki-67</b> (indeks proliferacji). To rozróżnia np. luminalny A od luminalnego B (Ki-67 jest kluczowy do odróżnienia A od B, zwłaszcza gdy HER2 ujemny).</div>
+</div>
+<table>
+<tr><th>Podtyp</th><th>ER/PgR</th><th>HER2</th><th>Ki-67</th><th>Leczenie systemowe</th></tr>
+<tr><td>Luminalny A</td><td>+</td><td>-</td><td>niski (&lt;20%)</td><td>hormonoterapia ± (rzadko chemio)</td></tr>
+<tr><td>Luminalny B HER2-</td><td>+</td><td>-</td><td>wysoki</td><td>hormonoterapia + chemioterapia</td></tr>
+<tr><td>Luminalny B HER2+</td><td>+</td><td>+</td><td>dowolny</td><td>hormonoterapia + anty-HER2 ± chemio</td></tr>
+<tr><td>HER2+ nieluminalny</td><td>-</td><td>+</td><td>-</td><td>chemioterapia + anty-HER2 (trastuzumab/pertuzumab)</td></tr>
+<tr><td>Potrójnie ujemny (TNBC)</td><td>-</td><td>-</td><td>zwykle wysoki</td><td>chemioterapia (± immunoterapia w wybranych)</td></tr>
+</table>
+
+<h3>Leczenie oszczędzające (BCT)</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Na czym polega leczenie oszczędzające raka piersi?</div>
+<div class="ans"><span class="correct">Usunięcie guza z marginesem zdrowej tkanki + uzupełniająca RADIOTERAPIA</span> (nie chemio- ani hormonoterapia — te bywają dodatkowo, ale definicję BCT stanowi zabieg + RT).</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Przeciwwskazania do leczenia oszczędzającego piersi</div>
+<div class="ans">
+Bezwzględne: <b>rak wieloogniskowy/wieloośrodkowy</b>, brak zgody chorej, przebyta wcześniej radioterapia tej okolicy (nie można powtórzyć RT), ciąża (I/II trymestr - RT przeciwwskazana), stosunek wielkości guza do piersi uniemożliwiający dobry efekt kosmetyczny.<br>
+<b>NIE jest przeciwwskazaniem:</b> nosicielstwo BRCA1 (choć zwiększa ryzyko wznowy/drugiego raka, nie wyklucza BCT), wiek &gt;35 lat.
+</div>
+</div>
+
+<h3>Biopsja węzła wartowniczego (SLNB)</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Kiedy wykonujemy SLNB?</div>
+<div class="ans">U chorych, u których w badaniu USG <b>nie stwierdzono podejrzanych węzłów chłonnych</b> (klinicznie ujemne pachy) — wtedy oceniamy węzeł wartowniczy zamiast od razu limfadenektomii. Jeśli węzły są klinicznie/obrazowo podejrzane (wyczuwalne, podejrzane w USG) → od razu limfadenektomia pachowa, a nie SLNB.</div>
+</div>
+
+<h3>Hormonoterapia uzupełniająca</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Jak długo trwa hormonoterapia uzupełniająca w raku luminalnym?</div>
+<div class="ans">Standardowo <b>5 lat</b> (tamoksyfen lub inhibitor aromatazy ± wygaszenie jajników), u części chorych z grup wysokiego ryzyka wydłużana do 10 lat. Baza podaje "przez 5 lat" jako odpowiedź referencyjną dla większości chorych bez wysokiego ryzyka nawrotu.</div>
+</div>
+
+<h3>Inhibitory aromatazy — działania niepożądane</h3>
+<table>
+<tr><th>Efekt</th><th>Czy typowy dla AI?</th></tr>
+<tr><td>Zmniejszenie gęstości kości / osteoporoza</td><td>TAK</td></tr>
+<tr><td>Bóle stawowo-mięśniowe</td><td>TAK</td></tr>
+<tr><td>Uderzenia gorąca</td><td>TAK</td></tr>
+<tr><td>Zwiększone ryzyko incydentów sercowo-naczyniowych</td><td>TAK</td></tr>
+<tr><td>Hipercholesterolemia</td><td>TAK</td></tr>
+<tr><td>Rak endometrium / choroba zakrzepowo-zatorowa</td><td>NIE — to działania <b>tamoksyfenu</b>, nie inhibitorów aromatazy</td></tr>
+<tr><td>Neurotoksyczność</td><td>NIE (to nie jest typowe dla AI)</td></tr>
+</table>
+<div class="note">Pułapka: zwiększone ryzyko raka endometrium to efekt <b>tamoksyfenu</b> (agonista w endometrium), a NIE inhibitorów aromatazy — częsta pomyłka w pytaniach.</div>
+
+<h3>Przypadki kliniczne — dobór leczenia</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Rak naciekający NOS G3, cT2N2M0, ER0% PgR0% Ki67 70% HER2(-) — schemat leczenia?</div>
+<div class="ans">Potrójnie ujemny, wysokie ryzyko, węzły zajęte klinicznie (N2) → <b>przedoperacyjna (neoadjuwantowa) chemioterapia → zabieg operacyjny (z limfadenektomią pachową, bo N2 to klinicznie zajęte węzły) → radioterapia</b>. Hormonoterapia nie ma zastosowania (ER/PgR ujemne).</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Rak piersi ER+ PgR+ Ki67&lt;20% HER2- po wycięciu — co dołączamy?</div>
+<div class="ans">Niskie ryzyko (niski Ki67, luminalny A) → wystarczy <b>hormonoterapia uzupełniająca</b> (± radioterapia po BCT); chemioterapia zwykle niepotrzebna przy niskim ryzyku.</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Rak piersi ER- PgR- HER2- G3 z wysokim Ki-67 — jaki podtyp?</div>
+<div class="ans">Potrójnie ujemny (TNBC) — przy wysokiej proliferacji zwykle wiąże się z <b>dużym ryzykiem nawrotu</b>.</div>
+</div>
+
+<h3>Przerzuty do kości / hiperkalcemia paranowotworowa</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Objawy sugerujące przerzuty do kości + hiperkalcemię w raku piersi</div>
+<div class="ans"><span class="correct">Osłabienie, zaparcia, bóle kości</span> (klasyczna triada hiperkalcemii: "stones, bones, groans, psychiatric overtones" + osłabienie mięśni, zaparcia, wielomocz, odwodnienie, splątanie). Nie: tężyczka (to hipokalcemia), nie: krwiomocz z białkomoczem.</div>
+</div>
+
+<h3>Nowotwory związane z ciążą (PAC)</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Definicja PAC (pregnancy-associated cancers)</div>
+<div class="ans">Nowotwory rozpoznane <b>w całym okresie ciąży ORAZ do roku po porodzie</b> (odpowiedź: "w całym okresie ciąży" + "do roku po porodzie" łącznie).</div>
+</div>
+</div>
+
+<h2 id="gyn">🌸 Onkologia ginekologiczna</h2>
+<div class="section">
+
+<h3>Rak endometrium</h3>
+<ul>
+<li>Czynniki ryzyka: <b>otyłość</b>, ekspozycja na estrogeny bez opozycji progestagenowej (HTZ estrogenowa, tamoksyfen), cukrzyca, nadciśnienie, PCOS, nierodność.</li>
+<li><b>Tamoksyfen zwiększa</b> ryzyko raka endometrium (działanie agonistyczne na endometrium) — pytanie z bazy o "tamoksyfen nie zwiększa ryzyka" to FAŁSZ.</li>
+<li>Hormonoterapia MA zastosowanie w raku endometrium (progestageny) — zwłaszcza w niskozróżnicowanych, hormonozależnych postaciach lub przy przeciwwskazaniach do leczenia radykalnego.</li>
+<li>Leczenie operacyjne stosuje się u większości chorych; radiochemioterapia zarezerwowana dla przeciwwskazań do operacji lub wyższego stopnia zaawansowania.</li>
+<li>NIE jest to najrzadziej występujący nowotwór narządu płciowego kobiecego — rak endometrium jest w Polsce najczęstszym nowotworem złośliwym trzonu macicy i jednym z częstszych ginekologicznych.</li>
+</ul>
+
+<h3>Test ROMA</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Co to test ROMA i o czym trzeba pamiętać przy interpretacji?</div>
+<div class="ans">Test ROMA (Risk of Ovarian Malignancy Algorithm) łączy <b>HE4 i CA-125</b> z uwzględnieniem <b>statusu menopauzalnego</b> pacjentki (inne zakresy referencyjne przed i po menopauzie!) do oszacowania ryzyka <b>raka jajnika</b> (nie szyjki macicy, nie endometrium). Nie zawiera USG jako składowej. Wynik dodatni NIE upoważnia do rozpoznania nowotworu ani leczenia bez potwierdzenia histopatologicznego — to tylko narzędzie stratyfikacji ryzyka przed konsultacją ginekologiczno-onkologiczną.</div>
+</div>
+
+<h3>Rak jajnika</h3>
+<ul>
+<li>W stopniu IA–IB (wczesny, niskie ryzyko) leczenie może ograniczać się do zabiegu operacyjnego bez chemioterapii uzupełniającej.</li>
+<li>W zaawansowanej chorobie: cytoredukcja (optymalna — resztki &lt;1cm) + chemioterapia (zwykle karboplatyna/paklitaksel) ± bewacyzumab/PARP-inhibitory w podtrzymaniu.</li>
+</ul>
+
+<h3>Rak kanału odbytu (SCC)</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Leczenie raka płaskonabłonkowego kanału odbytu bez zajętych węzłów</div>
+<div class="ans">Standardem jest <span class="correct">radykalna radiochemioterapia</span> (schemat oparty na 5-FU/mitomycynie + RT) — NIE leczenie chirurgiczne jako pierwsza opcja (chirurgię rezerwuje się do niepowodzeń/wznów — amputacja brzuszno-kroczowa).</div>
+</div>
+
+<h3>Rak szyjki macicy</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Operacja Wertheima</div>
+<div class="ans">Radykalne wycięcie macicy z przymaciczami, górną częścią pochwy i węzłami chłonnymi miednicy — stosowana w inwazyjnym raku szyjki macicy (wczesne stadia).</div>
+</div>
+</div>
+
+<h2 id="gi">🍽️ Przewód pokarmowy</h2>
+<div class="section">
+
+<h3>Rak jelita grubego — podstawy</h3>
+<ul>
+<li>Rozpoznanie wymaga <b>badania histopatologicznego</b> — sam CEA ani obraz TK/PET nie wystarczą.</li>
+<li>Adekwatna limfadenektomia: usunięcie <b>min. 12 węzłów chłonnych</b> (nie 6! — częsta pomyłka w dystraktorach).</li>
+<li>Cetuksymab/panitumumab (anty-EGFR) stosuje się tylko przy braku mutacji <b>RAS (KRAS/NRAS)</b> i <b>BRAF wild-type</b> — dołączane do chemioterapii w chorobie rozsianej (nie do uzupełniającej!).</li>
+<li>Immunoterapia (inhibitory punktów kontrolnych) ma zastosowanie głównie u chorych z <b>niestabilnością mikrosatelitarną (MSI-H/dMMR)</b> — nie działa dobrze przy MSS.</li>
+<li>Chemioterapia uzupełniająca zalecana w stopniu III (węzły dodatnie) i w wybranych przypadkach wysokiego ryzyka w II.</li>
+</ul>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Rak esicy, RAS/BRAF wild-type, MSS (brak MSI), liczne przerzuty do wątroby &lt;20mm — leczenie?</div>
+<div class="ans">Chemioterapia (FOLFOX/FOLFIRI) <b>w połączeniu z lekiem anty-EGFR</b> (cetuksymab/panitumumab), ponieważ RAS/BRAF wild-type. Nie immunoterapia — bo brak MSI-H. Operacja guza pierwotnego niepilna przy braku niedrożności/krwawienia zagrażającego.</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Podobny przypadek, ale AST 300, ALT 400, bilirubina 5,2 (niewydolność wątroby z rozległym zajęciem) + ECOG 3</div>
+<div class="ans">Przy złej funkcji wątroby i złym stanie sprawności → preferuje się chemioterapię <b>z bewacyzumabem (anty-VEGF)</b> raczej niż anty-EGFR (choć obie grupy leków są tu dyskusyjne przy tak złym stanie ogólnym — kliniczne pytanie sporne ⚠, kluczowe jest to, że pacjent NIE kwalifikuje się do pilnej operacji ani prawdopodobnie intensywnej terapii przy ECOG 3 i niewydolności wątroby).</div>
+</div>
+
+<h3>Rak żołądka</h3>
+<ul>
+<li>Najczęstszy typ histologiczny: <b>gruczolakorak</b> (nie płaskonabłonkowy).</li>
+<li>Czynnik ryzyka: zakażenie <b>Helicobacter pylori</b>.</li>
+<li>Mutacja CDH1 (dziedziczna) → <b>zwiększone</b> ryzyko rozlanego raka żołądka (nie zmniejszone).</li>
+<li>Nadekspresja HER2 — czynnik <b>predykcyjny</b> odpowiedzi na trastuzumab (nie prognostyczny "korzystny").</li>
+<li>Rekomendowana limfadenektomia D2 (nie D1) w leczeniu radykalnym.</li>
+<li>Rak połączenia żołądkowo-przełykowego, cT3 + węzły okołożołądkowe → <b>chemioterapia okołooperacyjna (przed- i pooperacyjna) + leczenie chirurgiczne</b> (schemat FLOT).</li>
+</ul>
+
+<h3>Rak trzustki</h3>
+<div class="scheme">Lokalizacja objawów:
+ GŁOWA trzustki → żółtaczka bezbolesna + objaw Courvoisiera (wyczuwalny,
+                  niebolesny pęcherzyk) + stolce tłuszczowe, chudnięcie
+ OGON/TRZON     → zwykle bez żółtaczki, rozpoznanie później, gorsze rokowanie
+
+Objaw Courvoisiera NIE wyklucza raka trzustki — wręcz go sugeruje (różnicować
+z kamicą, gdzie pęcherzyk zwykle jest bolesny i niepowiększony - "prawo Courvoisiera").</div>
+<ul>
+<li>CA 19-9 — NIE jest zalecany jako badanie przesiewowe w populacji ogólnej (niska swoistość, brak u ok. 10% osób Lewis-ujemnych).</li>
+<li>Rak trzustki najczęściej wywodzi się z części <b>zewnątrzwydzielniczej</b> (gruczolakorak przewodowy) — nie neuroendokrynny.</li>
+<li>Guz ogona trzustki zwykle NIE kwalifikuje się do operacji metodą Whipple'a (ta dotyczy głowy) — dla ogona: resekcja dystalna trzustki ze splenektomią.</li>
+<li>Złoty standard obrazowania: <b>TK wielofazowe (spiralne)</b> jamy brzusznej.</li>
+<li>W guzach <b>granicznie resekcyjnych</b> leczenie można rozpocząć od chemioterapii neoadjuwantowej.</li>
+<li>W chorobie rozsianej chirurgia paliatywna nie ma zastosowania rutynowo (poza np. udrożnieniem dróg żółciowych stentem, nie resekcją).</li>
+<li>Test germinalny zalecany u chorych z obciążonym wywiadem rodzinnym (rak piersi/jajnika/prostaty w rodzinie) → oznaczenie mutacji <b>BRCA1/2</b> — istotne dla kwalifikacji do PARP-inhibitorów i poradnictwa rodzinnego.</li>
+</ul>
+
+<h3>GIST</h3>
+<p>Nowotwór podścieliskowy (stromalny) przewodu pokarmowego = <b>GIST</b> (gastrointestinal stromal tumor) — nie mylić z PNET (guz neuroendokrynny trzustki) czy NET (nowotwór neuroendokrynny) czy MALT (chłoniak).</p>
+
+<h3>Rak przełyku</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Rak płaskonabłonkowy szyjnego odcinka przełyku, cT2N1M0 (stopień IIB)</div>
+<div class="ans">Leczenie skojarzone — <b>chemioradioterapia</b> (radykalna, definitywna) — ze względu na trudną resekcyjność i bliskość struktur szyi, chemioradioterapia jest leczeniem z wyboru zamiast operacji.</div>
+</div>
+
+<h3>Markery — CEA</h3>
+<ul>
+<li>Wzrasta w: raku jelita grubego/odbytnicy, żołądka, trzustki, płuca.</li>
+<li>Wzrasta także (nienowotworowo) w: <b>marskości wątroby, żółtaczce mechanicznej/cholestazie</b>, u <b>palaczy tytoniu</b>, w nieswoistych zapalnych chorobach jelit i chorobie wrzodowej.</li>
+<li>NIE jest specyficzny wyłącznie dla raka jelita grubego.</li>
+</ul>
+
+<h3>Immunologiczne zapalenie jelita (irAE po ICI)</h3>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Pacjent na pembrolizumabie, biegunka 7 wypróżnień/dobę + zaburzenia elektrolitowe — postępowanie?</div>
+<div class="ans">To toksyczność <b>stopnia 3 wg CTCAE</b> → <span class="correct">przyjęcie do szpitala, metyloprednizolon 1 mg/kg m.c., WSTRZYMANIE immunoterapii</span>. Niższe stopnie (1-2) można leczyć ambulatoryjnie/loperamidem i kontynuować leczenie; stopień 3-4 wymaga hospitalizacji, sterydoterapii systemowej w dawce immunosupresyjnej i przerwania ICI. Jeśli brak odpowiedzi na sterydy w 48-72h → dołączyć infliksymab.</div>
+</div>
+</div>
+
+<h2 id="lung">🫁 Płuco i śródpiersie</h2>
+<div class="section">
+<ul>
+<li>NDRP (niedrobnokomórkowy rak płuca) uogólniony: podstawą jest <b>leczenie systemowe</b> (chemio-, immuno- lub terapia celowana w zależności od profilu molekularnego i PD-L1).</li>
+<li>W niepłaskonabłonkowym NDRP rozsianym należy oznaczyć: <b>EGFR, ALK, ROS1</b> (oraz BRAF, MET, RET, NTRK, PD-L1) przed decyzją terapeutyczną.</li>
+<li>Wysoka ekspresja PD-L1 (≥50%) → możliwość <b>samodzielnej immunoterapii w I linii</b> (pembrolizumab monoterapia), pod warunkiem braku mutacji sterowniczych (EGFR/ALK ujemne).</li>
+<li>Warunek stosowania TKI EGFR: <b>obecność</b> mutacji aktywującej EGFR (nie brak!).</li>
+<li>Rak drobnokomórkowy płuca (SCLC): duża wrażliwość na chemioterapię, ale podstawą leczenia NIE jest zabieg operacyjny — to choroba systemowa w momencie rozpoznania w większości przypadków; leczenie = chemioterapia ± radioterapia (± immunoterapia w rozsiewie).</li>
+<li>W 2. linii leczenia paliatywnego raka płaskonabłonkowego przy złym stanie ogólnym (ECOG 2-4) chemioterapia zwykle NIE przynosi korzyści — to fałszywe stwierdzenie w pytaniach.</li>
+</ul>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">84-letni pacjent, ECOG 2, guz obwodowy 2,5 cm płaskonabłonkowy, bez węzłów/przerzutów, liczne choroby współistniejące</div>
+<div class="ans">Optymalne postępowanie: <span class="correct">radioterapia stereotaktyczna (SBRT)</span> jako alternatywa dla operacji przy przeciwwskazaniach/obciążeniach do zabiegu — nie obserwacja (guz potwierdzony histopatologicznie, wczesne stadium, leczenie radykalne jest wskazane mimo wieku, jeśli technicznie możliwe w mniej inwazyjnej formie).</div>
+</div>
+
+<h3>Międzybłoniak opłucnej</h3>
+<ul>
+<li>Czynnik ryzyka: <b>azbest</b>.</li>
+<li>Częściej u mężczyzn.</li>
+<li>Rokowanie u mężczyzn jest <b>GORSZE</b> niż u kobiet (nie lepsze — to nieprawdziwe stwierdzenie w pytaniu).</li>
+<li>Czynnik rokowniczy: stężenie LDH.</li>
+<li>Najczęstszy typ histologiczny: <b>nabłonkowaty (~55%)</b>.</li>
+</ul>
+</div>
+
+<h2 id="gu">🩺 Urologia onkologiczna</h2>
+<div class="section">
+
+<h3>Rak gruczołu krokowego (prostaty)</h3>
+<ul>
+<li>Skala Gleasona: suma dwóch dominujących wzorców w zakresie <b>1–5 każdy, suma 2–10</b> (najczęściej używana skala klasyfikacji: 6-10 w praktyce klinicznej, ale teoretyczny zakres to 2–10).</li>
+<li>PSA NIE jest swoisty dla raka prostaty (wzrasta też w łagodnym rozroście, zapaleniu, po cewnikowaniu/badaniu per rectum) — służy do monitorowania leczenia, ale nie do jednoznacznego rozpoznania.</li>
+<li>Aktywny nadzór — opcja u chorych <b>niskiego ryzyka</b> (niski Gleason, niskie PSA, mały zasięg T) — nie u wszystkich bez względu na zróżnicowanie.</li>
+<li>Kastracja chemiczna/chirurgiczna: poziom testosteronu &lt;50 ng/dl (~1,7 nmol/l) uznaje się za "poziom kastracyjny".</li>
+</ul>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">78-letni, Gleason 6, PSA 7, cT2aN0M0, ECOG 3, liczne obciążenia internistyczne</div>
+<div class="ans">Niskie ryzyko + zły stan ogólny/obciążenia → preferować <b>obserwację (watchful waiting)</b> raczej niż aktywne leczenie radykalne (aktywny nadzór zakłada dobry stan ogólny z intencją leczenia radykalnego w przyszłości — tu raczej obserwacja objawowa) ⚠ pytanie sporne między aktywnym nadzorem a obserwacją.</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">85-letni z PSA 128, bóle kostne, zatrzymanie moczu, nagłe porażenie kończyn dolnych + nietrzymanie stolca</div>
+<div class="ans"><span class="correct">Ucisk rdzenia kręgowego przez przerzuty do kręgosłupa (najpewniej w przebiegu raka prostaty)</span> — stan nagły! Wymaga pilnej: deksametazonu + pilnej konsultacji neurochirurgicznej/radioterapeutycznej (patrz sekcja "Stany nagłe").</div>
+</div>
+
+<h3>Rak nerki</h3>
+<ul>
+<li>Czynniki ryzyka: otyłość, nieleczone nadciśnienie, palenie tytoniu, cukrzyca. <b>Infekcja HPV NIE jest</b> czynnikiem ryzyka raka nerki.</li>
+<li>PET-TK w ocenie zaawansowania raka nerki: znacznik <b>11C-choliny</b> (FDG ma ograniczoną przydatność, bo rak jasnokomórkowy słabo gromadzi FDG).</li>
+<li>Najmniej przydatne badanie w diagnostyce: <b>PET-FDG</b> (nerka jasnokomórkowa słabo wychwytuje FDG, poza tym fizjologiczne wydalanie znacznika przez nerki utrudnia ocenę).</li>
+<li>Rak nerkowokomórkowy — jeden z niewielu nowotworów, które MOŻNA rozpoznać czasem bez biopsji, opierając się na typowym obrazie w badaniach obrazowych (TK/MR) — podobnie jak HCC i czerniak błony naczyniowej oka.</li>
+<li>Po całkowitej resekcji, bez przerzutów: standardowo <b>obserwacja</b>; pembrolizumab uzupełniający rozważany tylko przy <b>wysokim ryzyku nawrotu</b> (nie u wszystkich, nie tylko przy N+).</li>
+</ul>
+
+<h3>Rak jądra</h3>
+<ul>
+<li>Najczęstszy objaw: <b>bezbolesne powiększenie jądra</b>.</li>
+<li>Leczenie pierwszego rzutu w każdym stadium: <b>orchidektomia</b> (radykalna, przez pachwinę).</li>
+<li>Markery: <b>AFP, β-hCG, LDH</b> (nie CEA, nie Ca125).</li>
+<li>Chemioterapia BEP (bleomycyna, etopozyd, cisplatyna).</li>
+</ul>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">20-letni po 1. cyklu BEP: pogorszenie stanu, skąpomocz, drgawki bez zaburzeń neurologicznych</div>
+<div class="ans">Podejrzenie <b>zespołu lizy guza</b> → oznaczyć kwas moczowy, potas, fosforany, wapń, kreatyninę; stosować nawodnienie + diurezę forsowaną, ew. rasburykazę, monitorować elektrolity (patrz sekcja "Stany nagłe").</div>
+</div>
+
+<h3>Rak pęcherza moczowego</h3>
+<ul>
+<li>Częściej u <b>mężczyzn</b> (nie kobiet).</li>
+<li>Zakażenie HPV NIE jest istotnym czynnikiem prognostycznym po cystektomii.</li>
+<li>Immunoterapia MA potwierdzoną skuteczność w leczeniu systemowym (np. po niepowodzeniu chemioterapii opartej na platynie).</li>
+<li>W guzach low-grade u pacjentów &gt;70 r.ż. opcją terapeutyczną może być <b>brachyterapia</b> (śródpęcherzowa) jako alternatywa dla bardziej inwazyjnego leczenia.</li>
+</ul>
+</div>
+
+<h2 id="skin">🩹 Skóra i czerniak</h2>
+<div class="section">
+
+<h3>Rak podstawnokomórkowy (BCC)</h3>
+<ul>
+<li>~80% zmian lokalizuje się na skórze głowy i szyi.</li>
+<li>Najczęstsze zaburzenie molekularne: aktywacja szlaku <b>Hedgehog (Hh)</b> (mutacje PTCH1/SMO).</li>
+<li>Leczenie radykalne: wycięcie chirurgiczne.</li>
+<li>Radioterapia NIE jest przeciwwskazana — jest opcją terapeutyczną (zwłaszcza u pacjentów niekwalifikujących się do zabiegu lub w lokalizacjach trudnych kosmetycznie/funkcjonalnie).</li>
+<li>Powolny wzrost i miejscowe naciekanie — charakterystyczne dla BCC.</li>
+</ul>
+
+<h3>Czerniak</h3>
+<ul>
+<li>Czerniak błony naczyniowej oka (gałki ocznej) — jeden z nielicznych nowotworów, który można rozpoznać <b>bez biopsji histopatologicznej</b>, na podstawie typowego obrazu klinicznego/USG/OCT — biopsja pozostaje kontrowersyjna z uwagi na ryzyko rozsiewu.</li>
+<li>30-letni pacjent, czerniak skóry uogólniony, ECOG 1 → leczenie systemowe: <b>immunoterapia</b> (anty-PD1 ± anty-CTLA4) oraz <b>inhibitory BRAF/MEK</b> (jeśli mutacja BRAF V600 obecna). Wysokodawkowa chemioterapia dakarbazyną — przestarzała, nie pierwszy wybór.</li>
+</ul>
+
+<h3>Erytrodyzestezja dłoniowo-podeszwowa (zespół ręka-stopa)</h3>
+<p>Objawy: mrowienie, rumień, obrzęk, złuszczenie skóry dłoni i stóp (typowo po kapecytabinie, doksorubicynie liposomalnej, sorafenibie). NIE: wysypka plamisto-grudkowa, bielactwo.</p>
+</div>
+
+<h2 id="hn">👄 Głowa i szyja</h2>
+<div class="section">
+<ul>
+<li>Najczęstszy typ histologiczny: <b>rak płaskonabłonkowy (~90%)</b>.</li>
+<li>Raki gruczołowe (ślinianki) stanowią mniejszość (nie ~40%).</li>
+<li>p16 (nie p28) jest markerem pomocniczym w diagnostyce zakażenia HPV (rak części ustnej gardła HPV-zależny — lepsze rokowanie).</li>
+<li>Immunoterapia MA zastosowanie (nivolumab/pembrolizumab w leczeniu paliatywnym po niepowodzeniu chemioterapii platynowej).</li>
+<li>Cetuksymab (anty-EGFR) — stosowany niezależnie od statusu BRCA (dotyczy EGFR, nie BRCA).</li>
+<li>Leczenie paliatywne: chemioterapia zwykle oparta na <b>cisplatynie</b> (± 5-FU, cetuksymab — schemat EXTREME).</li>
+<li>Zespół węzłów szyjnych bez ogniska pierwotnego, rak drobnokomórkowy → najbardziej prawdopodobne pierwotne ognisko: <b>płuco</b>.</li>
+<li>Czynnik niekorzystny rokowniczo: lokalizacja w <b>nosogardle</b> bywa nietypowa (HPV-ujemne, EBV-zależne) — ogólnie zła prognoza wiąże się z: brakiem HPV, wysokim G, zaawansowanym TNM, brakiem nadekspresji EGFR jest korzystne (nadekspresja EGFR = gorzej), niski stopień zaawansowania = lepiej.</li>
+</ul>
+
+<h3>Profilaktyka zapalenia błony śluzowej jamy ustnej (przed RT głowy/szyi)</h3>
+<p>Zalecane: sanacja jamy ustnej przed leczeniem, higiena miękką szczoteczką, ograniczenie cukrów prostych/kwaśnych pokarmów, zaprzestanie palenia.<br>
+<b>NIE zaleca się:</b> płukania <b>chlorheksydyną z alkoholem</b> (alkohol drażni i wysusza błonę śluzową, pogarszając mucositis).</p>
+
+<h3>Zespół Bazexa</h3>
+<p>Zespół paranowotworowy związany głównie z nowotworami głowy i szyi (skóra dłoni/stóp przypomina łuszczycę), może wyprzedzać wykrycie nowotworu nawet o rok. <b>NIE</b> stwierdza się w nim obniżonej LDH (LDH nie jest charakterystycznym parametrem tego zespołu — to nieprawdziwe stwierdzenie z pytania).</p>
+</div>
+
+<h2 id="cns">🧠 OUN — nowotwory ośrodkowego układu nerwowego</h2>
+<div class="section">
+<ul>
+<li>Najczęstsze złośliwe nowotwory wewnątrzczaszkowe u dorosłych: <b>przerzuty (nowotwory wtórne)</b> — częstsze niż pierwotne glejaki.</li>
+<li>Nowotwory rzadko dające przerzuty do OUN: rak prostaty, rak jelita grubego (przerzuty do mózgu rzadkie); częściej dają: rak płuca, piersi, czerniak, nerki.</li>
+</ul>
+
+<h3>Lokalizacja guza — objawy ogniskowe</h3>
+<table>
+<tr><th>Płat</th><th>Typowe objawy</th></tr>
+<tr><td>Skroniowy</td><td>afazja (dominująca półkula), zaburzenia pamięci, niedowidzenie kwadrantowe górne jednoimienne (pętla Meyera)</td></tr>
+<tr><td>Czołowy</td><td>zmiany osobowości, labilność emocjonalna, apatia, zaburzenia funkcji wykonawczych</td></tr>
+<tr><td>Ciemieniowy</td><td>zaburzenia czucia, apraksja, zespół zaniedbywania</td></tr>
+<tr><td>Potyliczny</td><td>zaburzenia pola widzenia (niedowidzenie połowicze jednoimienne)</td></tr>
+<tr><td>Móżdżek</td><td>zaburzenia równowagi, ataksja</td></tr>
+</table>
+
+<h3>Oponiak</h3>
+<p>Mała (np. 14mm), bezobjawowa zmiana o obrazie typowym dla oponiaka → <span class="correct">obserwacja z okresowym MR, wycięcie w razie progresji lub pojawienia się objawów</span> — nie pilne wycięcie/biopsja od razu (oponiaki często rosną bardzo wolno, wiele nigdy nie wymaga leczenia).</p>
+
+<h3>Glejaki — czynniki predykcyjne/prognostyczne</h3>
+<table>
+<tr><th>Cecha molekularna</th><th>Znaczenie</th></tr>
+<tr><td>Kodelecja 1p/19q</td><td>korzystny czynnik prognostyczny + predykcyjny większej wrażliwości na RT i chemioterapię (skąpodrzewiaki)</td></tr>
+<tr><td>Mutacja IDH1/IDH2</td><td>korzystny czynnik prognostyczny (dłuższe przeżycie niezależnie od leczenia)</td></tr>
+<tr><td>Metylacja promotora MGMT</td><td>KORZYSTNY czynnik PREDYKCYJNY odpowiedzi na <b>temozolomid</b> — metylacja wyłącza gen MGMT, komórka nie naprawia uszkodzeń DNA wywołanych przez lek alkilujący/metylujący → lepsza odpowiedź i dłuższe przeżycie</td></tr>
+<tr><td>Amplifikacja EGFR</td><td>niekorzystny czynnik rokowniczy (typowe dla glejaka wielopostaciowego)</td></tr>
+</table>
+<div class="note">Uwaga na pytanie: "cecha zwiększająca wrażliwość na temozolomid" — poprawna odpowiedź to <b>metylacja MGMT</b> (bezpośredni mechanizm predykcyjny action leku), a nie kodelecja 1p/19q (ta jest predykcyjna głównie dla RT/PCV w skąpodrzewiakach, choć koreluje też z lepszą odpowiedzią ogólną).</div>
+
+<h3>Leki przeciwpadaczkowe u chorych z guzem OUN</h3>
+<p>Nie stosuje się rutynowo u każdego chorego z guzem OUN — wskazane <b>u chorych po epizodzie napadu padaczkowego</b> (leczenie wtórnej profilaktyki, nie profilaktyka pierwotna).</p>
+
+<h3>Leczenie przerzutów do mózgu</h3>
+<p>Radioterapia stosowana jako: <b>napromienianie całego mózgu (WBRT) lub radiochirurgia stereotaktyczna (SRS)</b> ukierunkowana na poszczególne zmiany — wybór zależy od liczby/wielkości zmian i stanu ogólnego. Może być stosowana także pooperacyjnie (nie wyłącznie pooperacyjnie).</p>
+
+<h3>Leczenie nadciśnienia śródczaszkowego</h3>
+<p>Stosuje się: mannitol, hipertoniczny NaCl, kortykosteroidy (deksametazon), furosemid (wspomagająco). <b>Beta-blokery NIE mają</b> zastosowania w leczeniu nadciśnienia śródczaszkowego.</p>
+</div>
+
+<h2 id="heme">🩸 Zespoły paranowotworowe i hematologia onkologiczna</h2>
+<div class="section">
+
+<h3>Zespół rakowiaka (carcinoid syndrome)</h3>
+<ul>
+<li>Klasyczne objawy: <b>napadowe zaczerwienienie (flushing), wodniste biegunki, skurcz oskrzeli, zmiany w prawym sercu</b> (niedomykalność zastawki trójdzielnej/płucnej — włóknienie wsierdzia od serotoniny).</li>
+<li>Niecharakterystyczne (nietypowe) objawy: hamartoma skórna, kolkowe bóle brzucha (mogą wystąpić, ale nie są typowym elementem klasycznej triady).</li>
+<li><b>Telotristat</b> — inhibitor hydroksylazy tryptofanu — stosowany w leczeniu biegunki w zespole rakowiaka.</li>
+<li>5-HIAA (kwas 5-hydroksyindolooctowy) w dobowej zbiórce moczu — marker rozpadu serotoniny:
+  <ul>
+    <li>Fałszywie <b>dodatni</b> wynik: pokarmy bogate w tryptofan/serotoninę (banany, awokado, orzechy włoskie, ananas, pomidory).</li>
+    <li>Fałszywie <b>ujemny</b> wynik / zafałszowanie oznaczenia: niektóre leki mogą zaburzać wynik (kwestia sporna w pytaniach ⚠ — różne źródła podają różne substancje; sprawdź materiały wykładowe swojej uczelni, bo baza pytań i AI-odpowiedzi w tym miejscu są niespójne).</li>
+  </ul>
+</li>
+</ul>
+
+<h3>Erytropoetyna (ESA) — leczenie niedokrwistości</h3>
+<ul>
+<li>Główne działanie niepożądane: <b>nadciśnienie tętnicze</b> oraz zwiększone ryzyko powikłań zakrzepowo-zatorowych.</li>
+<li>Inne: reakcje w miejscu wstrzyknięcia, bóle głowy; rzadko aplazja czerwonokrwinkowa (PRCA).</li>
+<li>Leki stymulujące erytropoezę MOŻNA stosować w niedokrwistości u chorych onkologicznych leczonych paliatywnie (przy odpowiednich wskazaniach — Hb zwykle &lt;10 g/dl, cel: uniknięcie/ograniczenie transfuzji).</li>
+<li>Przewlekłe doustne żelazo — stosowane wg wskazań (niedobór żelaza), nie "zawsze"/rutynowo bez oceny.</li>
+</ul>
+
+<h3>Filgrastim (G-CSF)</h3>
+<ul>
+<li>Analog ludzkiego czynnika stymulującego tworzenie kolonii granulocytów.</li>
+<li>Stosowany w profilaktyce gorączki neutropenicznej oraz do mobilizacji komórek macierzystych przed przeszczepem.</li>
+<li>Podaje się <b>podskórnie</b> (nie dożylnie jako rutyna — to nieprawdziwe stwierdzenie w pytaniu).</li>
+<li>Typowe działanie niepożądane: bóle kostno-mięśniowe.</li>
+</ul>
+
+<h3>Transfuzja KKP (koncentrat krwinek płytkowych)</h3>
+<div class="scheme">Profilaktyczne przetoczenie KKP wskazane gdy:
+ - PLT < 5 000-10 000/mm3   u chorych BEZOBJAWOWYCH
+ - PLT ≤ 20 000/mm3         u chorych z objawami skazy krwotocznej, gorączką,
+                             ciężką infekcją, zmianami martwiczymi
+ - PLT ≥ 50 000/mm3 docelowo przed zabiegami inwazyjnymi (punkcja lędźwiowa,
+                             cewnik do żyły centralnej, biopsja, endoskopia z
+                             pobraniem wycinków, zabiegi chirurgiczne)</div>
+
+<h3>Erytrocyty — niedokrwistość w raku jelita grubego</h3>
+<p>Niedokrwistość z niedoboru żelaza (mikrocytowa, niedobarwliwa — NIE makrocytowa) jest typowa w raku jelita grubego z przewlekłym utajonym krwawieniem. Pytanie z bazy o "makrocytową niedobarwliwą" jest fałszywe zestawienie — obie części zdania częściowo błędne/niespójne ⚠ (odpowiedź zależy od dokładnego sformułowania w Twoim teście — sprawdź wariant "pierwsza część fałszywa, druga prawdziwa").</p>
+</div>
+
+<h2 id="emerg">🚨 Stany nagłe w onkologii</h2>
+<div class="section">
+
+<h3>Zespół lizy guza (TLS)</h3>
+<table>
+<tr><th>Zaburzenie</th><th>Kierunek w TLS</th></tr>
+<tr><td>Potas</td><td>↑ hiperkaliemia</td></tr>
+<tr><td>Kwas moczowy</td><td>↑ hiperurykemia</td></tr>
+<tr><td>Fosforany</td><td>↑ hiperfosfatemia</td></tr>
+<tr><td>Wapń</td><td>↓ hipokalcemia (wapń wiązany przez nadmiar fosforanów)</td></tr>
+</table>
+<p>Postępowanie: intensywne nawodnienie i.v., ew. diureza forsowana, allopurynol lub rasburykaza, monitorowanie elektrolitów i funkcji nerek, korekcja zaburzeń (unikać nadmiernego podawania wapnia bez wskazań objawowych).</p>
+
+<h3>Zespół ucisku rdzenia kręgowego</h3>
+<p>Postępowanie: <b>kortykosteroidy PRZED radioterapią</b> (deksametazon w dużej dawce natychmiast po podejrzeniu, zanim rozpocznie się definitywne leczenie) + pilna radioterapia (hipofrakcjonowana lub pojedyncza duża frakcja) lub pilna konsultacja neurochirurgiczna (odbarczenie operacyjne przy niestabilności kręgosłupa/szybkiej progresji/braku wcześniejszej RT w tej okolicy).</p>
+
+<h3>Zespół żyły głównej górnej i inne wskazania do pilnej RT</h3>
+<p>Wskazania do pilnej radioterapii: <b>zespół żyły głównej górnej</b>, <b>ucisk rdzenia kręgowego</b> z porażeniem kończyn, masywne krwawienie z guza, silny ból niereagujący na inne leczenie. Rak płaskonabłonkowy skóry czoła (bez cech naglących) — NIE jest wskazaniem do pilnej RT.</p>
+
+<h3>Wklinowanie mózgu — objawy zagrażające życiu</h3>
+<p>Triada Cushinga i towarzyszące objawy: <b>rozszerzenie źrenic (anizokoria), zmiana toru oddechowego, bradykardia (nie tachykardia!) z nadciśnieniem tętniczym</b>. Uwaga: klasyczna triada Cushinga to nadciśnienie + BRADYKARDIA + nieregularny oddech — tachykardia nie jest typowym objawem wgłobienia (to częsta pułapka w pytaniach).</p>
+
+<h3>Hiperkalcemia paraneoplastyczna</h3>
+<p>Leczenie: <b>nawodnienie i.v. (NaCl 0,9%), bisfosfoniany (kwas zoledronowy), kalcytonina, deksametazon</b> (zwłaszcza w chorobach limfoproliferacyjnych), furosemid wspomagająco po nawodnieniu (nigdy jako terapia pierwszego rzutu bez nawodnienia). Granisetron to lek przeciwwymiotny — nie ma zastosowania w leczeniu hiperkalcemii.</p>
+</div>
+
+<h2 id="supportive">💊 Leczenie wspomagające i ból</h2>
+<div class="section">
+
+<h3>Skala ECOG / WHO stanu sprawności</h3>
+<table>
+<tr><th>Stopień</th><th>Opis</th></tr>
+<tr><td>0</td><td>Pełna sprawność, brak objawów choroby</td></tr>
+<tr><td>1</td><td>Objawy łagodne, możliwość lekkiej pracy</td></tr>
+<tr><td>2</td><td>Objawy istotne, niezdolność do pracy, ale samoobsługa zachowana, &lt;50% dnia w łóżku</td></tr>
+<tr><td>3</td><td>Ograniczona samoobsługa, &gt;50% dnia w łóżku/na siedząco</td></tr>
+<tr><td>4</td><td>Całkowita niezdolność do samoobsługi, całkowicie przykuty do łóżka</td></tr>
+</table>
+<div class="note">Pułapka: ECOG 4 = całkowita niezdolność do samoobsługi (leżący), NIE tylko "znaczne nasilenie objawów uniemożliwiające pracę" (to bardziej ECOG 2/3). Rozróżniaj precyzyjnie stopnie 2, 3 i 4.</div>
+
+<h3>Drabina analgetyczna WHO</h3>
+<table>
+<tr><th>Stopień</th><th>Leki</th></tr>
+<tr><td>I</td><td>paracetamol, NLPZ (± koanalgetyki)</td></tr>
+<tr><td>II</td><td>tramadol, dihydrokodeina, kodeina (słabe opioidy) ± paracetamol</td></tr>
+<tr><td>III</td><td>morfina, oksykodon, fentanyl, metadon (silne opioidy)</td></tr>
+</table>
+<p>Tramadol obniża próg drgawkowy — <b>przeciwwskazany/ostrożnie u chorych z padaczką</b> (to uzasadnia niewłączanie go w wywiadzie epilepsji).</p>
+
+<h3>Morfina w bólu nowotworowym</h3>
+<ul>
+<li>Ma dobrą biodostępność doustną (jest podstawową drogą podania).</li>
+<li>W bólu przebijającym stosuje się preparaty o <b>natychmiastowym uwalnianiu</b> (nie o przedłużonym uwalnianiu — te są do terapii podstawowej/regularnej).</li>
+<li>U chorych dializowanych — morfina kumuluje aktywne metabolity (M6G) → wymaga ostrożności/redukcji dawki lub zamiany na inny opioid (np. fentanyl); mimo to bywa stosowana ostrożnie — nie jest bezwzględnie przeciwwskazana.</li>
+</ul>
+
+<h3>Skale oceny bólu</h3>
+<p>Stosowane: VAS, NRS, skala Likerta. <b>NIE są skalami bólu:</b> skala Child-Pugh (niewydolność wątroby), skala Khorany (ryzyko ŻChZZ w onkologii).</p>
+
+<h3>Skala MASCC (ryzyko powikłań gorączki neutropenicznej)</h3>
+<p>Uwzględnia m.in.: wiek, nasilenie objawów, ciśnienie tętnicze, POChP, typ nowotworu, odwodnienie, miejsce leczenia (szpital/ambulatoryjnie). <b>NIE uwzględnia płci</b> pacjenta.</p>
+
+<h3>Budesonid w biegunce onkologicznej</h3>
+<p>Miejscowo działający glikokortykosteroid (niskie wchłanianie ogólnoustrojowe) — może być stosowany jako <b>lek drugiego rzutu</b> w uporczywej biegunce nieodpowiadającej na loperamid (np. po chemioterapii, przy zapaleniu jelit popromiennym). Nie działa przeciwdrobnoustrojowo, nie jest lekiem pierwszego rzutu we wszystkich biegunkach niezależnie od przyczyny.</p>
+
+<h3>Porty naczyniowe (dożylne)</h3>
+<ul>
+<li>Można pobierać krew do badań z portu.</li>
+<li>Przeciwwskazanie względne: bardzo niska liczba płytek (np. &lt;40 G/l) — zwiększone ryzyko krwawienia przy implantacji.</li>
+<li>Po użyciu port płucze się heparyną (niefrakcjonowaną) w niskim stężeniu — NIE 5% roztworem (to zbyt wysokie stężenie; standardowo stosuje się rozcieńczony roztwór heparyny, np. 10-100 j./ml).</li>
+<li>Możliwe odczucie ciała obcego w gardle po implantacji (typowy, łagodny objaw przejściowy).</li>
+<li>Port można używać wielokrotnie.</li>
+</ul>
+
+<h3>Profilaktyka przeciwzakrzepowa w onkologii</h3>
+<ul>
+<li>Nie tylko metody farmakologiczne (także mechaniczne — pończochy uciskowe, pneumatyczny ucisk przerywany).</li>
+<li>Nie u każdego z portem naczyniowym rutynowo.</li>
+<li>U ambulatoryjnych chorych na chemioterapii — profilaktykę stosuje się przy <b>wysokim ryzyku ŻChZZ</b> (np. wysoki wynik skali Khorany), nie rutynowo u wszystkich.</li>
+<li>Lekiem z wyboru zwykle są <b>heparyny drobnocząsteczkowe (LMWH)</b>, nie niefrakcjonowana heparyna.</li>
+</ul>
+
+<h3>Żywienie chorego onkologicznego</h3>
+<p>Zaleca się okresową ocenę stanu odżywienia i zapobieganie niedożywieniu (nie czekać do rozwinięcia wyniszczenia). Można stosować zarówno odżywki białkowe, jak i żywienie dojelitowe/pozajelitowe wg wskazań klinicznych — żadna z tych form nie jest zakazana.</p>
+</div>
+
+<h2 id="pharma">🧪 Farmakologia i toksyczność leków</h2>
+<div class="section">
+
+<h3>Toksyczność narządowa cytostatyków</h3>
+<table>
+<tr><th>Lek</th><th>Typowa toksyczność</th></tr>
+<tr><td>Antracykliny (doksorubicyna)</td><td>kardiotoksyczność (kumulacyjna, zależna od dawki)</td></tr>
+<tr><td>Pochodne platyny (cisplatyna)</td><td>nefrotoksyczność, ototoksyczność, neuropatia</td></tr>
+<tr><td>Bleomycyna</td><td>włóknienie płuc</td></tr>
+<tr><td>Cyklofosfamid / ifosfamid (leki alkilujące)</td><td>krwotoczne zapalenie pęcherza moczowego (uroprotekcja mesną!)</td></tr>
+<tr><td>Taksoidy (paklitaksel, docetaksel)</td><td>polineuropatia obwodowa, reakcje nadwrażliwości</td></tr>
+<tr><td>Winkaalkaloidy (winkrystyna, winblastyna)</td><td>neuropatia obwodowa</td></tr>
+<tr><td>Kapecytabina / 5-FU</td><td>zespół ręka-stopa, biegunka, kardiotoksyczność (skurcz naczyń wieńcowych)</td></tr>
+<tr><td>Metotreksat</td><td>nefrotoksyczność (przy wysokich dawkach), hepatotoksyczność, mielosupresja</td></tr>
+</table>
+
+<h3>Doksorubicyna — przeciwwskazania</h3>
+<p>Przeciwwskazania: <b>niewydolność serca z LVEF &lt;40%</b>, wcześniejsze leczenie antracyklinami i osiągnięcie <b>kumulacyjnej dawki maksymalnej</b> (~450-550 mg/m² ekwiwalentu doksorubicyny). Cukrzyca w trakcie intensywnej insulinoterapii ani przerzuty do węzłów chłonnych nie są przeciwwskazaniem.</p>
+
+<h3>Leki silnie uszkadzające przy wynaczynieniu (wezykanty)</h3>
+<p>Antracykliny, winkaalkaloidy, mitomycyna, cytostatyki alkilujące o działaniu miejscowo drażniącym — zaliczane do grupy silnie uszkadzającej tkanki przy wynaczynieniu. Objawy wynaczynienia: zaczerwienienie, obrzęk, ucieplenie, bolesność — <b>NIE bradykardia</b> (to nie jest objaw miejscowy wynaczynienia).</p>
+
+<h3>Leki anty-EGFR vs anty-VEGF</h3>
+<table>
+<tr><th>Lek</th><th>Cel molekularny</th></tr>
+<tr><td>Cetuksymab, panitumumab</td><td>anty-EGFR</td></tr>
+<tr><td>Bewacyzumab, aflibercept</td><td>anty-VEGF/VEGFR</td></tr>
+<tr><td>Trastuzumab, pertuzumab</td><td>anty-HER2</td></tr>
+</table>
+<p>Przeciwciała monoklonalne w onkologii: pertuzumab, bewacyzumab, trastuzumab, cetuksymab — <b>abemacyklib i dazatynib NIE są przeciwciałami monoklonalnymi</b> (to małocząsteczkowe inhibitory kinaz — abemacyklib to inhibitor CDK4/6, dazatynib to inhibitor kinaz tyrozynowych/BCR-ABL).</p>
+
+<h3>Czynnik predykcyjny — lek (dopasowania)</h3>
+<table>
+<tr><th>Czynnik</th><th>Lek</th><th>Uwaga</th></tr>
+<tr><td>Brak mutacji KRAS/RAS</td><td>Cetuksymab, panitumumab</td><td>prawidłowe</td></tr>
+<tr><td>Ekspresja CD117 (c-KIT)</td><td>Imatynib (GIST)</td><td>NIE brentuksymab (ten wiąże CD30, stosowany w chłoniaku Hodgkina/ALCL) — to fałszywe zestawienie w pytaniu</td></tr>
+<tr><td>HER2 (3+)</td><td>Trastuzumab / pertuzumab</td><td>prawidłowe</td></tr>
+<tr><td>Mutacja EGFR</td><td>Gefitynib, erlotynib, ozymertynib</td><td>prawidłowe</td></tr>
+<tr><td>Rearanżacja ALK</td><td>Kryzotynib, alektynib</td><td>prawidłowe</td></tr>
+</table>
+</div>
+
+<h2 id="rt">☢️ Radioterapia</h2>
+<div class="section">
+
+<h3>Planowanie radioterapii</h3>
+<p>Odbywa się na podstawie <b>tomografii komputerowej w pozycji leczenia</b>, z wykorzystaniem dodatkowych badań obrazowych (MR, PET) i danych klinicznych pacjenta — nie na podstawie samego RTG z punktami orientacyjnymi (metoda historyczna) ani USG.</p>
+
+<h3>Rodzaje frakcjonowania</h3>
+<ul>
+<li><b>Konwencjonalne</b> — standardowe dawki dzienne (~1,8-2 Gy/frakcję)</li>
+<li><b>Hiperfrakcjonowanie</b> — mniejsze dawki, częściej (2×/dzień), krótszy całkowity czas leczenia, mniej późnych powikłań</li>
+<li><b>Hipofrakcjonowanie</b> — większe dawki frakcyjne, mniej frakcji łącznie (np. SBRT)</li>
+</ul>
+
+<h3>Radioterapia radykalna vs paliatywna</h3>
+<p>Radioterapia <b>radykalna</b>: samodzielna metoda lub skojarzona, celem jest <b>trwałe wyleczenie</b> chorego. Radioterapia <b>paliatywna</b>: redukcja objawów w zaawansowanej chorobie (np. bóle kostne, ucisk rdzenia), zwykle niższe dawki/krótszy schemat.</p>
+
+<h3>Radiochirurgia (SRS)</h3>
+<p>Podanie z zastosowaniem wiązek zewnętrznych pojedynczej, wysokiej ablacyjnej dawki promieniowania na guz, z zapewnieniem szybkiego spadku dawki poza jego obrębem (stereotaktyczna precyzja) — stosowana głównie w przerzutach do mózgu i małych guzach.</p>
+
+<h3>Brachyterapia</h3>
+<p>Radioterapia z wykorzystaniem źródeł promieniowania umieszczonych <b>bezpośrednio w guzie lub jego bliskim sąsiedztwie</b> (np. aplikatory dopochwowe, doprzełykowe, śródpęcherzowe) — NIE jest to podawanie doustnych/dożylnych radioizotopów ani terapia wiązką zewnętrzną z przyspieszacza liniowego.</p>
+
+<h3>Tomosynteza</h3>
+<p>Rodzaj mammografii trójwymiarowej (rekonstrukcja warstw piersi z serii projekcji rentgenowskich) — nie ma nic wspólnego z PET czy scyntygrafią.</p>
+
+<h3>Radioterapia w raku odbytnicy</h3>
+<p>Może być stosowana: przedoperacyjnie (neoadjuwantowo — najczęściej), pooperacyjnie, jako samodzielna metoda definitywna (np. przy przeciwwskazaniach do operacji) oraz paliatywnie.</p>
+</div>
+
+<h2 id="immuno">🎯 Immunoterapia i terapie celowane</h2>
+<div class="section">
+<ul>
+<li>Receptor <b>PD-1</b> znajduje się na limfocytach T (immunologicznych), a <b>PD-L1</b> — głównie na komórkach nowotworowych (oraz komórkach prezentujących antygen). To odwrotność częstej pomyłki: PD-1 = komórka odpornościowa, PD-L1 = nowotwór.</li>
+<li>Odpowiedź na immunoterapię (regresja guza) bywa <b>opóźniona</b> — zwykle trwa miesiące, a nie kilka tygodni (to różni ją od klasycznej chemioterapii).</li>
+<li>Zjawisko pseudoprogresji (pozorne powiększenie zmian przed odpowiedzią) obserwuje się u <b>&lt;10%</b> leczonych (nie u ~40%).</li>
+<li>Działania niepożądane (irAE) zależne od klasy leku: anty-CTLA4 (np. ipilimumab) — częstsze i cięższe irAE (nawet 20-25%), anty-PD1/PD-L1 — rzadziej (nie "rzadko &lt;10%" jako uniwersalna reguła — to zależy od klasy leku).</li>
+<li>CTLA-4 i PD-1 — kluczowe w wygaszaniu (hamowaniu) odpowiedzi immunologicznej (immune checkpoints).</li>
+</ul>
+<div class="danger">Uwaga: pytanie bazowe "wskaż nieprawidłowe: pembrolizumab – CTLA4" — to FAŁSZYWE zestawienie, bo pembrolizumab jest inhibitorem <b>PD-1</b>, a nie CTLA4 (CTLA4 blokuje ipilimumab) — to jest odpowiedź, którą należy zaznaczyć jako nieprawidłową.</div>
+</div>
+
+<h2 id="stats">📊 RECIST 1.1 i biostatystyka onkologiczna</h2>
+<div class="section">
+
+<h3>RECIST 1.1 — zasady</h3>
+<ul>
+<li>Zmiana mierzalna: średnica &gt;10mm (dla węzłów chłonnych: <b>oś krótka &gt;15mm</b> dla zmian mierzalnych, patologiczny węzeł ≥10mm w osi krótkiej).</li>
+<li>Do oceny wybiera się maksymalnie <b>2 zmiany z jednego narządu</b>, łącznie maks. <b>5 zmian</b> (nie 7, nie 3).</li>
+<li><b>Progresja (PD)</b>: wzrost sumy wymiarów zmian docelowych o ≥20% względem najmniejszej sumy w trakcie leczenia (nadir) LUB pojawienie się nowych zmian.</li>
+<li><b>Częściowa odpowiedź (PR)</b>: zmniejszenie sumy wymiarów zmian docelowych o ≥30% względem wartości wyjściowej (baseline) — <b>UWAGA: nie 20%!</b> To częsta pułapka w pytaniach z bazy (niektóre pytania podają błędnie "20%" jako dystraktor).</li>
+<li><b>Całkowita odpowiedź (CR)</b>: zniknięcie wszystkich zmian docelowych i pozadocelowych.</li>
+<li><b>Stabilizacja (SD)</b>: ani PR, ani PD.</li>
+</ul>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Przykład: zmiany docelowe 25mm+35mm+40mm (suma 100mm) → po leczeniu 27+34+41 (suma 102mm)</div>
+<div class="ans">Wzrost sumy o 2% (102 vs 100mm) — to za mało na progresję (próg to +20%) i za mało na regresję → <span class="correct">stabilizacja choroby (SD)</span>.</div>
+</div>
+<div class="q" onclick="this.classList.toggle('open')">
+<div class="head">Przykład: wątroba 30+40mm, płuca 13+17mm (suma 100mm) → po leczeniu 25+35 i 12+15mm (suma 87mm)</div>
+<div class="ans">Zmniejszenie o 13% — poniżej progu 30% wymaganego dla PR → <span class="correct">stabilizacja choroby (SD)</span> (nie częściowa regresja — częsta pomyłka, bo intuicyjnie "się zmniejszyło", ale nie wystarczająco wg RECIST).</div>
+</div>
+
+<h3>Biostatystyka</h3>
+<ul>
+<li><b>Overall survival (OS)</b> liczony jest od dnia <b>randomizacji</b> (przydzielenia do grupy badania) do zgonu <b>z jakiejkolwiek przyczyny</b> (nie tylko z powodu nowotworu, i nie od dnia podania pierwszej dawki leku).</li>
+<li>Najczęstsza metoda szacowania funkcji przeżycia w badaniach klinicznych: <b>estymator Kaplana-Meiera</b> (uwzględnia dane cenzorowane).</li>
+</ul>
+
+<h3>Krajowy Rejestr Nowotworów (KRN)</h3>
+<p>W Polsce istnieje prawny obowiązek zgłaszania <b>każdego rozpoznania nowotworu inwazyjnego i przedinwazyjnego</b> do Krajowego Rejestru Nowotworów — to nie jest dobrowolne ani ograniczone tylko do inwazyjnych czy kwalifikowanych do leczenia przyczynowego.</p>
+</div>
+
+<h2 id="genetics">🧬 Zespoły dziedziczne i genetyka nowotworowa</h2>
+<div class="section">
+<table>
+<tr><th>Zespół</th><th>Gen</th><th>Nowotwory ryzyka</th><th>Dziedziczenie</th></tr>
+<tr><td>Zespół Li-Fraumeni</td><td>TP53</td><td>mięsaki, rak piersi (młody wiek), guzy mózgu, rak nadnerczy, białaczki</td><td>autosomalne DOMINUJĄCE (nie recesywne!)</td></tr>
+<tr><td>Zespół Lyncha</td><td>MLH1, MSH2, MSH6, PMS2 (geny naprawy DNA - MMR)</td><td>rak jelita grubego, endometrium, jajnika, dróg moczowych</td><td>autosomalne dominujące</td></tr>
+<tr><td>BRCA1/BRCA2</td><td>BRCA1/2</td><td>rak piersi, jajnika, trzustki, prostaty</td><td>autosomalne dominujące</td></tr>
+<tr><td>CDH1</td><td>CDH1 (E-kadheryna)</td><td>rozlany rak żołądka dziedziczny, rak piersi zrazikowy</td><td>autosomalne dominujące</td></tr>
+</table>
+<div class="danger">Pułapki z pytań: Li-Fraumeni dziedziczy się AUTOSOMALNIE DOMINUJĄCO (nie recesywnie), dotyczy obu płci (nie "tylko u mężczyzn"). Zespół Lyncha zwiększa ryzyko nowotworów przewodu pokarmowego + endometrium + jajnika (nie tylko jelita grubego, nie jest to mutacja BRCA — to zupełnie inny szlak molekularny — naprawa niesparowanych zasad DNA, MMR).</div>
+
+<h3>Nowotwory zarodkowe (germinalne)</h3>
+<p>Do nowotworów zarodkowych zaliczamy: rozrodczaka (dysgerminoma/seminoma), zarodczaka (embryonal carcinoma), guza pęcherzyka żółtkowego, potworniaka (dojrzałego/niedojrzałego), nabłoniaka kosmówkowego. <b>Ziarniszczak (granulosa cell tumor) NIE jest</b> nowotworem zarodkowym — wywodzi się z komórek podścieliska/sznurów płciowych.</p>
+</div>
+
+<h2 id="screening">🔬 Profilaktyka i epidemiologia</h2>
+<div class="section">
+<ul>
+<li>Szacunkowa roczna liczba zachorowań na raka piersi w Polsce: ok. <b>20 tysięcy</b>.</li>
+<li>Program przesiewowy mammografii w Polsce: kobiety <b>45-74 r.ż.</b>, co 2 lata (zaktualizowany zakres wiekowy — wcześniej było 50-69).</li>
+<li>U nosicielek mutacji BRCA1/2: kontrolne badania obrazowe piersi zalecane od młodszego wieku (MR od 25 r.ż., mammografia od 30 r.ż., co 12 miesięcy).</li>
+<li>Samobadanie piersi jest elementem edukacji, zwłaszcza u młodszych kobiet (poza formalnym programem przesiewowym populacyjnym opartym na mammografii).</li>
+</ul>
+
+<h3>Nowotwory wymagające histopatologii vs bez niej</h3>
+<p>Zasadniczo <b>każdy nowotwór złośliwy wymaga potwierdzenia histopatologicznego</b> przed leczeniem onkologicznym. Wyjątki, gdzie rozpoznanie można postawić na podstawie samego obrazu klinicznego/obrazowego (w wybranych, typowych przypadkach): <b>rak wątrobowokomórkowy (HCC)</b> — typowy obraz w wielofazowym TK/MR (wzmocnienie tętnicze + wypłukiwanie w fazie żylnej) u pacjenta z marskością wątroby; niekiedy również <b>czerniak błony naczyniowej oka</b> (biopsja kontrowersyjna, ryzyko rozsiewu) oraz w niektórych wytycznych <b>rak nerkowokomórkowy</b> w typowych przypadkach na podstawie samej diagnostyki obrazowej — to zagadnienie sporne między pytaniami z różnych sesji egzaminacyjnych ⚠, sprawdź aktualne wytyczne swojego wykładowcy (Kraj).</p>
+</div>
+
+<p style="color:var(--muted);margin-top:60px;font-size:13px;">Kompendium sporządzone na podstawie baz pytań z egzaminów z onkologii (2024/2025) oraz uzupełnień merytorycznych. Punkty oznaczone jako sporne (⚠) wymagają weryfikacji z aktualnymi wytycznymi/wykładowcą przed egzaminem.</p>
+
+
+</section>
+<hr class="sep">
+<section id="part-leczenie" class="filepart">
+<div class="filetitle">💊 Schematy leczenia wg nowotworu i stadium</div>
+
+<h1>💊 Onkologia — schematy leczenia wg nowotworu i stadium</h1>
+<p style="color:var(--muted)">Szybka ściąga: rozpoznanie → stadium → leczenie. Nie zastępuje pełnych wytycznych, ale daje "co z czym" na egzamin.</p>
+
+<h2>🎀 Rak piersi</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>Wczesny, operacyjny</td><td>zabieg (BCT+RT lub mastektomia) + leczenie systemowe wg podtypu</td></tr>
+<tr><td>Luminalny A (ER+/niski Ki67)</td><td>hormonoterapia 5 lat (tamoksyfen / inhibitor aromatazy ± analog GnRH)</td></tr>
+<tr><td>Luminalny B HER2-</td><td>hormonoterapia + chemioterapia uzupełniająca</td></tr>
+<tr><td>HER2+</td><td>chemioterapia + <span class="drug">trastuzumab ± pertuzumab</span> (+ hormonoterapia jeśli ER+)</td></tr>
+<tr><td>Potrójnie ujemny (TNBC)</td><td>chemioterapia (± immunoterapia przy PD-L1+, ± PARP-inhibitor przy BRCA+)</td></tr>
+<tr><td>Miejscowo zaawansowany / duży guz</td><td>chemioterapia neoadjuwantowa → operacja → RT (± dalsze leczenie systemowe)</td></tr>
+<tr><td>Rozsiany, ER+/HER2-</td><td>hormonoterapia + inhibitor CDK4/6 (np. <span class="drug">abemacyklib</span>)</td></tr>
+<tr><td>Rozsiany, HER2+</td><td>anty-HER2 (trastuzumab/pertuzumab/T-DM1/trastuzumab-derukstekan) + chemioterapia</td></tr>
+<tr><td>Rozsiany, TNBC</td><td>chemioterapia ± immunoterapia (pembrolizumab jeśli PD-L1+), sacituzumab govitecan</td></tr>
+</table>
+
+<h2>🌸 Ginekologia onkologiczna</h2>
+<table>
+<tr><th>Nowotwór / stadium</th><th>Leczenie</th></tr>
+<tr><td><b>Jajnik</b> — <span class="stage">wczesny (IA-IB, niskie ryzyko)</span></td><td>zabieg operacyjny (cytoredukcja) BEZ chemioterapii</td></tr>
+<tr><td><b>Jajnik</b> — <span class="stage">wyższe stadium / wysokie ryzyko</span></td><td>operacja + chemioterapia uzupełniająca (karboplatyna+paklitaksel)</td></tr>
+<tr><td><b>Jajnik</b> — <span class="stage">zaawansowany (III-IV)</span></td><td>cytoredukcja (pierwotna lub odroczona po chemii neoadj.) + chemioterapia + <span class="drug">bewacyzumab</span> i/lub <span class="drug">PARP-inhibitor</span> (olaparyb, zwłaszcza BRCA+) w podtrzymaniu</td></tr>
+<tr><td><b>Endometrium</b> — wczesny</td><td>histerektomia z adneksektomią ± limfadenektomia</td></tr>
+<tr><td><b>Endometrium</b> — wysokie ryzyko / zaawansowany</td><td>operacja + radioterapia ± chemioterapia; hormonoterapia (progestageny) w wybranych/hormonozależnych</td></tr>
+<tr><td><b>Szyjka macicy</b> — wczesny</td><td>operacja radykalna (Wertheim) ± RT uzupełniająca</td></tr>
+<tr><td><b>Szyjka macicy</b> — miejscowo zaawansowany</td><td>radykalna radiochemioterapia (cisplatyna + RT)</td></tr>
+<tr><td><b>Kanał odbytu</b> — bez przerzutów węzłowych</td><td>radykalna radiochemioterapia (5-FU/mitomycyna + RT) — NIE operacja jako 1. wybór</td></tr>
+</table>
+
+<h2>🍽️ Przewód pokarmowy</h2>
+<table>
+<tr><th>Nowotwór / sytuacja</th><th>Leczenie</th></tr>
+<tr><td><b>Jelito grube</b> — resekcyjny, st. I-II niskiego ryzyka</td><td>tylko operacja</td></tr>
+<tr><td><b>Jelito grube</b> — st. III (węzły+) lub st. II wysokie ryzyko</td><td>operacja + chemioterapia uzupełniająca (FOLFOX)</td></tr>
+<tr><td><b>Jelito grube</b> — rozsiany, RAS/BRAF wt</td><td>FOLFOX/FOLFIRI + <span class="drug">anty-EGFR</span> (cetuksymab/panitumumab)</td></tr>
+<tr><td><b>Jelito grube</b> — rozsiany, RAS/BRAF zmutowany</td><td>FOLFOX/FOLFIRI + <span class="drug">bewacyzumab</span> (anty-EGFR nieskuteczny)</td></tr>
+<tr><td><b>Jelito grube</b> — MSI-H/dMMR (niezależnie od linii)</td><td>immunoterapia (pembrolizumab)</td></tr>
+<tr><td><b>Odbytnica</b> — miejscowo zaawansowana</td><td>RT/RCHT przedoperacyjna → operacja (TME) ± chemio uzupełniająca</td></tr>
+<tr><td><b>Żołądek</b> — resekcyjny, zaawansowany miejscowo</td><td>chemioterapia okołooperacyjna (FLOT: przed- i pooperacyjna) + gastrektomia z limfadenektomią D2</td></tr>
+<tr><td><b>Żołądek</b> — rozsiany, HER2+</td><td>chemioterapia + <span class="drug">trastuzumab</span></td></tr>
+<tr><td><b>Żołądek</b> — rozsiany, HER2-</td><td>chemioterapia ± immunoterapia (jeśli PD-L1 wysoki)</td></tr>
+<tr><td><b>Przełyk</b> (odc. szyjny, płaskonabłonkowy)</td><td>radykalna chemioradioterapia (nie operacja)</td></tr>
+<tr><td><b>Połączenie żołądkowo-przełykowe</b>, cT3+węzły</td><td>chemioterapia okołooperacyjna + operacja</td></tr>
+<tr><td><b>Trzustka</b> — resekcyjny</td><td>operacja (Whipple dla głowy) + chemioterapia uzupełniająca</td></tr>
+<tr><td><b>Trzustka</b> — granicznie resekcyjny</td><td>chemioterapia neoadjuwantowa → ocena → operacja</td></tr>
+<tr><td><b>Trzustka</b> — rozsiany</td><td>chemioterapia (FOLFIRINOX / gemcytabina+nab-paklitaksel); chirurgia paliatywna nie ma zastosowania</td></tr>
+<tr><td><b>GIST</b></td><td>operacja ± <span class="drug">imatynib</span> (CD117/c-KIT+) neo/adjuwantowo lub w rozsiewie</td></tr>
+</table>
+
+<h2>🫁 Płuco</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>NDRP, wczesny, operacyjny</td><td>resekcja ± chemioterapia uzupełniająca (± immunoterapia adjuwantowa w wybranych)</td></tr>
+<tr><td>NDRP, nieoperacyjny miejscowo zaawansowany (np. III)</td><td>radykalna chemioradioterapia ± konsolidacja immunoterapią (durwalumab)</td></tr>
+<tr><td>NDRP, obwodowy, mały, złe ryzyko operacyjne</td><td>SBRT (radioterapia stereotaktyczna) jako alternatywa dla operacji</td></tr>
+<tr><td>NDRP rozsiany, EGFR+/ALK+/ROS1+</td><td>terapia celowana TKI (gefitynib/ozymertynib, alektynib, kryzotynib)</td></tr>
+<tr><td>NDRP rozsiany, PD-L1≥50%, bez mutacji sterowniczych</td><td>immunoterapia samodzielna (pembrolizumab)</td></tr>
+<tr><td>NDRP rozsiany, PD-L1 niski/ujemny, bez mutacji</td><td>immunochemioterapia (chemio + anty-PD1)</td></tr>
+<tr><td>SCLC (rak drobnokomórkowy) — ograniczony</td><td>chemioradioterapia (nie operacja)</td></tr>
+<tr><td>SCLC — rozsiany</td><td>chemioterapia (platyna+etopozyd) + immunoterapia (atezolizumab/durwalumab)</td></tr>
+</table>
+
+<h2>🩺 Urologia</h2>
+<table>
+<tr><th>Nowotwór / sytuacja</th><th>Leczenie</th></tr>
+<tr><td><b>Prostata</b> — niskie ryzyko, dobry stan ogólny</td><td>aktywny nadzór lub prostatektomia radykalna / RT radykalna</td></tr>
+<tr><td><b>Prostata</b> — niskie ryzyko + zły stan ogólny/obciążenia</td><td>obserwacja (watchful waiting)</td></tr>
+<tr><td><b>Prostata</b> — wysokie ryzyko, miejscowo zaawansowany</td><td>RT radykalna + hormonoterapia (analog LHRH) długoterminowo</td></tr>
+<tr><td><b>Prostata</b> — rozsiany, hormonoczuły</td><td>hormonoterapia (kastracja) ± <span class="drug">docetaksel</span> lub nowej generacji anty-androgen (abirateron, enzalutamid)</td></tr>
+<tr><td><b>Prostata</b> — oporny na kastrację (mCRPC)</td><td>abirateron/enzalutamid, docetaksel, kabazytaksel, radium-223 (przerzuty kostne)</td></tr>
+<tr><td><b>Nerka</b> — zlokalizowany, resekcyjny</td><td>nefrektomia (radykalna lub częściowa) → OBSERWACJA (bez leczenia uzupełniającego rutynowo)</td></tr>
+<tr><td><b>Nerka</b> — po resekcji, wysokie ryzyko nawrotu</td><td>rozważyć immunoterapię uzupełniającą (pembrolizumab)</td></tr>
+<tr><td><b>Nerka</b> — rozsiany</td><td>immunoterapia (niwolumab+ipilimumab) lub immunoterapia+TKI (np. + <span class="drug">sunitynib/kabozantynib</span>)</td></tr>
+<tr><td><b>Jądro</b> — każde stadium, pierwszy krok</td><td><span class="drug">orchidektomia</span> radykalna</td></tr>
+<tr><td><b>Jądro</b> — po orchidektomii, rozsiew/wysokie ryzyko</td><td>chemioterapia BEP (bleomycyna+etopozyd+cisplatyna)</td></tr>
+<tr><td><b>Pęcherz moczowy</b> — nieinwazyjny (powierzchowny)</td><td>TURBT + wlewki dopęcherzowe (BCG lub chemioterapia)</td></tr>
+<tr><td><b>Pęcherz moczowy</b> — naciekający mięśniówkę</td><td>cystektomia radykalna ± chemioterapia neoadjuwantowa (cisplatyna-based)</td></tr>
+<tr><td><b>Pęcherz moczowy</b> — rozsiany</td><td>chemioterapia platynowa → immunoterapia w podtrzymaniu / II linii</td></tr>
+</table>
+
+<h2>🩹 Skóra / czerniak</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>BCC (rak podstawnokomórkowy)</td><td>wycięcie chirurgiczne (± RT jeśli nieoperacyjny/przeciwwskazania)</td></tr>
+<tr><td>Czerniak, wczesny, zlokalizowany</td><td>wycięcie z odpowiednim marginesem ± biopsja węzła wartowniczego</td></tr>
+<tr><td>Czerniak, uogólniony, BRAF V600+</td><td>inhibitory BRAF+MEK (dabrafenib+trametynib) i/lub immunoterapia</td></tr>
+<tr><td>Czerniak, uogólniony, BRAF wild-type</td><td>immunoterapia (anty-PD1 ± anty-CTLA4)</td></tr>
+</table>
+
+<h2>👄 Głowa i szyja</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>Wczesny, operacyjny</td><td>operacja ± RT uzupełniająca</td></tr>
+<tr><td>Miejscowo zaawansowany, nieoperacyjny</td><td>radykalna chemioradioterapia (cisplatyna + RT)</td></tr>
+<tr><td>Paliatywny/rozsiany</td><td>chemioterapia (cisplatyna-based, schemat EXTREME z cetuksymabem) lub immunoterapia po niepowodzeniu platyny</td></tr>
+</table>
+
+<h2>🧠 OUN</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>Oponiak mały, bezobjawowy</td><td>obserwacja (MR kontrolne) — wycięcie tylko przy progresji/objawach</td></tr>
+<tr><td>Glejak wysokiego stopnia (GBM), operacyjny</td><td>maksymalna bezpieczna resekcja → RT + <span class="drug">temozolomid</span> (skuteczność zależna od metylacji MGMT)</td></tr>
+<tr><td>Skąpodrzewiak z kodelecją 1p/19q</td><td>RT + chemioterapia (PCV lub temozolomid) — dobra odpowiedź</td></tr>
+<tr><td>Przerzuty do mózgu, 1-3 zmiany</td><td>radiochirurgia stereotaktyczna (SRS) ± operacja</td></tr>
+<tr><td>Przerzuty do mózgu, liczne zmiany</td><td>napromienianie całego mózgu (WBRT)</td></tr>
+<tr><td>Ucisk rdzenia kręgowego (przerzuty)</td><td>deksametazon NIEZWŁOCZNIE → pilna RT (hipofrakcjonowana) lub neurochirurgia</td></tr>
+</table>
+
+<h2>🎗️ Hematologia / stany szczególne</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th></tr>
+<tr><td>Zespół lizy guza</td><td>nawodnienie i.v. + allopurynol/rasburykaza + monitorowanie elektrolitów</td></tr>
+<tr><td>Hiperkalcemia paranowotworowa</td><td>nawodnienie NaCl 0,9% + bisfosfonian (kwas zoledronowy) ± kalcytonina/deksametazon</td></tr>
+<tr><td>Niedokrwistość onkologiczna (paliatywnie)</td><td>żelazo (jeśli niedobór), leki stymulujące erytropoezę, transfuzje wg wskazań</td></tr>
+<tr><td>Immunologiczne zapalenie jelita (irAE, stopień ≥3)</td><td>hospitalizacja + metyloprednizolon 1mg/kg + wstrzymanie ICI (± infliksymab jeśli brak odpowiedzi)</td></tr>
+</table>
+
+<div class="note">To jest skrócona "mapa decyzyjna" — w realnych przypadkach klinicznych dodatkowo liczą się: stan sprawności (ECOG), choroby współistniejące, wiek, wynik badań molekularnych i preferencje pacjenta. Traktuj to jako szkielet do zawieszenia szczegółów z dużego kompendium.</div>
+
+
+</section>
+<hr class="sep">
+<section id="part-czas" class="filepart">
+<div class="filetitle">⏱️ Czas leczenia wg skal (Gleason/FIGO/TNM)</div>
+
+<h1>⏱️ Leczenie i CZAS leczenia wg podtypu, stopnia i skali</h1>
+<p style="color:var(--muted)">Uzupełnienie o konkretne <b>czasy trwania</b> terapii w zależności od skal klasyfikacyjnych (Gleason/ISUP, FIGO, TNM, ryzyko nawrotu). Oparte na wytycznych ESMO/NCCN/PTOK — traktuj jako orientacyjny szkielet, bo dokładne schematy bywają aktualizowane.</p>
+
+<h2>🎀 Rak piersi — czas hormonoterapii i chemioterapii</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas trwania</th></tr>
+<tr><td>Luminalny, niskie ryzyko nawrotu</td><td>tamoksyfen lub inhibitor aromatazy</td><td class="dur">5 lat</td></tr>
+<tr><td>Luminalny, wysokie ryzyko nawrotu (węzły+, młody wiek, wysoki Ki67)</td><td>hormonoterapia przedłużona</td><td class="dur">do 10 lat</td></tr>
+<tr><td>Premenopauzalne, wysokie ryzyko</td><td>tamoksyfen/AI + analog LHRH (wygaszenie jajników)</td><td class="dur">5 lat (analog LHRH zwykle 5 lat)</td></tr>
+<tr><td>Chemioterapia uzupełniająca (AC-T, TC i inne)</td><td>zależnie od schematu</td><td class="dur">ok. 12–20 tygodni (4-8 cykli, co 2-3 tyg.)</td></tr>
+<tr><td>HER2+, trastuzumab uzupełniający</td><td>trastuzumab ± pertuzumab</td><td class="dur">1 rok (łącznie z chemioterapią)</td></tr>
+<tr><td>Rozsiew, ER+/HER2-, inhibitor CDK4/6 + hormonoterapia</td><td>abemacyklib/palbocyklib/ribocyklib</td><td class="dur">do progresji choroby lub nietolerancji (nie ma z góry ustalonego czasu)</td></tr>
+<tr><td>Rozsiew — ogólna zasada</td><td>leczenie systemowe</td><td class="dur">kontynuacja do progresji/nieakceptowalnej toksyczności</td></tr>
+</table>
+<div class="note">Zapamiętaj: w chorobie <b>wczesnej/uzupełniającej</b> czas leczenia jest z góry ustalony (np. "5 lat", "1 rok", "6 miesięcy"). W chorobie <b>rozsianej/paliatywnej</b> leczenie z reguły trwa <b>do progresji lub nietolerancji</b> — to jest ogólna zasada dla większości nowotworów lite w stadium uogólnienia.</div>
+
+<h2>🩺 Rak prostaty — wg skali Gleasona / grup ISUP i ryzyka</h2>
+<table>
+<tr><th>Suma Gleasona</th><th>Grupa ISUP</th><th>Kategoria ryzyka (z PSA, T)</th></tr>
+<tr><td>≤6 (3+3)</td><td>1</td><td>niskie ryzyko</td></tr>
+<tr><td>7 (3+4)</td><td>2</td><td>pośrednie (korzystne)</td></tr>
+<tr><td>7 (4+3)</td><td>3</td><td>pośrednie (niekorzystne)</td></tr>
+<tr><td>8</td><td>4</td><td>wysokie ryzyko</td></tr>
+<tr><td>9-10</td><td>5</td><td>bardzo wysokie ryzyko</td></tr>
+</table>
+<table>
+<tr><th>Grupa ryzyka</th><th>Leczenie</th><th>Czas trwania hormonoterapii (ADT)</th></tr>
+<tr><td>Niskie ryzyko</td><td>aktywny nadzór LUB prostatektomia/RT radykalna (bez ADT)</td><td>brak ADT</td></tr>
+<tr><td>Pośrednie</td><td>RT radykalna + ADT krótkoterminowa</td><td class="dur">4–6 miesięcy</td></tr>
+<tr><td>Wysokie / bardzo wysokie</td><td>RT radykalna + ADT długoterminowa</td><td class="dur">2–3 lata (niekiedy do 3 lat)</td></tr>
+<tr><td>Rozsiew, hormonowrażliwy</td><td>ADT ± docetaksel / abirateron / enzalutamid</td><td class="dur">ADT bezterminowo (do progresji do CRPC)</td></tr>
+<tr><td>Oporny na kastrację (mCRPC)</td><td>abirateron, enzalutamid, docetaksel, kabazytaksel, radium-223</td><td class="dur">do progresji</td></tr>
+</table>
+<div class="note">Poziom testosteronu &lt;50 ng/dl (~1,7 nmol/l) definiuje "poziom kastracyjny" — próg oceny skuteczności ADT.</div>
+
+<h2>🌸 Rak jajnika — wg FIGO</h2>
+<table>
+<tr><th>FIGO</th><th>Opis</th><th>Leczenie</th><th>Czas chemioterapii</th></tr>
+<tr><td class="stage">IA-IB, G1-G2</td><td>ograniczony do jajnika/jajników, niski stopień</td><td>operacja, BEZ chemioterapii</td><td>-</td></tr>
+<tr><td class="stage">IA-IC wysokiego ryzyka / IC / IIA-IIB</td><td>wyższe ryzyko nawrotu</td><td>operacja + chemioterapia uzupełniająca</td><td class="dur">3-6 cykli (co 3 tyg.)</td></tr>
+<tr><td class="stage">III-IV (zaawansowany)</td><td>rozsiew w jamie brzusznej / przerzuty odległe</td><td>cytoredukcja + chemioterapia (karboplatyna+paklitaksel) ± bewacyzumab ± PARP-inhibitor</td><td class="dur">6 cykli chemioterapii; bewacyzumab do 15 mies. łącznie; PARP-inhibitor (olaparyb) do 2 lat w podtrzymaniu (BRCA+)</td></tr>
+</table>
+
+<h2>🌸 Rak szyjki macicy — wg FIGO</h2>
+<table>
+<tr><th>FIGO</th><th>Leczenie</th><th>Czas / uwagi</th></tr>
+<tr><td class="stage">IA1</td><td>konizacja / prosta histerektomia</td><td>-</td></tr>
+<tr><td class="stage">IA2-IB2, IIA1</td><td>radykalna histerektomia (Wertheim) + limfadenektomia</td><td>± RT uzupełniająca przy czynnikach ryzyka</td></tr>
+<tr><td class="stage">IB3-IVA (miejscowo zaawansowany)</td><td>radykalna radiochemioterapia (cisplatyna co tydzień + RT teleterapia + brachyterapia)</td><td class="dur">RT ok. 5-6 tygodni + cisplatyna co 7 dni (5-6 dawek) + ew. dopełniająca immunoterapia (pembrolizumab) do 2 lat w wybranych przypadkach</td></tr>
+<tr><td class="stage">IVB (rozsiew)</td><td>chemioterapia ± bewacyzumab ± immunoterapia</td><td class="dur">do progresji</td></tr>
+</table>
+
+<h2>🌸 Rak endometrium — wg FIGO i typu</h2>
+<table>
+<tr><th>FIGO / ryzyko</th><th>Leczenie</th><th>Czas / uwagi</th></tr>
+<tr><td class="stage">IA, niskie ryzyko, typ endometrioidalny G1-G2</td><td>histerektomia z adneksektomią</td><td>bez leczenia uzupełniającego</td></tr>
+<tr><td class="stage">IB / II, pośrednie ryzyko</td><td>operacja + brachyterapia dopochwowa</td><td class="dur">krótki schemat (kilka frakcji)</td></tr>
+<tr><td class="stage">III (wysokie ryzyko, węzły+)</td><td>operacja + RT miednicy ± chemioterapia uzupełniająca</td><td class="dur">chemioterapia zwykle 4-6 cykli</td></tr>
+<tr><td class="stage">IV / rozsiew, hormonozależny</td><td>hormonoterapia (progestageny) w wybranych przypadkach</td><td class="dur">do progresji</td></tr>
+</table>
+
+<h2>🍽️ Rak jelita grubego — wg stopnia zaawansowania (TNM)</h2>
+<table>
+<tr><th>Stopień</th><th>Leczenie</th><th>Czas chemioterapii uzupełniającej</th></tr>
+<tr><td class="stage">I</td><td>tylko operacja</td><td>-</td></tr>
+<tr><td class="stage">II, niskie ryzyko</td><td>obserwacja (chemioterapia zwykle niepotrzebna)</td><td>-</td></tr>
+<tr><td class="stage">II, wysokie ryzyko (perforacja, T4, niska liczba ocenionych węzłów, G3)</td><td>rozważyć chemioterapię uzupełniającą (fluoropirymidyna ± oksaliplatyna)</td><td class="dur">3-6 miesięcy</td></tr>
+<tr><td class="stage">III (węzły+)</td><td>chemioterapia uzupełniająca (FOLFOX/CAPOX)</td><td class="dur"><b>3 miesiące</b> (niskie ryzyko, wg badania IDEA) lub <b>6 miesięcy</b> (wysokie ryzyko: T4 i/lub N2)</td></tr>
+<tr><td class="stage">IV (rozsiew), resekcyjne przerzuty</td><td>chemioterapia okołooperacyjna + resekcja przerzutów (np. wątroby)</td><td class="dur">łącznie ok. 6 miesięcy (przed- i pooperacyjnie)</td></tr>
+<tr><td class="stage">IV, nieresekcyjny rozsiew</td><td>chemioterapia ± anty-EGFR (RAS/BRAF wt) lub ± bewacyzumab, lub immunoterapia (MSI-H)</td><td class="dur">do progresji (najczęściej z przerwami/"chemo holiday" po indukcji)</td></tr>
+</table>
+<div class="note">Badanie IDEA (2018) zmieniło standard: w stopniu III niskiego ryzyka (T1-3N1) można skrócić FOLFOX/CAPOX do <b>3 miesięcy</b> zamiast klasycznych 6 miesięcy, z podobną skutecznością i mniejszą neurotoksycznością — to ważne aktualne pytanie egzaminacyjne.</div>
+
+<h2>🍽️ Rak odbytnicy — wg stopnia</h2>
+<table>
+<tr><th>Stopień</th><th>Leczenie</th><th>Czas / schemat</th></tr>
+<tr><td class="stage">I</td><td>operacja (TME) ± lokalna resekcja w wybranych</td><td>-</td></tr>
+<tr><td class="stage">II-III</td><td>RT/RCHT przedoperacyjna → TME → chemioterapia uzupełniająca</td><td class="dur">RT krótki kurs (5×5 Gy, 1 tydz.) LUB długi kurs RCHT (5-6 tyg. + kapecytabina) → operacja 6-12 tyg. później → chemioterapia uzupełniająca 3-6 mies.</td></tr>
+<tr><td class="stage">Total neoadjuvant therapy (TNT) — nowoczesne podejście</td><td>cała chemioterapia + RCHT przed operacją</td><td class="dur">łącznie ok. 4-6 miesięcy przed zabiegiem, część chorych osiąga całkowitą odpowiedź kliniczną (opcja "watch and wait")</td></tr>
+</table>
+
+<h2>🍽️ Rak żołądka</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Resekcyjny, miejscowo zaawansowany</td><td>chemioterapia okołooperacyjna (FLOT: 5-FU/leukoworyna/oksaliplatyna/docetaksel)</td><td class="dur">4 cykle przed + 4 cykle po operacji (łącznie ok. 4 miesiące + zabieg)</td></tr>
+<tr><td>Rozsiew, HER2+</td><td>chemioterapia + trastuzumab</td><td class="dur">do progresji</td></tr>
+</table>
+
+<h2>🍽️ Rak trzustki</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Resekcyjny</td><td>operacja + chemioterapia uzupełniająca (FOLFIRINOX zmodyfikowany lub gemcytabina+kapecytabina)</td><td class="dur">6 miesięcy</td></tr>
+<tr><td>Granicznie resekcyjny</td><td>chemioterapia neoadjuwantowa → reocena → operacja</td><td class="dur">zwykle 2-4 miesiące neoadjuwantowo</td></tr>
+<tr><td>Rozsiew, dobry stan ogólny</td><td>FOLFIRINOX lub gemcytabina+nab-paklitaksel</td><td class="dur">do progresji/toksyczności</td></tr>
+</table>
+
+<h2>🫁 Rak płuca (NDRP) — wg stopnia</h2>
+<table>
+<tr><th>Stopień</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td class="stage">I-II (resekcyjny)</td><td>resekcja ± chemioterapia uzupełniająca (jeśli ≥II)</td><td class="dur">chemioterapia uzupełniająca: 4 cykle (ok. 3 miesiące); immunoterapia adjuwantowa (jeśli PD-L1+): do 1 roku</td></tr>
+<tr><td class="stage">III (nieoperacyjny)</td><td>radykalna chemioradioterapia → konsolidacja durwalumabem</td><td class="dur">RCHT ok. 6-7 tyg. → durwalumab do <b>1 roku</b></td></tr>
+<tr><td class="stage">IV (rozsiew)</td><td>terapia celowana (mutacje) lub immuno/immunochemioterapia</td><td class="dur">do progresji; TKI często miesiącami-latami przy dobrej odpowiedzi</td></tr>
+</table>
+
+<h2>🫁 Rak drobnokomórkowy płuca (SCLC)</h2>
+<table>
+<tr><th>Stadium</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Ograniczony (limited stage)</td><td>chemioradioterapia (platyna+etopozyd + RT równoczasowa) ± profilaktyczne napromienianie mózgu (PCI)</td><td class="dur">4 cykle chemioterapii, RT równolegle</td></tr>
+<tr><td>Rozległy (extensive stage)</td><td>chemioterapia + immunoterapia (atezolizumab/durwalumab)</td><td class="dur">4 cykle indukcyjne → immunoterapia w podtrzymaniu do progresji</td></tr>
+</table>
+
+<h2>🩹 Czerniak — wg stopnia AJCC</h2>
+<table>
+<tr><th>Stopień</th><th>Leczenie</th><th>Czas leczenia uzupełniającego</th></tr>
+<tr><td class="stage">I-IIA</td><td>wycięcie z marginesem, obserwacja</td><td>-</td></tr>
+<tr><td class="stage">IIB-IIC / III (węzły+)</td><td>wycięcie + leczenie uzupełniające: immunoterapia (niwolumab/pembrolizumab) lub przy BRAF+ terapia celowana (dabrafenib+trametynib)</td><td class="dur">immunoterapia uzupełniająca: <b>1 rok</b>; terapia celowana uzupełniająca: <b>1 rok</b></td></tr>
+<tr><td class="stage">IV (rozsiew)</td><td>immunoterapia lub terapia celowana (BRAF+)</td><td class="dur">do progresji/nietolerancji</td></tr>
+</table>
+
+<h2>🎗️ Chłoniak Hodgkina — wg stadium Ann Arbor</h2>
+<table>
+<tr><th>Stadium</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td class="stage">I-II (ograniczony), bez czynników ryzyka</td><td>ABVD (2-4 cykle) + RT na pole zajęte</td><td class="dur">ok. 2-4 miesiące chemioterapii + RT</td></tr>
+<tr><td class="stage">III-IV (zaawansowany)</td><td>ABVD (lub BEACOPP eskalowany w wybranych)</td><td class="dur">6-8 cykli (ok. 6 miesięcy)</td></tr>
+</table>
+
+<h2>🩺 Rak jądra — wg stadium i grup ryzyka (IGCCCG)</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Stadium I (bez przerzutów), po orchidektomii</td><td>aktywny nadzór LUB 1 cykl chemioterapii uzupełniającej (nasieniak: karboplatyna; nienasieniak: BEP) LUB RT (tylko nasieniaki)</td><td class="dur">1 cykl (uzupełniająco) lub obserwacja wieloletnia</td></tr>
+<tr><td>Rozsiew, dobre rokowanie (IGCCCG good risk)</td><td>chemioterapia BEP</td><td class="dur">3 cykle</td></tr>
+<tr><td>Rozsiew, pośrednie/złe rokowanie</td><td>chemioterapia BEP</td><td class="dur">4 cykle</td></tr>
+</table>
+
+<h2>🩺 Rak pęcherza moczowego</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Nieinwazyjny, wysokie ryzyko</td><td>TURBT + wlewki BCG dopęcherzowe</td><td class="dur">indukcja 6 tyg. + podtrzymanie do 1-3 lat</td></tr>
+<tr><td>Naciekający mięśniówkę</td><td>chemioterapia neoadjuwantowa (cisplatyna-based) + cystektomia</td><td class="dur">chemioterapia neoadjuwantowa: 3-4 cykle (ok. 3 miesiące) przed zabiegiem</td></tr>
+</table>
+
+<h2>🧠 Glejak wielopostaciowy (GBM)</h2>
+<table>
+<tr><th>Sytuacja</th><th>Leczenie</th><th>Czas</th></tr>
+<tr><td>Po resekcji</td><td>RT (6 tyg.) + jednoczasowo temozolomid → temozolomid w podtrzymaniu</td><td class="dur">RT+TMZ jednoczasowo: 6 tygodni; TMZ w podtrzymaniu: <b>6 cykli (ok. 6 miesięcy)</b>, schemat Stupp</td></tr>
+</table>
+
+<h2>📌 Ogólne zasady zapamiętywania czasu leczenia</h2>
+<div class="scheme">HORMONOTERAPIA (rak piersi, prostata early)   → LATA (5, czasem 10 / 2-3 dla ADT wysokiego ryzyka)
+CHEMIOTERAPIA UZUPEŁNIAJĄCA (adjuwantowa)      → MIESIĄCE (3-6 mies., 4-8 cykli)
+IMMUNOTERAPIA UZUPEŁNIAJĄCA (adjuwantowa)      → 1 ROK (czerniak, NDRP, RCHT+durwalumab)
+LECZENIE W CHOROBIE ROZSIANEJ (paliatywne)     → DO PROGRESJI / NIETOLERANCJI (bez sztywnego czasu)
+RADIOTERAPIA RADYKALNA                          → TYGODNIE (typowo 5-7 tygodni frakcjonowania konwencjonalnego)
+RADIOTERAPIA PALIATYWNA                         → DNI-TYGODNIE (krótkie schematy, np. 1-10 frakcji)</div>
+
+<div class="danger">Pamiętaj: dokładne czasy trwania bywają aktualizowane w kolejnych wytycznych (ESMO/NCCN/PTOK) i mogą się różnić między ośrodkami — jeśli pytanie egzaminacyjne poda inną wartość niż tutaj, kieruj się materiałem z Twojego wykładu/podręcznika (Stec), bo to on jest źródłem odpowiedzi na Twoim egzaminie.</div>
+
+
+</section>
+<hr class="sep">
+<section id="part-markery" class="filepart">
+<div class="filetitle">🧪 Markery nowotworowe</div>
+
+<h1>🧪 Onkologia — markery nowotworowe (ściąga)</h1>
+<p style="color:var(--muted)">Zasada ogólna: <b>żaden marker nie rozpoznaje nowotworu samodzielnie</b> — służą do monitorowania leczenia/nawrotu, oceny rokowania i (rzadko) przesiewu w grupach ryzyka. Rozpoznanie = histopatologia (z nielicznymi wyjątkami — patrz na końcu).</p>
+
+<h2>📋 Marker → nowotwór (najważniejsze skojarzenia)</h2>
+<table>
+<tr><th>Marker</th><th>Główne zastosowanie</th><th>Pułapki / fałszywie dodatnie</th></tr>
+<tr><td><span class="marker">CEA</span></td><td>jelito grube i odbytnica (monitorowanie), także żołądek, trzustka, płuco</td><td>↑ w: marskości wątroby, żółtaczce mechanicznej/cholestazie, u palaczy, w NZJ, chorobie wrzodowej — <b>NIE swoisty</b> dla raka jelita grubego</td></tr>
+<tr><td><span class="marker">CA 19-9</span></td><td>trzustka (monitorowanie, nie przesiew!)</td><td>↑ w cholestazie/zapaleniu trzustki; brak u ~10% osób (Lewis-ujemni) — może być fałszywie prawidłowy</td></tr>
+<tr><td><span class="marker">CA 125</span></td><td>jajnik (monitorowanie, nie samodzielne rozpoznanie)</td><td>↑ w endometriozie, mięśniakach, ciąży, zapaleniu otrzewnej</td></tr>
+<tr><td><span class="marker">HE4</span></td><td>jajnik — składnik testu ROMA (razem z CA125)</td><td>wynik interpretować wg <b>statusu menopauzalnego</b> (różne normy)</td></tr>
+<tr><td><span class="marker">CA 15-3</span></td><td>rak piersi (monitorowanie w chorobie rozsianej)</td><td>niska swoistość, nie do przesiewu</td></tr>
+<tr><td><span class="marker">PSA</span></td><td>rak prostaty — rozpoznanie (wskazanie do biopsji), monitorowanie leczenia</td><td><b>NIE swoisty</b> dla raka — ↑ też w BPH, zapaleniu stercza, po cewnikowaniu/badaniu per rectum</td></tr>
+<tr><td><span class="marker">AFP</span> (alfa-fetoproteina)</td><td>rak wątrobowokomórkowy (HCC), nowotwory zarodkowe jądra/jajnika (guz pęcherzyka żółtkowego)</td><td>fizjologicznie wysokie u noworodków i w ciąży</td></tr>
+<tr><td><span class="marker">β-hCG</span></td><td>nowotwory zarodkowe (jądro, jajnik), ciążowa choroba trofoblastyczna</td><td>↑ w ciąży (oczywiście)</td></tr>
+<tr><td><span class="marker">LDH</span></td><td>nowotwory zarodkowe jądra, chłoniaki, czerniak, międzybłoniak (czynnik rokowniczy)</td><td>bardzo nieswoisty — ↑ w hemolizie, zawale, uszkodzeniu tkanek</td></tr>
+<tr><td><span class="marker">Inhibina</span></td><td>guzy zarodkowe jądra i jajnika (razem z AFP, β-hCG, LDH)</td><td>-</td></tr>
+<tr><td><span class="marker">NSE</span> (enolaza neuronowo-specyficzna)</td><td>rak drobnokomórkowy płuca, nowotwory neuroendokrynne</td><td>-</td></tr>
+<tr><td><span class="marker">Chromogranina A</span></td><td>nowotwory neuroendokrynne (NET), rakowiak</td><td>↑ przy stosowaniu inhibitorów pompy protonowej</td></tr>
+<tr><td><span class="marker">5-HIAA</span> (mocz dobowy)</td><td>zespół rakowiaka (metabolit serotoniny)</td><td>fałszywie ↑ po pokarmach bogatych w tryptofan/serotoninę (banany, awokado, orzechy włoskie, ananas, pomidory)</td></tr>
+<tr><td><span class="marker">Kalcytonina</span></td><td>rak rdzeniasty tarczycy (MTC)</td><td>-</td></tr>
+<tr><td><span class="marker">Tyreoglobulina</span></td><td>rak zróżnicowany tarczycy (pęcherzykowy/brodawkowaty) — monitorowanie po tyreoidektomii</td><td>bezużyteczna przy obecności tarczycy (marker "resztkowej" tkanki)</td></tr>
+<tr><td><span class="marker">β2-mikroglobulina</span></td><td>szpiczak plazmocytowy, chłoniaki — czynnik rokowniczy</td><td>↑ w niewydolności nerek (niezależnie od nowotworu)</td></tr>
+<tr><td><span class="marker">Białko monoklonalne (M-protein)</span></td><td>szpiczak plazmocytowy — rozpoznanie i monitorowanie</td><td>-</td></tr>
+<tr><td><span class="marker">S100</span></td><td>czerniak (monitorowanie w chorobie rozsianej)</td><td>-</td></tr>
+</table>
+
+<h2>🎯 Markery jako zestawy — grupowanie wg nowotworu</h2>
+<table>
+<tr><th>Nowotwór</th><th>Zestaw markerów</th></tr>
+<tr><td>Nowotwory zarodkowe jądra</td><td><span class="marker">AFP + β-hCG + LDH</span> (± inhibina) — używane do stopniowania i oceny odpowiedzi na leczenie</td></tr>
+<tr><td>Rak wątrobowokomórkowy (HCC)</td><td><span class="marker">AFP</span> — silnie podwyższone wspiera rozpoznanie, ale podwyższenie <b>NIE jest warunkiem koniecznym</b> rozpoznania HCC bez histopatologii (ok. 1/3 HCC ma prawidłowe AFP)</td></tr>
+<tr><td>Rak jajnika</td><td><span class="marker">CA125 + HE4</span> (test ROMA) — ocena ryzyka, nie rozpoznanie</td></tr>
+<tr><td>Zespół rakowiaka</td><td><span class="marker">5-HIAA w moczu + chromogranina A</span></td></tr>
+<tr><td>Szpiczak plazmocytowy</td><td><span class="marker">białko M + β2-mikroglobulina</span> + wolne łańcuchy lekkie</td></tr>
+</table>
+
+<h2>⚠️ Pytania-pułapki z baz egzaminacyjnych</h2>
+<div class="danger">
+<b>PSA jest swoisty dla raka gruczołu krokowego</b> — FAŁSZ. PSA jest swoisty dla <i>tkanki</i> prostaty (narządowo), nie dla nowotworu — wzrasta też w BPH, zapaleniu, po zabiegach.
+</div>
+<div class="danger">
+<b>AFP nigdy nie jest podwyższone w nowotworach jądra</b> — FAŁSZ, AFP jest jednym z głównych markerów w nowotworach zarodkowych jądra (guz pęcherzyka żółtkowego, mieszane).
+</div>
+<div class="danger">
+<b>Podwyższenie AFP jest warunkiem koniecznym rozpoznania HCC bez histopatologii</b> — FAŁSZ. HCC można rozpoznać na podstawie typowego obrazu w wielofazowym TK/MR u pacjenta z marskością, niezależnie od poziomu AFP.
+</div>
+<div class="danger">
+<b>CEA wzrasta jedynie w raku jelita grubego i odbytnicy</b> — FAŁSZ. Wzrasta też w raku żołądka, trzustki, płuca oraz w stanach nienowotworowych (patrz tabela wyżej).
+</div>
+<div class="danger">
+<b>Markery stosowane w ocenie zaawansowania nowotworów jądra</b> — poprawna odpowiedź: <span class="marker">AFP, β-hCG, LDH</span> (nie: albumina, nie: CEA/Ca125, nie: TSH).
+</div>
+</div>
+
+<h2>🔬 Nowotwory rozpoznawalne bez histopatologii (wyjątki)</h2>
+<p>Zasadniczo każdy nowotwór wymaga potwierdzenia histopatologicznego. Uznane wyjątki, gdzie w typowych przypadkach rozpoznanie stawia się na podstawie obrazu klinicznego/obrazowego (czasem wspieranego markerem, ale nie na podstawie samego markera):</p>
+<ul>
+<li><b>Rak wątrobowokomórkowy (HCC)</b> — typowy obraz w wielofazowym TK/MR (wzmocnienie w fazie tętniczej + "wypłukiwanie" w fazie żylnej) u pacjenta z marskością wątroby.</li>
+<li><b>Czerniak błony naczyniowej oka</b> — na podstawie badania okulistycznego/USG/OCT; biopsja kontrowersyjna (ryzyko rozsiewu).</li>
+<li><b>Rak nerkowokomórkowy</b> — w niektórych wytycznych, na podstawie typowego obrazu w badaniach obrazowych (sporne ⚠, zależnie od źródła/wykładowcy).</li>
+</ul>
+<div class="note">Żaden z powyższych wyjątków nie działa "przez marker" — nawet HCC rozpoznaje się obrazowo, a nie na podstawie samego AFP.</div>
+
+
+</section>
+<hr class="sep">
+<section id="part-mab_krotki" class="filepart">
+<div class="filetitle">💉 Leki -mab/-nib — klucz i przegląd</div>
+
+<h1>💉 Leki "-mab", "-nib", "-ciclib" itd. — kto na co działa</h1>
+<p style="color:var(--muted)">Końcówki nazw leków biologicznych/celowanych nie są przypadkowe — mówią, jaki to typ cząsteczki. Poniżej klucz + pełna tabela wg celu molekularnego i choroby.</p>
+
+<h2>🔑 Klucz do końcówek nazw</h2>
+<div class="scheme">-MAB   (monoclonal antibody)     → przeciwciało monoklonalne (duża cząsteczka, i.v./s.c.)
+-NIB   (inhibitor)               → mała cząsteczka, inhibitor kinazy (doustny)
+-CICLIB                          → inhibitor CDK (cyclin-dependent kinase)
+-TINIB                          → inhibitor kinazy tyrozynowej (TKI) — podtyp -nib
+-CIRCLIB / -RAFENIB / -METINIB   → konkretne podklasy inhibitorów (BRAF, MEK)
+-TECAN / -VEDOTIN / -DEROTECAN   → końcówka koniugatu przeciwciało-lek (ADC)
+   np. trastuzumab derukstekan, sacituzumab govitecan, brentuksymab wedotin</div>
+
+<h2>🎯 Przeciwciała monoklonalne (-MAB) wg celu molekularnego</h2>
+<table>
+<tr><th>Lek</th><th>Cel (antygen/receptor)</th><th>Główne zastosowanie</th></tr>
+<tr><td><span class="drug">Trastuzumab</span></td><td class="target">HER2</td><td>rak piersi HER2+, rak żołądka HER2+</td></tr>
+<tr><td><span class="drug">Pertuzumab</span></td><td class="target">HER2 (inne miejsce niż trastuzumab)</td><td>rak piersi HER2+ (łącznie z trastuzumabem)</td></tr>
+<tr><td><span class="drug">Cetuksymab</span></td><td class="target">EGFR</td><td>rak jelita grubego RAS/BRAF wt, nowotwory głowy i szyi</td></tr>
+<tr><td><span class="drug">Panitumumab</span></td><td class="target">EGFR</td><td>rak jelita grubego RAS/BRAF wt</td></tr>
+<tr><td><span class="drug">Bewacyzumab</span></td><td class="target">VEGF (ligand)</td><td>jelito grube, jajnik, nerka, NDRP, szyjka macicy — antyangiogenny</td></tr>
+<tr><td><span class="drug">Ramucyrumab</span></td><td class="target">VEGFR2 (receptor)</td><td>żołądek, NDRP, wątrobowokomórkowy</td></tr>
+<tr><td><span class="drug">Rytuksymab</span></td><td class="target">CD20</td><td>chłoniaki B-komórkowe, CLL</td></tr>
+<tr><td><span class="drug">Obinutuzumab</span></td><td class="target">CD20</td><td>chłoniaki, CLL</td></tr>
+<tr><td><span class="drug">Brentuksymab wedotin</span></td><td class="target">CD30 (+ADC z auristatyną)</td><td>chłoniak Hodgkina, ALCL</td></tr>
+<tr><td><span class="drug">Daratumumab</span></td><td class="target">CD38</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Alemtuzumab</span></td><td class="target">CD52</td><td>przewlekła białaczka limfocytowa (CLL)</td></tr>
+<tr><td><span class="drug">Denosumab</span></td><td class="target">RANKL</td><td>przerzuty do kości (zapobieganie SRE), guz olbrzymiokomórkowy kości</td></tr>
+<tr><td><span class="drug">Pembrolizumab</span></td><td class="target">PD-1</td><td>immunoterapia — bardzo szerokie spektrum (czerniak, NDRP, MSI-H, pęcherz, głowa i szyja...)</td></tr>
+<tr><td><span class="drug">Niwolumab</span></td><td class="target">PD-1</td><td>czerniak, NDRP, nerka, chłoniak Hodgkina</td></tr>
+<tr><td><span class="drug">Atezolizumab</span></td><td class="target">PD-L1</td><td>SCLC, NDRP, urotelialny, wątrobowokomórkowy</td></tr>
+<tr><td><span class="drug">Durwalumab</span></td><td class="target">PD-L1</td><td>NDRP (konsolidacja po RCHT), SCLC</td></tr>
+<tr><td><span class="drug">Awelumab</span></td><td class="target">PD-L1</td><td>rak z komórek Merkla, urotelialny</td></tr>
+<tr><td><span class="drug">Ipilimumab</span></td><td class="target">CTLA-4</td><td>czerniak (łącznie z niwolumabem), nerka</td></tr>
+<tr><td><span class="drug">Tremelimumab</span></td><td class="target">CTLA-4</td><td>wątrobowokomórkowy, NDRP (z durwalumabem)</td></tr>
+</table>
+
+<h2>💊 Inhibitory kinaz (-NIB) i inne małe cząsteczki</h2>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Imatynib</span></td><td class="target">c-KIT/CD117, BCR-ABL</td><td>GIST, przewlekła białaczka szpikowa (CBL)</td></tr>
+<tr><td><span class="drug">Gefitynib, Erlotynib, Ozymertynib</span></td><td class="target">EGFR (mutacja aktywująca)</td><td>NDRP EGFR+</td></tr>
+<tr><td><span class="drug">Kryzotynib, Alektynib, Lorlatynib</span></td><td class="target">ALK (rearanżacja)</td><td>NDRP ALK+</td></tr>
+<tr><td><span class="drug">Entrektynib</span></td><td class="target">ROS1, NTRK</td><td>NDRP ROS1+, guzy NTRK+</td></tr>
+<tr><td><span class="drug">Wemurafenib, Dabrafenib</span></td><td class="target">BRAF V600</td><td>czerniak BRAF+ (zwykle z inhibitorem MEK)</td></tr>
+<tr><td><span class="drug">Trametynib, Kobimetynib</span></td><td class="target">MEK</td><td>czerniak BRAF+ (w skojarzeniu z inhibitorem BRAF)</td></tr>
+<tr><td><span class="drug">Sunitynib, Sorafenib, Pazopanib, Kabozantynib</span></td><td class="target">wielokinazowe (VEGFR, PDGFR i inne)</td><td>rak nerki, wątrobowokomórkowy, tarczycy</td></tr>
+<tr><td><span class="drug">Olaparyb, Niraparyb, Rukaparyb</span></td><td class="target">PARP</td><td>rak jajnika/piersi/trzustki/prostaty z mutacją BRCA</td></tr>
+<tr><td><span class="drug">Palbocyklib, Ribocyklib, Abemacyklib</span></td><td class="target">CDK4/6</td><td>rak piersi ER+/HER2- (z hormonoterapią)</td></tr>
+<tr><td><span class="drug">Dazatynib, Nilotynib</span></td><td class="target">BCR-ABL</td><td>przewlekła białaczka szpikowa</td></tr>
+<tr><td><span class="drug">Ibrutynib</span></td><td class="target">BTK</td><td>CLL, chłoniak z komórek płaszcza</td></tr>
+<tr><td><span class="drug">Temozolomid</span></td><td class="target">lek alkilujący (nie -nib, ale kluczowy)</td><td>glejaki (skuteczność zależna od metylacji MGMT)</td></tr>
+</table>
+
+<h2>🧬 Koniugaty przeciwciało-lek (ADC — "ostatnia moda")</h2>
+<table>
+<tr><th>Lek</th><th>Przeciwciało + "ładunek"</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Trastuzumab derukstekan (T-DXd)</span></td><td>anty-HER2 + inhibitor topoizomerazy</td><td>rak piersi HER2+ (także "HER2-low")</td></tr>
+<tr><td><span class="drug">Trastuzumab emtanzyna (T-DM1)</span></td><td>anty-HER2 + emtanzyna (antymitotyk)</td><td>rak piersi HER2+ po niepowodzeniu wcześniejszego leczenia</td></tr>
+<tr><td><span class="drug">Sacituzumab govitecan</span></td><td>anty-Trop2 + SN-38</td><td>potrójnie ujemny rak piersi (TNBC)</td></tr>
+<tr><td><span class="drug">Brentuksymab wedotin</span></td><td>anty-CD30 + auristatyna</td><td>chłoniak Hodgkina, ALCL</td></tr>
+</table>
+
+<h2>⚠️ Częste pomyłki egzaminacyjne</h2>
+<div class="danger"><b>Bewacyzumab / aflibercept</b> to leki <b>anty-VEGF</b>, NIE anty-EGFR — częsta pomyłka, bo bywają wymieniane razem z cetuksymabem w tym samym pytaniu o "leki anty-EGFR".</div>
+<div class="danger"><b>Pembrolizumab</b> to inhibitor <b>PD-1</b>, NIE CTLA-4 (CTLA-4 blokuje ipilimumab/tremelimumab).</div>
+<div class="danger"><b>Abemacyklib i dazatynib</b> to małe cząsteczki (inhibitory kinaz), <b>NIE są przeciwciałami monoklonalnymi</b> — mimo "podobnego klimatu" pytania o przeciwciała monoklonalne "z wyjątkiem" często proszą o wskazanie właśnie jednego z tych leków jako fałszywego.</div>
+<div class="danger"><b>Brentuksymab</b> wiąże <b>CD30</b>, a NIE CD117/c-KIT (to jest cel imatynibu w GIST) — kolejna klasyczna pomyłka w pytaniach o "czynnik predykcyjny – lek".</div>
+<div class="danger"><b>PD-1</b> znajduje się na limfocytach T (komórki odpornościowe), a <b>PD-L1</b> głównie na komórkach nowotworowych — pembrolizumab/niwolumab blokują PD-1, atezolizumab/durwalumab/awelumab blokują PD-L1.</div>
+
+
+</section>
+<hr class="sep">
+<section id="part-mab_pelny" class="filepart">
+<div class="filetitle">💉 Pełna lista przeciwciał monoklonalnych</div>
+
+<h1>💉 Pełna lista przeciwciał monoklonalnych (-mab) w onkologii</h1>
+<p style="color:var(--muted)">Wszystkie kluczowe przeciwciała monoklonalne stosowane w leczeniu nowotworów, pogrupowane wg celu molekularnego, z zastosowaniem klinicznym.</p>
+
+<h2>🎯 Anty-HER2</h2>
+<table>
+<tr><th>Lek</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Trastuzumab</span></td><td>rak piersi HER2+, rak żołądka/połączenia żoł.-przełykowego HER2+</td></tr>
+<tr><td><span class="drug">Pertuzumab</span></td><td>rak piersi HER2+ (zawsze z trastuzumabem, inne miejsce wiązania)</td></tr>
+<tr><td><span class="drug">Trastuzumab emtanzyna (T-DM1)</span> — ADC</td><td>rak piersi HER2+ po niepowodzeniu wcześniejszej terapii</td></tr>
+<tr><td><span class="drug">Trastuzumab derukstekan (T-DXd)</span> — ADC</td><td>rak piersi HER2+ i "HER2-low", rak żołądka HER2+</td></tr>
+<tr><td><span class="drug">Margetuksymab</span></td><td>rak piersi HER2+ (rzadziej stosowany, po wielu liniach)</td></tr>
+</table>
+
+<h2>🎯 Anty-EGFR</h2>
+<table>
+<tr><th>Lek</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Cetuksymab</span></td><td>rak jelita grubego RAS/BRAF wild-type, rak głowy i szyi (± RT lub chemio)</td></tr>
+<tr><td><span class="drug">Panitumumab</span></td><td>rak jelita grubego RAS/BRAF wild-type</td></tr>
+<tr><td><span class="drug">Necytumumab</span></td><td>NDRP płaskonabłonkowy (rzadziej stosowany)</td></tr>
+</table>
+
+<h2>🎯 Anty-VEGF / VEGFR (antyangiogenne)</h2>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Bewacyzumab</span></td><td>VEGF (ligand)</td><td>rak jelita grubego, jajnika, szyjki macicy, nerki, NDRP niepłaskonabłonkowy, glejak (objawowo)</td></tr>
+<tr><td><span class="drug">Ramucyrumab</span></td><td>VEGFR2 (receptor)</td><td>rak żołądka/połączenia Ż-P, NDRP (II linia), wątrobowokomórkowy</td></tr>
+<tr><td><span class="drug">Aflibercept</span> (fuzja receptorowa, nie klasyczne mab)</td><td>"pułapka" VEGF/PlGF</td><td>rak jelita grubego (II linia, z FOLFIRI)</td></tr>
+</table>
+
+<h2>🎯 Immunoterapia — inhibitory punktów kontrolnych</h2>
+<h3>Anty-PD-1</h3>
+<table>
+<tr><th>Lek</th><th>Zastosowanie (przykłady)</th></tr>
+<tr><td><span class="drug">Pembrolizumab</span></td><td>czerniak, NDRP, MSI-H/dMMR (dowolny nowotwór), rak pęcherza, głowy i szyi, nerki, przełyku, endometrium, trójujemny rak piersi (z chemio), chłoniak Hodgkina</td></tr>
+<tr><td><span class="drug">Niwolumab</span></td><td>czerniak, NDRP, rak nerki, chłoniak Hodgkina, rak głowy i szyi, urotelialny, przełyku, wątrobowokomórkowy</td></tr>
+<tr><td><span class="drug">Cemiplimab</span></td><td>rak kolczystokomórkowy skóry (SCC), rak podstawnokomórkowy zaawansowany, NDRP</td></tr>
+<tr><td><span class="drug">Dostarlimab</span></td><td>rak endometrium MSI-H/dMMR, guzy lite dMMR</td></tr>
+</table>
+<h3>Anty-PD-L1</h3>
+<table>
+<tr><th>Lek</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Atezolizumab</span></td><td>SCLC, NDRP, rak urotelialny, rak wątrobowokomórkowy (z bewacyzumabem), czerniak</td></tr>
+<tr><td><span class="drug">Durwalumab</span></td><td>NDRP (konsolidacja po chemioradioterapii, stopień III), SCLC rozległy, drogi żółciowe</td></tr>
+<tr><td><span class="drug">Awelumab</span></td><td>rak z komórek Merkla, rak urotelialny (podtrzymanie)</td></tr>
+</table>
+<h3>Anty-CTLA-4</h3>
+<table>
+<tr><th>Lek</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Ipilimumab</span></td><td>czerniak (z niwolumabem), rak nerki (z niwolumabem), NDRP, rak wątrobowokomórkowy</td></tr>
+<tr><td><span class="drug">Tremelimumab</span></td><td>rak wątrobowokomórkowy (z durwalumabem), NDRP</td></tr>
+</table>
+<h3>Inne cele immunologiczne</h3>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Relatlimab</span></td><td>LAG-3</td><td>czerniak (w skojarzeniu z niwolumabem)</td></tr>
+</table>
+
+<h2>🎯 Anty-CD20 (chłoniaki B-komórkowe, białaczki)</h2>
+<table>
+<tr><th>Lek</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Rytuksymab</span></td><td>chłoniaki nieziarnicze B-komórkowe (DLBCL, chłoniak grudkowy), CLL</td></tr>
+<tr><td><span class="drug">Obinutuzumab</span></td><td>CLL, chłoniak grudkowy (nowsza generacja)</td></tr>
+<tr><td><span class="drug">Ofatumumab</span></td><td>CLL</td></tr>
+</table>
+
+<h2>🎯 Inne antygeny hematoonkologiczne</h2>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Brentuksymab wedotin</span> (ADC)</td><td>CD30</td><td>chłoniak Hodgkina, chłoniak anaplastyczny z dużych komórek (ALCL)</td></tr>
+<tr><td><span class="drug">Daratumumab</span></td><td>CD38</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Izatuksymab</span></td><td>CD38</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Elotuzumab</span></td><td>SLAMF7</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Alemtuzumab</span></td><td>CD52</td><td>przewlekła białaczka limfocytowa (CLL) — rzadziej dziś stosowany</td></tr>
+<tr><td><span class="drug">Gemtuzumab ozogamycyny</span> (ADC)</td><td>CD33</td><td>ostra białaczka szpikowa (AML)</td></tr>
+<tr><td><span class="drug">Inotuzumab ozogamycyny</span> (ADC)</td><td>CD22</td><td>ostra białaczka limfoblastyczna (ALL)</td></tr>
+<tr><td><span class="drug">Blinatumomab</span> (bispecyficzne, anty-CD19/CD3)</td><td>CD19 + CD3</td><td>ostra białaczka limfoblastyczna (ALL) — łączy komórkę T z blastem</td></tr>
+<tr><td><span class="drug">Tafasitamab</span></td><td>CD19</td><td>chłoniak rozlany z dużych komórek B (DLBCL)</td></tr>
+<tr><td><span class="drug">Polatuzumab wedotin</span> (ADC)</td><td>CD79b</td><td>DLBCL</td></tr>
+<tr><td><span class="drug">Loncastuksymab tesyryna</span> (ADC)</td><td>CD19</td><td>DLBCL (nawrotowy/oporny)</td></tr>
+</table>
+
+<h2>🎯 Nowotwory lite — pozostałe cele</h2>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Sacituzumab govitecan</span> (ADC)</td><td>Trop-2</td><td>potrójnie ujemny rak piersi (TNBC), rak urotelialny</td></tr>
+<tr><td><span class="drug">Enfortumab wedotin</span> (ADC)</td><td>Nektyna-4</td><td>rak urotelialny</td></tr>
+<tr><td><span class="drug">Denosumab</span></td><td>RANKL</td><td>przerzuty do kości (zapobieganie SRE — złamaniom, uciskowi rdzenia), guz olbrzymiokomórkowy kości, hiperkalcemia paranowotworowa oporna na bisfosfoniany</td></tr>
+<tr><td><span class="drug">Olaratumab</span></td><td>PDGFR-α</td><td>mięsak tkanek miękkich (wycofany z uwagi na brak potwierdzenia korzyści w badaniu III fazy)</td></tr>
+<tr><td><span class="drug">Amiwantamab</span> (bispecyficzne)</td><td>EGFR + MET</td><td>NDRP z mutacją insercyjną w eksonie 20 EGFR</td></tr>
+<tr><td><span class="drug">Teklistamab</span> (bispecyficzne)</td><td>BCMA + CD3</td><td>szpiczak plazmocytowy oporny/nawrotowy</td></tr>
+<tr><td><span class="drug">Belantamab mafodotin</span> (ADC)</td><td>BCMA</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Dostarlimab, mirwetuksymab sorawtansyna</span> (ADC)</td><td>receptor folianowy alfa</td><td>rak jajnika (mirwetuksymab)</td></tr>
+</table>
+
+<h2>🎯 Leczenie wspomagające (nie działają bezpośrednio na nowotwór)</h2>
+<table>
+<tr><th>Lek</th><th>Cel</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Denosumab</span></td><td>RANKL</td><td>(patrz wyżej) profilaktyka powikłań kostnych</td></tr>
+<tr><td><span class="drug">Rytuksymab</span></td><td>CD20</td><td>(patrz wyżej, ale też stosowany poza-onkologicznie w chorobach autoimmunologicznych)</td></tr>
+</table>
+
+<h2>📌 Skróty i przypomnienie zasad</h2>
+<div class="note">
+<b>-MAB</b> = przeciwciało monoklonalne (duża cząsteczka białkowa, podanie i.v./s.c., nie przenika przez barierę krew-mózg w istotnym stopniu, dłuższy okres półtrwania niż małe cząsteczki).<br>
+<b>ADC</b> (antibody-drug conjugate) = przeciwciało "uzbrojone" w toksynę/chemioterapeutyk — łączy celowanie przeciwciałem z cytotoksycznością chemii (typowe końcówki: -wedotin, -derukstekan, -govitecan, -mafodotin, -ozogamycyny, -tesyryna, -sorawtansyna).<br>
+<b>Bispecyficzne przeciwciało</b> = wiąże jednocześnie dwa różne antygeny (często: jeden na komórce nowotworowej + CD3 na limfocycie T, żeby "przyciągnąć" komórkę odpornościową do guza).
+</div>
+
+<h2>⚠️ Najczęstsze pomyłki egzaminacyjne</h2>
+<table>
+<tr><th>Twierdzenie</th><th>Prawda</th></tr>
+<tr><td>Bewacyzumab to lek anty-EGFR</td><td>FAŁSZ — to anty-VEGF</td></tr>
+<tr><td>Pembrolizumab blokuje CTLA-4</td><td>FAŁSZ — blokuje PD-1 (CTLA-4 blokują ipilimumab/tremelimumab)</td></tr>
+<tr><td>Brentuksymab wiąże CD117/c-KIT</td><td>FAŁSZ — wiąże CD30 (CD117 to cel imatynibu w GIST, nie przeciwciała)</td></tr>
+<tr><td>Abemacyklib i dazatynib to przeciwciała monoklonalne</td><td>FAŁSZ — to małe cząsteczki, inhibitory kinaz (nie kończą się na -mab)</td></tr>
+<tr><td>PD-1 znajduje się głównie na komórkach nowotworowych</td><td>FAŁSZ — PD-1 jest na limfocytach T, PD-L1 głównie na komórkach nowotworu</td></tr>
+</table>
+
+
+</section>
+<hr class="sep">
+<section id="part-chemia" class="filepart">
+<div class="filetitle">🧪 Pełna lista chemioterapii klasycznej</div>
+
+<h1>🧪 Pełna lista cytostatyków (chemioterapia klasyczna)</h1>
+<p style="color:var(--muted)">Klasyczne leki cytotoksyczne pogrupowane wg mechanizmu działania, z typową toksycznością narządową i głównymi zastosowaniami. To dopełnienie plików o "-mab" (immunoterapia/przeciwciała) i "-nib" (terapie celowane) — tu klasyczna cytotoksyczna chemia.</p>
+
+<h2>🔗 Leki alkilujące</h2>
+<p style="color:var(--muted)">Mechanizm: wiążą się kowalencyjnie z DNA, tworząc wiązania krzyżowe (crosslinks), uniemożliwiając replikację — działają niezależnie od fazy cyklu komórkowego.</p>
+<table>
+<tr><th>Lek</th><th>Typowa toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Cyklofosfamid</span></td><td class="tox">krwotoczne zapalenie pęcherza (uroprotekcja mesną!), mielosupresja, kardiotoksyczność w wysokich dawkach</td><td>rak piersi (AC), chłoniaki (CHOP), mięsaki, kondycjonowanie przed przeszczepem szpiku</td></tr>
+<tr><td><span class="drug">Ifosfamid</span></td><td class="tox">krwotoczne zapalenie pęcherza (silniejsze niż CFX — zawsze z mesną), neurotoksyczność (encefalopatia)</td><td>mięsaki tkanek miękkich, chłoniaki, rak jądra (schemat VIP)</td></tr>
+<tr><td><span class="drug">Melfalan</span></td><td class="tox">mielosupresja (silna)</td><td>szpiczak plazmocytowy, kondycjonowanie przed autoprzeszczepem</td></tr>
+<tr><td><span class="drug">Busulfan</span></td><td class="tox">włóknienie płuc, hiperpigmentacja skóry</td><td>kondycjonowanie przed przeszczepem szpiku (przewlekła białaczka szpikowa historycznie)</td></tr>
+<tr><td><span class="drug">Chlorambucyl</span></td><td class="tox">mielosupresja</td><td>CLL, chłoniaki niskiej złośliwości</td></tr>
+<tr><td><span class="drug">Dakarbazyna</span></td><td class="tox">nudności/wymioty (silnie emetogenna), mielosupresja</td><td>czerniak (historycznie), mięsaki, chłoniak Hodgkina (ABVD)</td></tr>
+<tr><td><span class="drug">Temozolomid</span></td><td class="tox">mielosupresja, nudności</td><td>glejaki (schemat Stupp — skuteczność zależna od metylacji MGMT)</td></tr>
+<tr><td><span class="drug">Prokarbazyna</span></td><td class="tox">mielosupresja, interakcje z tyraminą (inhibitor MAO)</td><td>chłoniak Hodgkina (schemat BEACOPP, MOPP historycznie)</td></tr>
+</table>
+
+<h2>🧊 Pochodne platyny</h2>
+<table>
+<tr><th>Lek</th><th>Typowa toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Cisplatyna</span></td><td class="tox"><b>nefrotoksyczność</b> (wymaga nawodnienia!), ototoksyczność, silnie emetogenna, neuropatia</td><td>rak jądra (BEP), płuca, głowy i szyi, pęcherza, jajnika, szyjki macicy, żołądka, przełyku</td></tr>
+<tr><td><span class="drug">Karboplatyna</span></td><td class="tox">mielosupresja (zwłaszcza małopłytkowość) — mniej nefro/oto-toksyczna niż cisplatyna</td><td>rak jajnika, płuca (NDRP/SCLC), stosowana gdy przeciwwskazania do cisplatyny</td></tr>
+<tr><td><span class="drug">Oksaliplatyna</span></td><td class="tox"><b>neuropatia obwodowa</b> (nasilana zimnem — parestezje po zimnych napojach), NIE nefrotoksyczna jak cisplatyna</td><td>rak jelita grubego (FOLFOX), żołądka</td></tr>
+</table>
+<div class="note">Pułapka: "oksaliplatyna → kardiotoksyczność" to FAŁSZYWE zestawienie z pytań bazowych — oksaliplatyna daje neuropatię, nie kardiotoksyczność (ta jest typowa dla antracyklin/5-FU/kapecytabiny).</div>
+
+<h2>🧬 Antymetabolity</h2>
+<p style="color:var(--muted)">Mechanizm: "podszywają się" pod naturalne substraty syntezy DNA/RNA (fazowo-swoiste, faza S).</p>
+<table>
+<tr><th>Lek</th><th>Typowa toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">5-Fluorouracyl (5-FU)</span></td><td class="tox">zespół ręka-stopa, biegunka, zapalenie błon śluzowych, <b>kardiotoksyczność</b> (skurcz naczyń wieńcowych — dławica)</td><td>rak jelita grubego (FOLFOX/FOLFIRI), żołądka, przełyku, głowy i szyi, trzustki</td></tr>
+<tr><td><span class="drug">Kapecytabina</span></td><td class="tox">zespół ręka-stopa (najbardziej charakterystyczny), biegunka, kardiotoksyczność</td><td>rak piersi, jelita grubego, żołądka (doustny prolek 5-FU)</td></tr>
+<tr><td><span class="drug">Gemcytabina</span></td><td class="tox">mielosupresja, zespół grypopodobny, rzadko zespół hemolityczno-mocznicowy, śródmiąższowe zapalenie płuc</td><td>rak trzustki, płuca (NDRP), pęcherza, jajnika, chłoniaki</td></tr>
+<tr><td><span class="drug">Metotreksat</span></td><td class="tox">nefrotoksyczność (wysokie dawki — wymaga nawodnienia + leukoworyny "rescue"), hepatotoksyczność, mielosupresja, zapalenie błon śluzowych</td><td>chłoniaki (CHOP), białaczki (ALL), mięsak kościopochodny (osteosarcoma), rak piersi (rzadziej dziś), profilaktyka OUN w białaczkach</td></tr>
+<tr><td><span class="drug">Pemetreksed</span></td><td class="tox">mielosupresja (wymaga suplementacji kwasem foliowym + witaminą B12!), wysypka</td><td>NDRP niepłaskonabłonkowy, międzybłoniak opłucnej</td></tr>
+<tr><td><span class="drug">Cytarabina (Ara-C)</span></td><td class="tox">mielosupresja, zespół "Ara-C" (gorączka, wysypka, zapalenie spojówek), neurotoksyczność móżdżkowa (wysokie dawki)</td><td>ostra białaczka szpikowa (AML), chłoniaki (dokanałowo w profilaktyce OUN)</td></tr>
+<tr><td><span class="drug">Fludarabina</span></td><td class="tox">silna immunosupresja (limfopenia CD4+), mielosupresja</td><td>CLL, chłoniaki indolentne</td></tr>
+<tr><td><span class="drug">6-merkaptopuryna, Tioguanina</span></td><td class="tox">hepatotoksyczność, mielosupresja</td><td>białaczki (ALL) — leczenie podtrzymujące</td></tr>
+</table>
+
+<h2>🌀 Antybiotyki cytotoksyczne (antracykliny i inne)</h2>
+<table>
+<tr><th>Lek</th><th>Typowa toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Doksorubicyna</span></td><td class="tox"><b>kardiotoksyczność</b> (kumulacyjna, zależna od dawki — limit ok. 450-550 mg/m²), silne działanie wynaczyniające (wezykant)</td><td>rak piersi (AC), mięsaki, chłoniaki (CHOP), rak endometrium</td></tr>
+<tr><td><span class="drug">Doksorubicyna liposomalna</span></td><td class="tox">mniejsza kardiotoksyczność, zespół ręka-stopa</td><td>rak jajnika (nawrotowy), mięsak Kaposiego</td></tr>
+<tr><td><span class="drug">Epirubicyna</span></td><td class="tox">kardiotoksyczność (nieco mniejsza niż doksorubicyna)</td><td>rak piersi, żołądka</td></tr>
+<tr><td><span class="drug">Daunorubicyna</span></td><td class="tox">kardiotoksyczność</td><td>ostre białaczki (AML, ALL)</td></tr>
+<tr><td><span class="drug">Bleomycyna</span></td><td class="tox"><b>włóknienie płuc</b> (toksyczność płucna, zależna od dawki kumulacyjnej) — NIE ototoksyczność (to pomyłka z cisplatyną)</td><td>chłoniak Hodgkina (ABVD), rak jądra (BEP), rak szyjki macicy</td></tr>
+<tr><td><span class="drug">Mitomycyna C</span></td><td class="tox">mielosupresja opóźniona, zespół hemolityczno-mocznicowy, silny wezykant</td><td>rak kanału odbytu (z 5-FU + RT), rak pęcherza (wlewki dopęcherzowe)</td></tr>
+<tr><td><span class="drug">Aktynomycyna D (daktynomycyna)</span></td><td class="tox">mielosupresja, zapalenie błon śluzowych</td><td>guz Wilmsa, mięsak Ewinga, nowotwory zarodkowe u dzieci</td></tr>
+</table>
+
+<h2>🌿 Alkaloidy roślinne i taksoidy</h2>
+<h3>Alkaloidy Vinca</h3>
+<table>
+<tr><th>Lek</th><th>Toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Winkrystyna</span></td><td class="tox"><b>neuropatia obwodowa</b> (najbardziej neurotoksyczna z tej grupy), zaparcia/niedrożność porażenna, minimalna mielosupresja</td><td>chłoniaki (CHOP), białaczki (ALL), mięsaki u dzieci, guz Wilmsa</td></tr>
+<tr><td><span class="drug">Winblastyna</span></td><td class="tox">mielosupresja (silniejsza niż winkrystyna), mniejsza neurotoksyczność</td><td>chłoniak Hodgkina (ABVD), rak jądra</td></tr>
+<tr><td><span class="drug">Winorelbina</span></td><td class="tox">mielosupresja</td><td>rak piersi, NDRP</td></tr>
+</table>
+<h3>Taksoidy</h3>
+<table>
+<tr><th>Lek</th><th>Toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Paklitaksel</span></td><td class="tox"><b>polineuropatia obwodowa</b>, reakcje nadwrażliwości (wymaga premedykacji), mielosupresja, bóle stawowo-mięśniowe</td><td>rak piersi, jajnika, płuca, żołądka</td></tr>
+<tr><td><span class="drug">Docetaksel</span></td><td class="tox">mielosupresja (silniejsza neutropenia), zatrzymanie płynów/obrzęki, neuropatia</td><td>rak piersi, prostaty (mCRPC), płuca, żołądka (FLOT)</td></tr>
+<tr><td><span class="drug">Nab-paklitaksel</span> (paklitaksel związany z albuminą)</td><td class="tox">neuropatia, mielosupresja — bez konieczności premedykacji sterydowej</td><td>rak trzustki (z gemcytabiną), rak piersi</td></tr>
+</table>
+<h3>Inhibitory topoizomerazy</h3>
+<table>
+<tr><th>Lek</th><th>Toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Etopozyd</span> (inhibitor topo II)</td><td class="tox">mielosupresja, wtórne białaczki (ryzyko przy długotrwałym stosowaniu)</td><td>rak jądra (BEP), SCLC, chłoniaki, mięsak Ewinga</td></tr>
+<tr><td><span class="drug">Irynotekan</span> (inhibitor topo I)</td><td class="tox"><b>ostra i opóźniona biegunka</b> (cholinergiczna vs późna), mielosupresja</td><td>rak jelita grubego (FOLFIRI), trzustki (nal-irynotekan)</td></tr>
+<tr><td><span class="drug">Topotekan</span></td><td class="tox">mielosupresja</td><td>rak jajnika, SCLC (II linia)</td></tr>
+</table>
+
+<h2>💊 Inne cytostatyki</h2>
+<table>
+<tr><th>Lek</th><th>Toksyczność</th><th>Zastosowanie</th></tr>
+<tr><td><span class="drug">Hydroksymocznik</span></td><td class="tox">mielosupresja</td><td>przewlekła białaczka szpikowa, czerwienica prawdziwa, nadpłytkowość samoistna</td></tr>
+<tr><td><span class="drug">L-asparaginaza</span></td><td class="tox">reakcje anafilaktyczne, zapalenie trzustki, zaburzenia krzepnięcia (zakrzepy/krwawienia), hepatotoksyczność</td><td>ostra białaczka limfoblastyczna (ALL)</td></tr>
+<tr><td><span class="drug">Bortezomib</span> (inhibitor proteasomu — nie klasyczny cytostatyk, ale często w tej grupie pytań)</td><td class="tox">neuropatia obwodowa, małopłytkowość</td><td>szpiczak plazmocytowy</td></tr>
+<tr><td><span class="drug">Trójtlenek arsenu</span></td><td class="tox">wydłużenie QT, zespół różnicowania</td><td>ostra białaczka promielocytowa (APL)</td></tr>
+</table>
+
+<h2>📋 Toksyczność narządowa — szybka ściąga (najczęstsze pytania)</h2>
+<table>
+<tr><th>Narząd</th><th>Główny lek "winowajca"</th></tr>
+<tr><td>Serce</td><td>antracykliny (doksorubicyna) — kumulacyjnie; też 5-FU/kapecytabina (skurcz naczyń wieńcowych)</td></tr>
+<tr><td>Nerki</td><td>cisplatyna, wysokie dawki metotreksatu</td></tr>
+<tr><td>Płuca</td><td>bleomycyna (włóknienie), busulfan, mitomycyna</td></tr>
+<tr><td>Pęcherz moczowy</td><td>cyklofosfamid, ifosfamid (krwotoczne zapalenie — profilaktyka mesną)</td></tr>
+<tr><td>Nerwy obwodowe</td><td>winkrystyna, taksoidy (paklitaksel/docetaksel), oksaliplatyna, bortezomib</td></tr>
+<tr><td>Słuch (ototoksyczność)</td><td>cisplatyna</td></tr>
+<tr><td>Skóra/dłonie-stopy</td><td>kapecytabina, 5-FU, doksorubicyna liposomalna</td></tr>
+<tr><td>Wątroba</td><td>metotreksat, 6-merkaptopuryna, L-asparaginaza</td></tr>
+<tr><td>Jelita (biegunka)</td><td>irynotekan (cholinergiczna wczesna / późna), 5-FU</td></tr>
+</table>
+
+<h2>⚠️ Klasyfikacja przy wynaczynieniu</h2>
+<table>
+<tr><th>Kategoria</th><th>Przykłady leków</th><th>Skutek przy wynaczynieniu</th></tr>
+<tr><td><b>Wezykanty (silnie uszkadzające)</b></td><td>antracykliny, winkaalkaloidy, mitomycyna, dakarbazyna</td><td>martwica tkanek, głębokie owrzodzenia</td></tr>
+<tr><td><b>Drażniące (irritant)</b></td><td>taksoidy, etopozyd, karmustyna</td><td>ból, zapalenie żył, rzadziej martwica</td></tr>
+<tr><td><b>Nie-drażniące</b></td><td>np. niektóre antymetabolity (5-FU w niskim stężeniu)</td><td>minimalne uszkodzenie miejscowe</td></tr>
+</table>
+<p>Objawy wynaczynienia: zaczerwienienie, obrzęk, ucieplenie, bolesność (NIE bradykardia — to nie jest objaw miejscowy).</p>
+
+<h2>🧾 Emetogenność (ryzyko wymiotów) — podział</h2>
+<div class="scheme">WYSOKA emetogenność (>90%):  cisplatyna, dakarbazyna, cyklofosfamid w wysokiej dawce,
+                              antracyklina+cyklofosfamid (AC) łącznie
+ŚREDNIA (30-90%):            karboplatyna, oksaliplatyna, irynotekan, doksorubicyna (sama)
+NISKA (10-30%):              paklitaksel, docetaksel, gemcytabina, 5-FU, pemetreksed
+MINIMALNA (<10%):            winkrystyna, winblastyna, bleomycyna</div>
+<p>Profilaktyka przeciwwymiotna dobierana wg tej klasyfikacji: antagoniści receptora 5-HT3 (setrony) + deksametazon ± antagonista NK1 (aprepitant) w schematach wysoko emetogennych.</p>
+
+
+</section>
+<hr class="sep">
+<section id="part-dzialania" class="filepart">
+<div class="filetitle">⚡ Lek → najbardziej charakterystyczne działanie niepożądane</div>
+
+<h1>⚡ Lek → NAJBARDZIEJ charakterystyczne działanie niepożądane</h1>
+<p style="color:var(--muted)">Jedno skojarzenie na lek — to, o co pyta egzamin typu "przyporządkuj lek do toksyczności". Pełne listy toksyczności są w plikach o chemii i o -mab; tu tylko esencja "1 lek = 1 skojarzenie".</p>
+
+<h2>💉 Przeciwciała monoklonalne / immunoterapia</h2>
+<table>
+<tr><th>Lek</th><th>Charakterystyczne działanie niepożądane</th></tr>
+<tr><td><span class="drug">Trastuzumab</span></td><td class="ae">kardiotoksyczność (spadek LVEF, zwykle ODWRACALNA — inaczej niż antracykliny)</td></tr>
+<tr><td><span class="drug">Bewacyzumab</span></td><td class="ae">nadciśnienie tętnicze, białkomocz, powikłania zakrzepowo-zatorowe, perforacje przewodu pokarmowego, zaburzenia gojenia ran</td></tr>
+<tr><td><span class="drug">Cetuksymab / panitumumab</span></td><td class="ae">wysypka trądzikopodobna (im silniejsza, tym lepsza odpowiedź na leczenie)</td></tr>
+<tr><td><span class="drug">Rytuksymab</span></td><td class="ae">reakcje związane z infuzją (dreszcze, gorączka — zwłaszcza przy 1. podaniu), reaktywacja WZW B</td></tr>
+<tr><td><span class="drug">Pembrolizumab / niwolumab (anty-PD-1)</span></td><td class="ae">irAE — zapalenie jelita grubego, zapalenie tarczycy/przysadki, zapalenie płuc (pneumonitis)</td></tr>
+<tr><td><span class="drug">Ipilimumab (anty-CTLA-4)</span></td><td class="ae">irAE o WYŻSZEJ częstości i nasileniu niż anty-PD1 — zwłaszcza zapalenie jelit i przysadki (hipofizytis)</td></tr>
+<tr><td><span class="drug">Denosumab</span></td><td class="ae">hipokalcemia, martwica kości szczęki (osteonecrosis)</td></tr>
+<tr><td><span class="drug">Brentuksymab wedotin</span></td><td class="ae">neuropatia obwodowa</td></tr>
+<tr><td><span class="drug">Blinatumomab</span></td><td class="ae">zespół uwalniania cytokin (CRS), neurotoksyczność</td></tr>
+</table>
+
+<h2>🧪 Chemioterapia klasyczna</h2>
+<table>
+<tr><th>Lek</th><th>Charakterystyczne działanie niepożądane</th></tr>
+<tr><td><span class="drug">Doksorubicyna / antracykliny</span></td><td class="ae">kardiotoksyczność KUMULACYJNA (nieodwracalna, zależna od dawki)</td></tr>
+<tr><td><span class="drug">Cisplatyna</span></td><td class="ae">nefrotoksyczność + ototoksyczność</td></tr>
+<tr><td><span class="drug">Oksaliplatyna</span></td><td class="ae">neuropatia obwodowa nasilana ZIMNEM (parestezje po zimnych napojach)</td></tr>
+<tr><td><span class="drug">Karboplatyna</span></td><td class="ae">mielosupresja — zwłaszcza <b>małopłytkowość</b></td></tr>
+<tr><td><span class="drug">Cyklofosfamid / ifosfamid</span></td><td class="ae">krwotoczne zapalenie pęcherza moczowego (uroprotekcja mesną)</td></tr>
+<tr><td><span class="drug">Bleomycyna</span></td><td class="ae">włóknienie płuc</td></tr>
+<tr><td><span class="drug">Winkrystyna</span></td><td class="ae">neuropatia obwodowa + zaparcia/niedrożność porażenna</td></tr>
+<tr><td><span class="drug">Paklitaksel</span></td><td class="ae">reakcje nadwrażliwości + neuropatia obwodowa</td></tr>
+<tr><td><span class="drug">Docetaksel</span></td><td class="ae">zatrzymanie płynów / obrzęki obwodowe</td></tr>
+<tr><td><span class="drug">5-Fluorouracyl</span></td><td class="ae">kardiotoksyczność (skurcz naczyń wieńcowych) + biegunka/zapalenie śluzówek</td></tr>
+<tr><td><span class="drug">Kapecytabina</span></td><td class="ae">zespół ręka-stopa (erytrodyzestezja dłoniowo-podeszwowa)</td></tr>
+<tr><td><span class="drug">Gemcytabina</span></td><td class="ae">zespół grypopodobny (gorączka, bóle mięśni)</td></tr>
+<tr><td><span class="drug">Metotreksat (wysoka dawka)</span></td><td class="ae">nefrotoksyczność + zapalenie błon śluzowych (wymaga "rescue" leukoworyną)</td></tr>
+<tr><td><span class="drug">Pemetreksed</span></td><td class="ae">mielosupresja — WYMAGA suplementacji kwasem foliowym i witaminą B12</td></tr>
+<tr><td><span class="drug">Irynotekan</span></td><td class="ae">biegunka (ostra cholinergiczna i późna)</td></tr>
+<tr><td><span class="drug">Busulfan</span></td><td class="ae">włóknienie płuc + hiperpigmentacja skóry</td></tr>
+<tr><td><span class="drug">Mitomycyna C</span></td><td class="ae">zespół hemolityczno-mocznicowy, opóźniona mielosupresja</td></tr>
+<tr><td><span class="drug">L-asparaginaza</span></td><td class="ae">reakcje anafilaktyczne + ostre zapalenie trzustki</td></tr>
+<tr><td><span class="drug">Bortezomib</span></td><td class="ae">neuropatia obwodowa</td></tr>
+<tr><td><span class="drug">Erytropoetyna (ESA, wspomagające)</span></td><td class="ae">nadciśnienie tętnicze + ryzyko zakrzepowo-zatorowe</td></tr>
+<tr><td><span class="drug">Filgrastim (G-CSF, wspomagające)</span></td><td class="ae">bóle kostno-mięśniowe</td></tr>
+</table>
+
+<h2>💊 Terapie celowane (małe cząsteczki) — dla porównania</h2>
+<table>
+<tr><th>Lek</th><th>Charakterystyczne działanie niepożądane</th></tr>
+<tr><td><span class="drug">Inhibitory aromatazy</span></td><td class="ae">osteoporoza / bóle stawowe</td></tr>
+<tr><td><span class="drug">Tamoksyfen</span></td><td class="ae">rak endometrium + powikłania zakrzepowo-zatorowe</td></tr>
+<tr><td><span class="drug">Sunitynib / sorafenib (TKI wielokinazowe)</span></td><td class="ae">nadciśnienie tętnicze + zespół ręka-stopa</td></tr>
+<tr><td><span class="drug">Imatynib</span></td><td class="ae">obrzęki (okołooczne), nudności</td></tr>
+<tr><td><span class="drug">Ozymertynib / gefitynib (EGFR-TKI)</span></td><td class="ae">wysypka trądzikopodobna + biegunka</td></tr>
+<tr><td><span class="drug">Palbocyklib / inne CDK4/6i</span></td><td class="ae">neutropenia</td></tr>
+</table>
+
+<div class="note">Zasada mnemotechniczna: jeśli pytanie prosi o "NAJBARDZIEJ charakterystyczne" — szukaj skojarzenia, które jest praktycznie <b>unikalne dla tego leku</b> (np. tylko oksaliplatyna daje neuropatię nasiloną zimnem, tylko bleomycyna/busulfan dają włóknienie płuc w tej grupie, tylko kapecytabina/5-FU dają zespół ręka-stopa w chemii klasycznej).</div>
+
+
+</section>
+<hr class="sep">
+<section id="part-skale" class="filepart">
+<div class="filetitle">📐 Wszystkie skale i klasyfikacje</div>
+
+<h1>📐 Wszystkie skale i klasyfikacje — onkologia</h1>
+<p style="color:var(--muted)">Kompletny zestaw skal, które pojawiają się na egzaminie — stan sprawności, zaawansowanie, stopień złośliwości, ból, ryzyko powikłań, odpowiedź na leczenie. Ucz się kryteriów, nie tylko nazw — pytania lubią "co NIE wchodzi w skład" danej skali.</p>
+
+<h2>🚶 Skale stanu sprawności (performance status)</h2>
+<h3>ECOG / WHO (0-5) — najczęściej pytana</h3>
+<table>
+<tr><th>Stopień</th><th>Kryterium</th></tr>
+<tr><td><b>0</b></td><td>Pełna aktywność, bez ograniczeń, jak przed chorobą</td></tr>
+<tr><td><b>1</b></td><td>Ograniczenie aktywności wysiłkowej, ale zdolność do lekkiej pracy (biurowej, domowej)</td></tr>
+<tr><td><b>2</b></td><td>Zdolny do samoobsługi, niezdolny do pracy, &lt;50% czasu dnia spędza w łóżku</td></tr>
+<tr><td><b>3</b></td><td>Ograniczona samoobsługa, &gt;50% czasu dnia w łóżku/na siedząco</td></tr>
+<tr><td><b>4</b></td><td>Całkowita niezdolność do samoobsługi, całkowicie przykuty do łóżka</td></tr>
+<tr><td><b>5</b></td><td>Zgon</td></tr>
+</table>
+
+<h3>Skala Karnofsky'ego (0-100%)</h3>
+<table>
+<tr><th>Wynik</th><th>Opis</th></tr>
+<tr><td>100</td><td>Stan prawidłowy, brak dolegliwości</td></tr>
+<tr><td>80-90</td><td>Prawidłowa aktywność z niewielkim wysiłkiem / objawy niewielkie</td></tr>
+<tr><td>60-70</td><td>Samoobsługa zachowana, niezdolny do normalnej aktywności/pracy</td></tr>
+<tr><td>40-50</td><td>Wymaga pomocy, częsta opieka medyczna</td></tr>
+<tr><td>20-30</td><td>Bardzo ciężki stan, konieczna hospitalizacja</td></tr>
+<tr><td>0-10</td><td>Umierający / zgon</td></tr>
+</table>
+<div class="note">Zgrubne przeliczenie: ECOG 0≈Karnofsky 100, ECOG 1≈80-90, ECOG 2≈60-70, ECOG 3≈40-50, ECOG 4≈10-30. Karnofsky ocenia stan SPRAWNOŚCI ogólnej (pytanie z bazy: "skala Karnofsky'ego służy do oceny stanu sprawności" — poprawna odpowiedź).</div>
+
+<h2>🎗️ TNM — zaawansowanie anatomiczne</h2>
+<div class="scheme">T (Tumor)      – wielkość/zasięg miejscowy: T0-T4 (Tis = rak in situ)
+N (Nodes)      – zajęcie węzłów regionalnych: N0-N3
+M (Metastasis) – przerzuty odległe: M0 / M1
+
+Przedrostki:
+ c = kliniczne (przed leczeniem)      p = patologiczne (po operacji)
+ y = po leczeniu neoadjuwantowym       r = wznowa
+ a = rozpoznanie autopsyjne (pośmiertne)</div>
+
+<h2>🌸 FIGO — ginekologia onkologiczna</h2>
+<h3>Rak jajnika (uproszczone)</h3>
+<table>
+<tr><th>Stopień</th><th>Zasięg</th></tr>
+<tr><td>I</td><td>ograniczony do jajnika/jajników</td></tr>
+<tr><td>II</td><td>zajęcie miednicy mniejszej</td></tr>
+<tr><td>III</td><td>rozsiew w jamie brzusznej poza miednicą i/lub węzły zaotrzewnowe/pachwinowe</td></tr>
+<tr><td>IV</td><td>przerzuty odległe (poza jamą otrzewnową, np. wątroba miąższowo, płuca)</td></tr>
+</table>
+<h3>Rak szyjki macicy (uproszczone)</h3>
+<table>
+<tr><th>Stopień</th><th>Zasięg</th></tr>
+<tr><td>I</td><td>ograniczony do szyjki macicy</td></tr>
+<tr><td>II</td><td>poza szyjkę, ale nie do 1/3 dolnej pochwy ani ściany miednicy</td></tr>
+<tr><td>III</td><td>do 1/3 dolnej pochwy i/lub ściany miednicy i/lub wodonercze i/lub węzły</td></tr>
+<tr><td>IV</td><td>poza miednicę mniejszą lub zajęcie pęcherza/odbytnicy / przerzuty odległe</td></tr>
+</table>
+<h3>Rak endometrium (uproszczone)</h3>
+<table>
+<tr><th>Stopień</th><th>Zasięg</th></tr>
+<tr><td>I</td><td>ograniczony do trzonu macicy</td></tr>
+<tr><td>II</td><td>zajęcie podścieliska szyjki macicy</td></tr>
+<tr><td>III</td><td>rozprzestrzenienie miejscowe/regionalne (przydatki, pochwa, węzły)</td></tr>
+<tr><td>IV</td><td>zajęcie pęcherza/odbytnicy lub przerzuty odległe</td></tr>
+</table>
+
+<h2>🩺 Skala Gleasona / grupy ISUP — rak prostaty</h2>
+<table>
+<tr><th>Suma Gleasona</th><th>Grupa ISUP</th><th>Znaczenie</th></tr>
+<tr><td>≤6 (max 3+3)</td><td>1</td><td>niskie ryzyko</td></tr>
+<tr><td>7 (3+4)</td><td>2</td><td>pośrednie korzystne</td></tr>
+<tr><td>7 (4+3)</td><td>3</td><td>pośrednie niekorzystne</td></tr>
+<tr><td>8</td><td>4</td><td>wysokie ryzyko</td></tr>
+<tr><td>9-10</td><td>5</td><td>bardzo wysokie ryzyko</td></tr>
+</table>
+<p>Skala = suma DWÓCH dominujących wzorców w zakresie 1-5 każdy → zakres teoretyczny <b>2-10</b> (w praktyce klinicznej używa się 6-10, bo wzorce 1-2 praktycznie się nie rozpoznaje).</p>
+
+<h2>🧫 Grading histologiczny — G (ogólny, wielonarządowy)</h2>
+<table>
+<tr><th>Stopień</th><th>Znaczenie</th></tr>
+<tr><td>G1</td><td>wysoko zróżnicowany — najlepsze rokowanie</td></tr>
+<tr><td>G2</td><td>średnio zróżnicowany</td></tr>
+<tr><td>G3</td><td>słabo zróżnicowany — gorsze rokowanie</td></tr>
+<tr><td>G4</td><td>niezróżnicowany/anaplastyczny</td></tr>
+<tr><td>GX</td><td>nie można ocenić</td></tr>
+</table>
+
+<h2>🧠 WHO grading nowotworów OUN (2021, uproszczone)</h2>
+<table>
+<tr><th>Stopień WHO</th><th>Przykład</th></tr>
+<tr><td>1</td><td>oponiak typowy, gwiaździak włosowatokomórkowy (łagodne/wolno rosnące)</td></tr>
+<tr><td>2</td><td>rozlany gwiaździak niskiego stopnia</td></tr>
+<tr><td>3</td><td>skąpodrzewiak/gwiaździak anaplastyczny</td></tr>
+<tr><td>4</td><td>glejak wielopostaciowy (GBM) — najbardziej złośliwy</td></tr>
+</table>
+
+<h2>📏 RECIST 1.1 — odpowiedź na leczenie</h2>
+<table>
+<tr><th>Kategoria</th><th>Kryterium</th></tr>
+<tr><td>Zmiana mierzalna</td><td>&gt;10mm (węzeł chłonny: oś krótka &gt;15mm)</td></tr>
+<tr><td>Liczba zmian do oceny</td><td>max 2 z jednego narządu, max 5 łącznie</td></tr>
+<tr><td>CR (całkowita odpowiedź)</td><td>zniknięcie wszystkich zmian</td></tr>
+<tr><td>PR (częściowa odpowiedź)</td><td>zmniejszenie sumy wymiarów o ≥30% względem wyjściowej</td></tr>
+<tr><td>SD (stabilizacja)</td><td>ani PR, ani PD</td></tr>
+<tr><td>PD (progresja)</td><td>wzrost sumy o ≥20% względem nadiru LUB nowe zmiany</td></tr>
+</table>
+
+<h2>🩹 Skale oceny bólu</h2>
+<table>
+<tr><th>Skala</th><th>Opis</th></tr>
+<tr><td><span class="name">VAS</span> (Visual Analogue Scale)</td><td>linia 0-10cm, pacjent zaznacza punkt odpowiadający natężeniu bólu</td></tr>
+<tr><td><span class="name">NRS</span> (Numeric Rating Scale)</td><td>skala liczbowa 0-10, pacjent podaje liczbę</td></tr>
+<tr><td><span class="name">Skala Likerta</span></td><td>opisowa skala kategorii (np. brak/łagodny/umiarkowany/silny/bardzo silny)</td></tr>
+</table>
+<div class="danger">NIE są skalami bólu: <b>skala Child-Pugh</b> (niewydolność wątroby), <b>skala Khorany</b> (ryzyko ŻChZZ w onkologii) — częste dystraktory w pytaniach "z wyjątkiem".</div>
+
+<h2>🌡️ Drabina analgetyczna WHO</h2>
+<table>
+<tr><th>Stopień</th><th>Leki</th></tr>
+<tr><td>I</td><td>paracetamol, NLPZ</td></tr>
+<tr><td>II</td><td>tramadol, kodeina, dihydrokodeina (± paracetamol)</td></tr>
+<tr><td>III</td><td>morfina, oksykodon, fentanyl, metadon</td></tr>
+</table>
+
+<h2>🌡️ Skala MASCC — ryzyko powikłań gorączki neutropenicznej</h2>
+<p>Uwzględnia: nasilenie objawów choroby, brak niedociśnienia, brak POChP, typ nowotworu (lity vs hematologiczny bez wcześniejszego zakażenia grzybiczego), stan nawodnienia, początek gorączki (ambulatoryjnie vs szpitalnie), wiek &lt;60 r.ż.</p>
+<div class="danger">NIE uwzględnia: <b>płci pacjenta</b> — klasyczna odpowiedź w pytaniach "czego NIE bierze pod uwagę skala MASCC".</div>
+
+<h2>🩸 Skala Khorany — ryzyko żylnej choroby zakrzepowo-zatorowej (ŻChZZ) w onkologii</h2>
+<p>Uwzględnia: lokalizację nowotworu (bardzo wysokie ryzyko: żołądek, trzustka), liczbę płytek krwi (≥350 000/mm³), stężenie hemoglobiny &lt;10g/dl lub stosowanie ESA, liczbę leukocytów (&gt;11 000/mm³), BMI ≥35 kg/m². Wysoki wynik → rozważyć profilaktykę przeciwzakrzepową u chorych ambulatoryjnych na chemioterapii.</p>
+
+<h2>🔬 CTCAE — stopniowanie działań niepożądanych (1-5)</h2>
+<table>
+<tr><th>Stopień</th><th>Znaczenie ogólne</th></tr>
+<tr><td>1</td><td>łagodne, bezobjawowe lub łagodne objawy — bez interwencji</td></tr>
+<tr><td>2</td><td>umiarkowane — wymaga minimalnej/miejscowej interwencji, ogranicza codzienne czynności instrumentalne</td></tr>
+<tr><td>3</td><td>ciężkie/istotne klinicznie — wskazana hospitalizacja, ogranicza samoobsługę</td></tr>
+<tr><td>4</td><td>zagrażające życiu — wskazana pilna interwencja</td></tr>
+<tr><td>5</td><td>zgon związany z działaniem niepożądanym</td></tr>
+</table>
+<p>Przykład zastosowania: biegunka po immunoterapii — stopień 3 (≥7 wypróżnień/dobę powyżej wartości wyjściowej, zaburzenia elektrolitowe) → hospitalizacja + metyloprednizolon + wstrzymanie leczenia.</p>
+
+<h2>🫘 Skala Child-Pugh — niewydolność wątroby (nie ból!)</h2>
+<p>Uwzględnia 5 parametrów: bilirubinę, albuminę, INR/czas protrombinowy, wodobrzusze, encefalopatię wątrobową — każdy punktowany 1-3, suma daje klasę A (5-6 pkt, dobra rezerwa), B (7-9 pkt) lub C (10-15 pkt, zła rezerwa) — istotne przy kwalifikacji do leczenia (np. TACE w HCC, dawkowanie leków metabolizowanych wątrobowo).</p>
+
+<h2>🎗️ Klasyfikacja Ann Arbor — chłoniaki (stopień zaawansowania)</h2>
+<table>
+<tr><th>Stopień</th><th>Zasięg</th></tr>
+<tr><td>I</td><td>1 grupa węzłów chłonnych (lub 1 ognisko pozawęzłowe)</td></tr>
+<tr><td>II</td><td>≥2 grupy węzłów po tej samej stronie przepony</td></tr>
+<tr><td>III</td><td>węzły po obu stronach przepony</td></tr>
+<tr><td>IV</td><td>rozsiane zajęcie narządów pozawęzłowych (szpik, wątroba)</td></tr>
+</table>
+<p>Dodatkowo: A (bez objawów ogólnych) / B (gorączka, poty nocne, utrata masy ciała &gt;10% w 6 mies.).</p>
+
+<h2>🩺 IGCCCG — grupy rokownicze raka jądra (rozsiew)</h2>
+<table>
+<tr><th>Grupa</th><th>Kryteria (uproszczone)</th></tr>
+<tr><td>Dobre rokowanie</td><td>guz jądra/zaotrzewnowy, przerzuty tylko do płuc/węzłów, prawidłowe/nieznacznie podwyższone markery (AFP, β-hCG, LDH)</td></tr>
+<tr><td>Pośrednie</td><td>umiarkowanie podwyższone markery LUB nasieniak z przerzutami trzewnymi pozapłucnymi</td></tr>
+<tr><td>Złe rokowanie</td><td>guz śródpiersia, przerzuty trzewne pozapłucne (wątroba, mózg, kości), znacznie podwyższone markery</td></tr>
+</table>
+
+<h2>🩻 BI-RADS — klasyfikacja zmian w piersi (mammografia/USG)</h2>
+<table>
+<tr><th>Kategoria</th><th>Znaczenie</th></tr>
+<tr><td>0</td><td>badanie niekompletne — wymaga dodatkowej diagnostyki obrazowej</td></tr>
+<tr><td>1</td><td>wynik prawidłowy</td></tr>
+<tr><td>2</td><td>zmiana łagodna</td></tr>
+<tr><td>3</td><td>zmiana prawdopodobnie łagodna (ryzyko złośliwości &lt;2%) — kontrola krótkoterminowa</td></tr>
+<tr><td>4 (4A/4B/4C)</td><td>zmiana podejrzana — <b>wskazanie do biopsji</b> (ryzyko rośnie od 4A do 4C)</td></tr>
+<tr><td>5</td><td>zmiana wysoce podejrzana o złośliwość (≥95%) — biopsja obowiązkowa</td></tr>
+<tr><td>6</td><td>zmiana z potwierdzoną biopsją złośliwością (w trakcie leczenia)</td></tr>
+</table>
+<div class="note">Wskazaniem do biopsji jest BI-RADS <b>4 i 5</b> (nie 0, 1, 2 ani 6 — 6 to już potwierdzony rak, biopsja została wykonana).</div>
+
+<h2>🧬 Test ROMA — ryzyko raka jajnika</h2>
+<p>Łączy stężenia <b>HE4 i CA-125</b> z uwzględnieniem <b>statusu menopauzalnego</b> (różne progi referencyjne przed/po menopauzie). Wynik dodatni = zwiększone ryzyko, ale NIE stanowi rozpoznania — konieczne dalsze postępowanie diagnostyczne (nie samodzielne włączenie leczenia systemowego).</p>
+
+<h2>🧾 Klasyfikacja WHO stopnia sprawności — dodatkowe rozróżnienie (WHO 0-4, tożsame z ECOG)</h2>
+<p>WHO PS = w praktyce identyczna skala co ECOG (0-4/5), czasem pytania rozróżniają nazewnictwo "WHO" i "ECOG" myląco, ale kryteria są te same.</p>
+
+<h2>📌 Podsumowanie — "co NIE wchodzi w skład" (najczęstsze pułapki)</h2>
+<table>
+<tr><th>Skala</th><th>NIE uwzględnia / częsty dystraktor</th></tr>
+<tr><td>MASCC</td><td>płci pacjenta</td></tr>
+<tr><td>Skale bólu (VAS/NRS/Likert)</td><td>Child-Pugh i Khorana NIE są skalami bólu</td></tr>
+<tr><td>Karnofsky</td><td>NIE ocenia zakrzepicy/innych parametrów — tylko ogólną sprawność</td></tr>
+<tr><td>RECIST — zmiany mierzalne</td><td>max 2 z narządu, max 5 łącznie (NIE 3, NIE 7)</td></tr>
+<tr><td>RECIST — PR</td><td>próg to 30% (NIE 20% — 20% to próg dla progresji, w innym kierunku)</td></tr>
+<tr><td>Gleason</td><td>zakres 2-10 (suma dwóch wzorców 1-5), NIE 0-10 ani 1-10</td></tr>
+<tr><td>ROMA</td><td>NIE zawiera USG jako składowej, dotyczy raka JAJNIKA (nie szyjki/endometrium)</td></tr>
+</table>
+
+
+</section>
+<hr class="sep">
+<section id="part-zespoly" class="filepart">
+<div class="filetitle">🧬 Zespoły dziedziczne i paranowotworowe</div>
+
+<h1>🧬 Zespoły dziedziczne i paranowotworowe — kompendium</h1>
+<p style="color:var(--muted)">Dwie zupełnie różne kategorie, które łatwo pomylić: <b>zespoły dziedziczne</b> (mutacja germinalna zwiększająca ryzyko zachorowania na nowotwory — dotyczy profilaktyki i poradnictwa genetycznego) oraz <b>zespoły paranowotworowe</b> (objawy wywołane przez już istniejący nowotwór, niezwiązane z jego masą/przerzutami, np. przez wydzielane substancje lub reakcję autoimmunologiczną).</p>
+
+<h2>🧬 Część 1: Zespoły dziedziczne (mutacje germinalne)</h2>
+
+<h3>Zespół Li-Fraumeni</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">TP53</span> (supresorowy)</td></tr>
+<tr><td>Dziedziczenie</td><td>autosomalne <b>DOMINUJĄCE</b> (nie recesywne!)</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>mięsaki tkanek miękkich i kości, rak piersi (bardzo młody wiek), guzy mózgu, rak kory nadnerczy, białaczki, rak płuca (rzadziej)</td></tr>
+<tr><td>Płeć</td><td>dotyczy OBU płci (nie tylko mężczyzn!)</td></tr>
+<tr><td>Charakterystyka</td><td>bardzo młody wiek zachorowania, liczne nowotwory pierwotne u jednej osoby w ciągu życia</td></tr>
+</table>
+
+<h3>Zespół Lyncha (dziedziczny niepolipowaty rak jelita grubego, HNPCC)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Geny</td><td><span class="gene">MLH1, MSH2, MSH6, PMS2</span> (naprawa niesparowanych zasad DNA — MMR) — NIE BRCA!</td></tr>
+<tr><td>Dziedziczenie</td><td>autosomalne dominujące</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>rak jelita grubego (zwykle prawa połowa okrężnicy), rak endometrium, rak jajnika, dróg moczowych, żołądka, jelita cienkiego</td></tr>
+<tr><td>Cecha molekularna guzów</td><td>niestabilność mikrosatelitarna (MSI-H) / utrata ekspresji białek MMR (dMMR) — ważne też dla kwalifikacji do immunoterapii</td></tr>
+</table>
+
+<h3>BRCA1 / BRCA2</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Geny</td><td><span class="gene">BRCA1, BRCA2</span> — naprawa DNA przez rekombinację homologiczną</td></tr>
+<tr><td>Dziedziczenie</td><td>autosomalne dominujące</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>rak piersi (także u mężczyzn, zwłaszcza BRCA2), rak jajnika, rak trzustki, rak prostaty (agresywniejszy przebieg)</td></tr>
+<tr><td>Profilaktyka</td><td>samobadanie piersi od ~20 r.ż., MR piersi co 12 mies. od 25 r.ż., mammografia co 12 mies. od 30 r.ż., coroczne badanie ginekologiczne, rozważenie mastektomii/adneksektomii profilaktycznej</td></tr>
+<tr><td>Leczenie celowane</td><td>inhibitory PARP (olaparyb, niraparyb) — "śmiertelność syntetyczna" przy współistniejącym defekcie BRCA</td></tr>
+</table>
+
+<h3>Zespół Cowdena</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">PTEN</span></td></tr>
+<tr><td>Nowotwory ryzyka</td><td>rak piersi, tarczycy (pęcherzykowy), endometrium; hamartomatyczne polipy przewodu pokarmowego; makrocefalia</td></tr>
+</table>
+
+<h3>Rodzinna polipowatość gruczolakowata (FAP)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">APC</span></td></tr>
+<tr><td>Dziedziczenie</td><td>autosomalne dominujące</td></tr>
+<tr><td>Charakterystyka</td><td>setki-tysiące polipów gruczolakowatych w jelicie grubym od młodego wieku → praktycznie 100% ryzyko raka jelita grubego bez profilaktycznej kolektomii</td></tr>
+<tr><td>Warianty</td><td>zespół Gardnera (FAP + osteomata, torbiele naskórkowe, guzy desmoidalne), zespół Turcota (FAP/Lynch + guzy OUN)</td></tr>
+</table>
+
+<h3>Zespół Peutza-Jeghersa</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">STK11 (LKB1)</span></td></tr>
+<tr><td>Charakterystyka</td><td>polipy hamartomatyczne przewodu pokarmowego + przebarwienia śluzówkowo-skórne (usta, dłonie)</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>rak jelita cienkiego/grubego, żołądka, trzustki, piersi, jajnika (guzy sznurów płciowych), rak szyjki macicy (typu gruczolakowatego minimalnie odchylonego)</td></tr>
+</table>
+
+<h3>Choroba von Hippla-Lindaua (VHL)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">VHL</span> (supresorowy, reguluje HIF)</td></tr>
+<tr><td>Nowotwory ryzyka</td><td><b>rak nerkowokomórkowy jasnokomórkowy</b> (obustronny, wieloogniskowy), naczyniaki zarodkowe siatkówki i OUN (móżdżek/rdzeń), guz chromochłonny nadnerczy, guzy neuroendokrynne trzustki</td></tr>
+</table>
+
+<h3>Mnoga gruczolakowatość wewnątrzwydzielnicza (MEN)</h3>
+<table>
+<tr><th>Typ</th><th>Gen</th><th>Nowotwory</th></tr>
+<tr><td>MEN1</td><td><span class="gene">MEN1</span></td><td>przytarczyce (nadczynność), przysadka, guzy neuroendokrynne trzustki (gastrinoma, insulinoma) — "3P: parathyroid, pituitary, pancreas"</td></tr>
+<tr><td>MEN2A</td><td><span class="gene">RET</span></td><td>rak rdzeniasty tarczycy (MTC), guz chromochłonny, nadczynność przytarczyc</td></tr>
+<tr><td>MEN2B</td><td><span class="gene">RET</span></td><td>MTC (bardzo agresywny, wczesny), guz chromochłonny, nerwiakowłókniakowatość śluzówkowa, habitus marfanoidalny (BEZ nadczynności przytarczyc)</td></tr>
+</table>
+
+<h3>Dziedziczny rozlany rak żołądka (HDGC)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">CDH1</span> (E-kadheryna)</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>rozlany rak żołądka (typu sygnetowatokomórkowego), rak piersi zrazikowy (lobularny)</td></tr>
+</table>
+
+<h3>Nerwiakowłókniakowatość typu 1 (NF1, choroba von Recklinghausena)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">NF1</span></td></tr>
+<tr><td>Nowotwory ryzyka</td><td>nerwiakowłókniaki, glejaki nerwu wzrokowego, MPNST (złośliwy guz osłonek nerwów obwodowych), GIST, guz chromochłonny</td></tr>
+</table>
+
+<h3>Zespół Gorlina (bazalnokomórkowy zespół znamion)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Gen</td><td><span class="gene">PTCH1</span> (szlak Hedgehog)</td></tr>
+<tr><td>Nowotwory ryzyka</td><td>liczne raki podstawnokomórkowe skóry (od młodego wieku), rdzeniak zarodkowy (medulloblastoma) u dzieci, torbiele zębopochodne żuchwy</td></tr>
+</table>
+
+<h2>⚡ Część 2: Zespoły paranowotworowe</h2>
+<p style="color:var(--muted)">Objawy spowodowane substancjami wydzielanymi przez guz (hormony, cytokiny) lub reakcją krzyżową układu odpornościowego — <b>NIE przez masę guza czy przerzuty</b>.</p>
+
+<h3>Zespół rakowiaka (carcinoid syndrome)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>nadmiar serotoniny i innych amin z guza neuroendokrynnego (zwykle z przerzutami do wątroby — ominięcie metabolizmu wątrobowego)</td></tr>
+<tr><td>Objawy</td><td>napadowe zaczerwienienie (flushing), wodniste biegunki, skurcz oskrzeli, zmiany zastawkowe prawego serca (włóknienie wsierdzia)</td></tr>
+<tr><td>Diagnostyka</td><td>5-HIAA w dobowej zbiórce moczu, chromogranina A</td></tr>
+<tr><td>Leczenie objawowe</td><td>analogi somatostatyny (oktreotyd), telotristat (inhibitor hydroksylazy tryptofanu)</td></tr>
+</table>
+
+<h3>Zespół Cushinga (paranowotworowy, ektopowe ACTH)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>ektopowe wydzielanie ACTH (najczęściej: rak drobnokomórkowy płuca, guzy neuroendokrynne)</td></tr>
+<tr><td>Objawy</td><td>hipokaliemia, nadciśnienie, hiperglikemia, osłabienie mięśni proksymalnych, charakterystyczna otyłość centralna (mniej typowa niż w klasycznym Cushingu ze względu na szybki przebieg)</td></tr>
+</table>
+
+<h3>Zespół SIADH (nieadekwatnego wydzielania ADH)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>ektopowe wydzielanie ADH — klasycznie <b>rak drobnokomórkowy płuca (SCLC)</b></td></tr>
+<tr><td>Objawy</td><td>hiponatremia z prawidłową/zwiększoną objętością wewnątrznaczyniową, splątanie, drgawki przy ciężkiej hiponatremii</td></tr>
+</table>
+
+<h3>Hiperkalcemia paranowotworowa</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Mechanizm</td><td>wydzielanie PTHrP (białko podobne do PTH) — najczęściej: rak płaskonabłonkowy płuca, rak piersi z przerzutami do kości, rak nerki</td></tr>
+<tr><td>Objawy</td><td>"kamienie, kości, jęki brzuszne, zaburzenia psychiczne" (stones, bones, groans, psychiatric overtones) — osłabienie, zaparcia, wielomocz, splątanie</td></tr>
+<tr><td>Leczenie</td><td>nawodnienie + bisfosfoniany (kwas zoledronowy) ± denosumab ± kalcytonina</td></tr>
+</table>
+
+<h3>Zespół Lamberta-Eatona</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>przeciwciała przeciw kanałom wapniowym w płytce nerwowo-mięśniowej — klasycznie w <b>raku drobnokomórkowym płuca (SCLC)</b></td></tr>
+<tr><td>Objawy</td><td>osłabienie mięśni proksymalnych, które <b>POPRAWIA SIĘ</b> przy powtarzanym wysiłku (odwrotnie niż w miastenii, gdzie się pogarsza)</td></tr>
+</table>
+
+<h3>Zespół Trousseau (migrujące zakrzepowe zapalenie żył)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>stan nadkrzepliwości paranowotworowej — klasycznie <b>rak trzustki</b>, także żołądka, płuca</td></tr>
+<tr><td>Objawy</td><td>nawracające, migrujące zakrzepice żył powierzchownych</td></tr>
+</table>
+
+<h3>Zespół Bazexa (akrokeratoza paranowotworowa)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>związany głównie z nowotworami głowy i szyi oraz górnego odcinka przewodu pokarmowego/płuc</td></tr>
+<tr><td>Objawy</td><td>zmiany skórne przypominające łuszczycę (dłonie, stopy, nos, uszy), mogą wyprzedzać rozpoznanie nowotworu nawet o rok</td></tr>
+</table>
+
+<h3>Dermatomyositis / zapalenie skórno-mięśniowe (paranowotworowe)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>autoimmunologiczna reakcja krzyżowa — zwiększone ryzyko nowotworu (jajnik, płuco, żołądek, jelito grube, chłoniak) zwłaszcza u dorosłych po 40 r.ż.</td></tr>
+<tr><td>Objawy</td><td>osłabienie mięśni proksymalnych, objaw Gottrona, heliotropowy rumień powiek</td></tr>
+</table>
+
+<h3>Rogowacenie ciemne złośliwe (acanthosis nigricans maligna)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>klasycznie <b>rak żołądka</b> (gruczolakorak)</td></tr>
+<tr><td>Objawy</td><td>ciemne, aksamitne przebarwienia skóry w okolicach zgięciowych (szyja, pachy) — nagły początek, szybki postęp (odróżnia od łagodnej postaci związanej z insulinoopornością)</td></tr>
+</table>
+
+<h3>Zespół opsoklonie-mioklonie (paranowotworowy zespół neurologiczny)</h3>
+<table>
+<tr><th>Cecha</th><th>Opis</th></tr>
+<tr><td>Przyczyna</td><td>u dzieci — nerwiak zarodkowy (neuroblastoma); u dorosłych — rak płuca, piersi, jajnika</td></tr>
+<tr><td>Objawy</td><td>szybkie, chaotyczne ruchy gałek ocznych + mioklonie + ataksja</td></tr>
+</table>
+
+<h3>Zespół CRAB — szpiczak plazmocytowy</h3>
+<div class="note">CRAB to nie zespół dziedziczny ani klasyczny paranowotworowy, ale akronim kryteriów rozpoznania objawowego szpiczaka plazmocytowego (często mylony z "zespołem" w pytaniach):
+<b>C</b>alcium (hiperkalcemia) · <b>R</b>enal (niewydolność nerek) · <b>A</b>nemia (niedokrwistość) · <b>B</b>one (zmiany kostne, osteolityczne)</div>
+
+<h2>⚠️ Częste pomyłki egzaminacyjne</h2>
+<table>
+<tr><th>Twierdzenie</th><th>Prawda</th></tr>
+<tr><td>Li-Fraumeni dziedziczy się recesywnie</td><td>FAŁSZ — dominująco</td></tr>
+<tr><td>Li-Fraumeni dotyczy tylko mężczyzn</td><td>FAŁSZ — obu płci</td></tr>
+<tr><td>Zespół Lyncha jest spowodowany mutacją BRCA</td><td>FAŁSZ — geny MMR (MLH1/MSH2/MSH6/PMS2), zupełnie inny szlak</td></tr>
+<tr><td>Zespół Lyncha zwiększa ryzyko tylko raka jelita grubego</td><td>FAŁSZ — także endometrium, jajnika, dróg moczowych, żołądka</td></tr>
+<tr><td>Zespół Bazexa wiąże się z obniżoną LDH</td><td>FAŁSZ/nietypowe — LDH nie jest charakterystycznym parametrem tego zespołu</td></tr>
+<tr><td>W zespole Lamberta-Eatona siła mięśni pogarsza się przy wysiłku</td><td>FAŁSZ — poprawia się (odwrotnie niż w miastenii)</td></tr>
+</table>
+
+
+</section>
+<hr class="sep">
+
+</main>
+</div>
+</body>
+</html>

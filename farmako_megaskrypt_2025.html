@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmakologia Kliniczna – Megaskrypt Egzaminacyjny 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f2efe8;--paper:#fffef9;--ink:#1a1714;--muted:#6b6560;
+  --border:#ddd5c4;--red:#c0392b;--blue:#1a5276;--green:#1e8449;
+  --orange:#d35400;--purple:#7d3c98;--teal:#117a65;--cyan:#1a6b8a;
+  --warn-bg:#fdf2f0;--good-bg:#f0faf4;--info-bg:#eaf3fb;
+  --yellow-bg:#fef9e7;--purple-bg:#f5eef8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ink);font-size:14px;line-height:1.7;}
+.wrap{max-width:980px;margin:0 auto;padding:32px 18px 80px;}
+
+/* HEADER */
+.hdr{background:var(--ink);color:#fff;padding:40px 36px 32px;border-radius:4px;margin-bottom:32px;position:relative;overflow:hidden;}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--orange),var(--teal),var(--blue));}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px;}
+.hdr h1{font-size:2.2rem;font-weight:700;line-height:1.2;}
+.hdr h1 span{color:#f0c040;}
+.hdr p{color:rgba(255,255,255,.55);margin-top:8px;font-size:13px;}
+
+/* KEY LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;padding:14px 18px;background:var(--paper);border:1.5px solid var(--border);border-radius:4px;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;}
+.leg-dot{width:12px;height:12px;border-radius:50%;}
+
+/* TOC */
+.toc{background:var(--paper);border:1.5px solid var(--border);border-radius:4px;padding:20px 24px;margin-bottom:32px;}
+.toc-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;}
+.toc-grid a{color:var(--ink);text-decoration:none;font-size:12.5px;display:flex;gap:6px;padding:2px 0;transition:color .15s;}
+.toc-grid a:hover{color:var(--red);}
+.toc-grid a .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);min-width:18px;}
+@media(max-width:600px){.toc-grid,.g2,.g3{grid-template-columns:1fr;}}
+
+/* SECTION */
+.sec{background:var(--paper);border:1.5px solid var(--border);border-radius:4px;margin-bottom:24px;overflow:hidden;}
+.sh{padding:13px 22px 11px;border-bottom:1.5px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sn{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:2px;color:#fff;flex-shrink:0;}
+.sn.r{background:var(--red);} .sn.b{background:var(--blue);} .sn.g{background:var(--green);}
+.sn.o{background:var(--orange);} .sn.p{background:var(--purple);} .sn.t{background:var(--teal);}
+.sn.c{background:var(--cyan);}
+.st{font-size:1.15rem;font-weight:700;}
+.sb{padding:18px 22px;}
+
+h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:20px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+h3:first-child{margin-top:0;}
+h4{font-weight:600;font-size:13.5px;margin:12px 0 4px;}
+p{margin-bottom:8px;}
+ul,ol{padding-left:19px;margin-bottom:8px;}
+li{margin-bottom:3px;}
+li>ul,li>ol{margin-top:3px;}
+strong{font-weight:600;}
+
+/* QUESTION CARD */
+.qcard{background:#faf9f5;border:1px solid var(--border);border-radius:3px;margin-bottom:14px;overflow:hidden;}
+.qhead{padding:10px 16px 8px;background:var(--ink);color:#fff;display:flex;align-items:flex-start;gap:10px;}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,255,255,.15);padding:1px 6px;border-radius:2px;flex-shrink:0;margin-top:2px;}
+.qtext{font-size:13.5px;font-weight:500;}
+.qbody{padding:12px 16px;}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:3px;margin-bottom:3px;font-size:13px;}
+.opt .num{font-family:'JetBrains Mono',monospace;font-size:11px;min-width:16px;flex-shrink:0;margin-top:2px;}
+.opt.correct{background:var(--good-bg);border-left:3px solid var(--green);}
+.opt.wrong{background:var(--warn-bg);border-left:3px solid #ccc;}
+.opt.correct .num{color:var(--green);font-weight:600;}
+.opt.wrong .num{color:var(--muted);}
+.answer-tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--green);color:#fff;margin-left:auto;flex-shrink:0;}
+.expl{background:#eaf3fb;border-left:3px solid var(--blue);padding:8px 12px;margin-top:8px;font-size:13px;border-radius:0 3px 3px 0;}
+.expl strong{color:var(--blue);}
+
+/* BOXES */
+.box{border-radius:3px;padding:10px 15px;margin:10px 0;font-size:13px;border-left:3px solid;}
+.bt{font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.bw{background:var(--warn-bg);border-color:var(--red);} .bw .bt{color:var(--red);}
+.bg{background:var(--good-bg);border-color:var(--green);} .bg .bt{color:var(--green);}
+.bi{background:var(--info-bg);border-color:var(--blue);} .bi .bt{color:var(--blue);}
+.by{background:var(--yellow-bg);border-color:var(--orange);} .by .bt{color:var(--orange);}
+.bp{background:var(--purple-bg);border-color:var(--purple);} .bp .bt{color:var(--purple);}
+.pract{background:#fff8e1;border:1.5px solid #f0c040;border-radius:3px;padding:10px 14px;margin:10px 0;font-size:13px;}
+.pract::before{content:'🩺 PRAKTYKA KLINICZNA';display:block;font-weight:600;font-size:10px;letter-spacing:1px;color:#b7770d;margin-bottom:4px;}
+
+/* TABLE */
+.tw{overflow-x:auto;margin:10px 0;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{padding:7px 11px;text-align:left;font-weight:600;font-size:11px;background:var(--ink);color:#fff;}
+th.r{background:var(--red);} th.b{background:var(--blue);} th.g{background:var(--green);}
+th.o{background:var(--orange);} th.t{background:var(--teal);}
+td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:nth-child(even) td{background:#f9f7f2;}
+tr:last-child td{border-bottom:none;}
+
+/* PILL */
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;margin:1px 2px;}
+.pr{background:var(--red);color:#fff;} .pb{background:var(--blue);color:#fff;} .pg{background:var(--green);color:#fff);}
+.po{background:var(--orange);color:#fff;} .pp{background:var(--purple);color:#fff;} .pt{background:var(--teal);color:#fff;}
+.pk{background:var(--ink);color:#fff;} .pout{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0;}
+
+/* KEY CARD */
+.keycard{background:var(--paper);border:2px solid var(--orange);border-radius:4px;padding:12px 16px;margin-bottom:18px;}
+.keycard-title{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--orange);margin-bottom:8px;}
+
+.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:40px;padding-top:16px;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-tag">Megaskrypt egzaminacyjny · Farmakologia Kliniczna · WUM 2025</div>
+  <h1>Farmakologia Kliniczna<br><span>Baza + Egzamin 2025</span></h1>
+  <p>Kolokwia 2019–2025 · Baza teoretyczna · Klucz odpowiedzi · Wyjaśnienia · Praktyka kliniczna</p>
+</div>
+
+<!-- LEGENDA -->
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> Odpowiedź prawidłowa</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#ccc"></div> Nieprawidłowa</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div> Wyjaśnienie</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#f0c040"></div> Praktyka kliniczna</div>
+  <div class="leg-item" style="font-size:11px;color:var(--muted)">Klucz: a=1,3,4 · b=1,3 · c=2,4 · d=4 · e=wszystkie</div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">Spis treści</div>
+  <div class="toc-grid">
+    <a href="#gcp"><span class="n">01</span> GCP i Badania kliniczne</a>
+    <a href="#offlabel"><span class="n">02</span> Off-label i Eksperyment leczniczy</a>
+    <a href="#tdm"><span class="n">03</span> Terapia monitorowana (TDM)</a>
+    <a href="#pk"><span class="n">04</span> Farmakokinetyka i dawkowanie</a>
+    <a href="#safety"><span class="n">05</span> Monitoring bezpieczeństwa / NDL</a>
+    <a href="#cvd"><span class="n">06</span> Choroba wieńcowa i NT</a>
+    <a href="#ns"><span class="n">07</span> Niewydolność serca i AF</a>
+    <a href="#vte"><span class="n">08</span> ŻChZZ – profilaktyka i leczenie</a>
+    <a href="#resp"><span class="n">09</span> Astma i POChP</a>
+    <a href="#gi"><span class="n">10</span> Przewód pokarmowy</a>
+    <a href="#pain"><span class="n">11</span> Ból – leki p-bólowe</a>
+    <a href="#inf"><span class="n">12</span> Zakażenia</a>
+    <a href="#emerg"><span class="n">13</span> Stany nagłe</a>
+    <a href="#stats"><span class="n">14</span> EBM i statystyka</a>
+    <a href="#exam2025"><span class="n">15</span> PEŁNY KLUCZ – Egzamin 2025</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 01 GCP -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="gcp">
+<div class="sh"><span class="sn b">01</span><span class="st">GCP i Badania kliniczne</span></div>
+<div class="sb">
+
+<h3>Fazy badań klinicznych</h3>
+<div class="tw"><table>
+<tr><th>Faza</th><th>Cel</th><th>Populacja</th><th>Uwagi</th></tr>
+<tr><td><strong>I</strong></td><td>Bezpieczeństwo, farmakokinetyka, dawka MTD</td><td>Zdrowi ochotnicy (lub ciężko chorzy w onkologii)</td><td>20-100 osób</td></tr>
+<tr><td><strong>II</strong></td><td>Skuteczność wstępna, dawkowanie (proof of concept)</td><td>Pacjenci z docelową chorobą</td><td>100-500 osób</td></tr>
+<tr><td><strong>III</strong></td><td>Potwierdzenie skuteczności i bezpieczeństwa vs. placebo/standard</td><td>Szerokie populacje chorych</td><td>Podstawa rejestracji (RCT)</td></tr>
+<tr><td><strong>IIIb</strong></td><td>Lek dopuszczony do obrotu, ale testowany: w nowym wskazaniu, nowej drodze podania, nowym schemacie dawkowania, nowej grupie (np. dzieci)</td><td>-</td><td>NIE ocenia się profilu bezp. zgodnie z rejestracją (to faza IV)</td></tr>
+<tr><td><strong>IV</strong></td><td>Rzadkie NDL, długoterminowe bezpieczeństwo, porównanie z innymi lekami, nowe populacje</td><td>Szerokie populacje po rejestracji</td><td>Post-marketing surveillance</td></tr>
+</table></div>
+
+<div class="box bw"><div class="bt">Częste pułapki egzaminacyjne!</div>
+Faza IIIb NIE dotyczy oceny bezpieczeństwa zgodnie z rejestracją (to faza IV). Faza IV NIE dostarcza danych rejestracyjnych (te są z fazy III). Rejestracja = na podstawie badań fazy III.</div>
+
+<h3>Deklaracja Helsińska (znowelizowana 2024)</h3>
+<ul>
+<li><strong>Pierwszeństwo</strong> praw i interesów uczestników nad zdobywaniem wiedzy</li>
+<li>Konieczność <strong>przewagi celu badania</strong> nad nieodłącznymi ryzykami</li>
+<li>Wymóg opisu projektu + <strong>rejestracja w publicznie dostępnej bazie przed rekrutacją 1. uczestnika</strong></li>
+<li>Dobrowolna świadoma zgoda; jeśli nie może być pisemna → udokumentowana przez świadka</li>
+<li><strong>2024 update:</strong> nacisk na większą przejrzystość badań i zaangażowanie społeczności</li>
+</ul>
+<div class="pract">Deklaracja obowiązuje WSZYSTKICH lekarzy prowadzących badania, niezależnie od kraju (nie tylko WMA). Nie jest ograniczona do krajów członkowskich WMA.</div>
+
+<h3>Świadoma zgoda – od kogo POBIERASZ</h3>
+<ul>
+<li><strong>Tak:</strong> dorosły trzeźwy alkoholik, kobieta w ciąży (jeśli badanie dedykowane ciężarnym), 13-18 lat (+ zgoda rodziców), osoba niepracująca</li>
+<li><strong>Nie pobierasz:</strong> dziecko &lt;13 r.ż. (zgoda rodziców), osoba niezorientowana allopsychicznie (&gt;72 lat lekarka niezorientowana allopsychicznie = NIE)</li>
+<li><strong>Dzieci:</strong> od 13. roku życia pobieramy ZGODĘ (assent) + zgodę rodziców/opiekunów</li>
+</ul>
+
+<h3>Obowiązki badacza vs. sponsora</h3>
+<div class="g2">
+<div class="box bg"><div class="bt">Obowiązki BADACZA</div>
+<ul>
+<li>Prowadzenie zgodnie z protokołem i GCP</li>
+<li>Zgłaszanie SAE do sponsora w wymaganym terminie</li>
+<li>Zapewnienie kompletności dokumentacji (CRF)</li>
+<li>Bezpośredni nadzór nad przechowywaniem próbek (NIE przez aptekę)</li>
+</ul>
+</div>
+<div class="box bw"><div class="bt">Błędy / czego NIE robi badacz</div>
+<ul>
+<li>NIE zgłasza do CEBT (to sponsor)</li>
+<li>NIE informuje uczestnika o ubezpieczeniu (to rola sponsora)</li>
+<li>NIE prowadzi działań marketingowych</li>
+<li>NIE pobiera próbek z apteki (musi sam przejąć od sponsora)</li>
+</ul>
+</div>
+</div>
+
+<h3>Placebo w badaniach klinicznych (2025 Q27)</h3>
+<ul>
+<li>Uzasadnione jeśli <strong>nie naraża uczestnika na poważny uszczerbek</strong></li>
+<li>Można stosować nawet gdy istnieje skuteczna terapia (np. badania wyższości nad standardem)</li>
+<li>Uczestnik MUSI być poinformowany o możliwości otrzymania placebo</li>
+<li>Można stosować w każdej fazie jeśli etycznie i naukowo uzasadnione</li>
+</ul>
+
+<h3>Ubezpieczenie w badaniach klinicznych (2025 Q33-34)</h3>
+<div class="box bi"><div class="bt">Kiedy można odstąpić od obowiązku ubezpieczenia?</div>
+<ul>
+<li>Eksperyment leczniczy <strong>z zastosowaniem leku na ratunek życia</strong> (stan nagły, nie ma czasu)</li>
+<li>NIE: niekomercyjne badanie kliniczne (wymaga ubezpieczenia), UCzelnie medyczne (wymaga), RDTL (ma procedurę)</li>
+</ul>
+</div>
+<div class="pract">Eksperyment leczniczy w szpitalu publicznym → pacjent może dochodzić odszkodowania z OC placówki (nie z ubezpieczenia na życie). Zgoda pacjenta NIE zwalnia szpitala z odpowiedzialności cywilnej!</div>
+
+<h3>Badania kliniczne w Polsce – procedura CTIS (2025 Q26)</h3>
+<ul>
+<li>Od 31.01.2025: wszystkie NOWE badania muszą być rejestrowane w CTIS</li>
+<li>Badania zatwierdzone na mocy dyrektywy 2001/20/WE, wciąż w toku po 31.01.2025: <strong>muszą zostać przeniesione do CTIS</strong></li>
+<li>Sponsor uzyskuje zgodę od <strong>Komisji Bioetycznej</strong> i <strong>Prezesa URPL</strong> (nie Naczelnej KB – to błąd, lokalna/właściwa KB)</li>
+<li>Odpowiedzialność za GCP: <strong>zarówno badacz, jak i sponsor</strong></li>
+</ul>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 02 OFF-LABEL -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="offlabel">
+<div class="sh"><span class="sn r">02</span><span class="st">Off-label, Eksperyment leczniczy, Procedury rejestracyjne</span></div>
+<div class="sb">
+
+<h3>Procedury rejestracji leków w UE</h3>
+<div class="tw"><table>
+<tr><th>Procedura</th><th>Skrót</th><th>Kiedy</th><th>Przykład</th></tr>
+<tr><td><strong>Centralna</strong></td><td>CEN</td><td>Obowiązkowa: nowe leki onkologiczne, AIDS, cukrzyca, NN, leki biotechnologiczne; opcjonalna: leki innowacyjne</td><td>Remdezywir (Veklury) – EMA</td></tr>
+<tr><td><strong>Zdecentralizowana</strong></td><td>DCP</td><td>Lek niezarejestrowany jeszcze w żadnym kraju UE; wybieramy RMS</td><td>Nowy lek do leczenia NT</td></tr>
+<tr><td><strong>Wzajemnego uznania</strong></td><td>MRP</td><td>Lek JUŻ zarejestrowany w jednym kraju UE → rozszerzenie na inne</td><td>Lek A zarejestrowany we Francji → chcemy w Polsce</td></tr>
+<tr><td><strong>Narodowa</strong></td><td>NAR</td><td>Lek o znaczeniu wyłącznie lokalnym, do Prezesa URPL</td><td>Memotropil (Polpharma) – Polska</td></tr>
+</table></div>
+
+<div class="box bw"><div class="bt">Pułapka: cukrzyca = obowiązkowo procedura centralna (EMA)</div>
+Nowy lek na cukrzycę, niezarejestrowany w UE → TYLKO procedura centralna. NIE zdecentralizowana, NIE narodowa.</div>
+
+<h3>Kiedy potrzebna opinia Komisji Bioetycznej? (2025 Q31-32)</h3>
+<div class="box bg"><div class="bt">KB wymagana</div>
+<ul>
+<li>Eksperyment leczniczy (leczenie poza rejestracją + brak wystarczających dowodów)</li>
+<li>Eksperyment badawczy</li>
+<li>Randomizowane badanie kliniczne</li>
+</ul>
+</div>
+<div class="box bi"><div class="bt">KB NIE jest wymagana</div>
+<ul>
+<li>Leczenie zgodne z ChPL (nawet u osoby niezdolnej do zgody)</li>
+<li>Leczenie off-label <strong>zgodne z wytycznymi</strong> uznanych towarzystw naukowych (wystarczy zgoda pacjenta + wpis do dokumentacji)</li>
+</ul>
+</div>
+
+<h3>Schemat decyzyjny: Co trzeba zrobić? (Pytania 31-32 z 2025)</h3>
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q31</span><div class="qtext">Macytentan u CTEPH (brak rejestracji w tej postaci, ale wytyczne ESC IIbB sugerują rozważenie)</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Uzyskać pisemną zgodę pacjenta ✓</div>
+<div class="opt wrong"><span class="num">2</span> Opinia Konsultanta Wojewódzkiego – NIE (to nie import docelowy)</div>
+<div class="opt wrong"><span class="num">3</span> KB na eksperyment leczniczy – NIE (wytyczne sugerują, ale nie nakazują)</div>
+<div class="opt correct"><span class="num">4</span> Powołać się na wytyczne ESC 2022 ✓</div>
+<div class="expl"><strong>Klucz: d (tylko 4)</strong> – wytyczne ESC rekomendują (IIbB) → wystarczy zgoda pacjenta + dokumentacja merytorycznej podstawy. NIE eksperyment leczniczy, bo jest merytoryczna podstawa w wytycznych.</div>
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q32</span><div class="qtext">Sekukinumab w chorobie Dariera-White'a (tylko 3 opisy przypadków, brak wytycznych)</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Pisemna zgoda pacjenta ✓</div>
+<div class="opt wrong"><span class="num">2</span> Opinia Konsultanta Wojewódzkiego – nie wymaga</div>
+<div class="opt correct"><span class="num">3</span> Pozytywna opinia KB na eksperyment leczniczy ✓</div>
+<div class="opt correct"><span class="num">4</span> Zgoda kierownictwa szpitala na sfinansowanie OC ✓</div>
+<div class="expl"><strong>Klucz: e (wszystkie)?</strong> – tu brak pewnych wytycznych → to EKSPERYMENT LECZNICZY → wymagane: 1) zgoda pacjenta, 2) KB, 3) ubezpieczenie OC. Opinia KW: w opisach przypadków brak standardu → potrzebna.<br>
+<strong>Uwaga:</strong> Klucz mówi e=wszystkie. Ale dyskusja wskazuje że odpowiedź to 1+3+4.</div>
+</div>
+</div>
+
+<h3>Import docelowy</h3>
+<ul>
+<li>Lek nie ma odpowiednika w Polsce (substancja, forma, postać)</li>
+<li>Niezbędny dla ratowania życia i zdrowia</li>
+<li>Pozytywna opinia konsultanta krajowego/wojewódzkiego</li>
+<li>Zgodę wydaje <strong>Minister Zdrowia</strong> lub <strong>Prezes URPL</strong> (weryfikuj!)</li>
+<li>Może dotyczyć potrzeb szpitalnych (nie tylko 1 pacjenta)</li>
+</ul>
+
+<h3>Ratunkowy Dostęp do Technologii Lekowych (RDTL)</h3>
+<div class="pract">RDTL ≠ import docelowy ≠ eksperyment leczniczy. RDTL to procedura refundacyjna dla leków nierefundowanych, stosowanych poza rejestracją lub w nowym wskazaniu, gdy brak innych opcji. Wymaga wniosku do NFZ.</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 03 TDM -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="tdm">
+<div class="sh"><span class="sn g">03</span><span class="st">Terapia monitorowana stężeniem (TDM)</span></div>
+<div class="sb">
+
+<h3>Kiedy stosować TDM?</h3>
+<ul>
+<li>Wąski wskaźnik terapeutyczny leku (digoksyna, lit, wankomycyna, fenytoina, cyklosporyna)</li>
+<li>Podejrzenie przedawkowania</li>
+<li>Nieoczywisty efekt kliniczny (amiodaron)</li>
+<li>Zmienna biodostępność p.o. (posakonazol)</li>
+<li>Ocena adherencji (karbamazepina)</li>
+<li>eGFR &lt;30 ml/min dla leków wydalanych przez nerki</li>
+</ul>
+<div class="box bi"><div class="bt">Leki wymagające TDM w praktyce</div>
+Gentamycyna/Amikacyna · Wankomycyna · Takrolimus/Cyklosporyna · Digoksyna · Lit · Kwas walproinowy · Fenytoina · Worykonazol · Metotreksat</div>
+
+<h3>Stan stacjonarny i kiedy pobierać próbkę</h3>
+<ul>
+<li>Stan stacjonarny = <strong>po ~5× T½</strong> (4-5 T½ eliminacji)</li>
+<li>Wtedy obserwujemy niewielkie fluktuacje stężenia → dopiero TDM ma sens</li>
+<li><strong>Czas do stanu stacjonarnego zależy OD CZASU PÓŁTRWANIA</strong> (nie od dawki – to pułapka!)</li>
+<li>Próbkę pobieramy: <strong>tuż PRZED podaniem kolejnej dawki</strong> (stężenie minimalne = trough)</li>
+<li>Wyjątek: aminoglikozydy (EID) – pobieramy Cmax i Cmin w określonym czasie po podaniu</li>
+</ul>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">TDM – stan stacjonarny T½=8h</span><div class="qtext">Kiedy ustalenie stanu stacjonarnego?</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">~40h</span> 5 × 8h = 40h ✓</div>
+<div class="expl">Zawsze: SS ≈ 5 × T½. Dla T½=8h → po ok. 40h.</div>
+</div>
+</div>
+
+<h3>Dawkowanie wg masy ciała – najważniejsze zasady</h3>
+<div class="tw"><table>
+<tr><th>Lek</th><th>U otyłych</th><th>Dlaczego</th></tr>
+<tr><td>Leki HYDROFILNE, wąski wskaźnik terapeutyczny (aminoglikozydy, acyklowir)</td><td><strong>IBW</strong> (ideal body weight) lub ABW</td><td>Nie gromadzą się w tk. tłuszczowej</td></tr>
+<tr><td>Leki LIPOFILNE (propofol, benzodiazepiny)</td><td>TBW lub ABW (ostrożnie – kumulacja)</td><td>Gromadzą się w tk. tłuszczowej → wydłużone działanie</td></tr>
+<tr><td>Leki LIPOFILNE do intubacji (propofol – <strong>dawka indukcyjna</strong>)</td><td><strong>IBW lub LBW</strong> (lean body weight)</td><td>Efekt hemodynamiczny zależy od aktywnego compartmentu</td></tr>
+</table></div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q36</span><div class="qtext">96-letnia wyniszczona pacjentka (m.c. 36 kg, BMI=15), pozaszpitalne zapalenie płuc – jak dawkować antybiotyk?</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> Wg IBW – nieprawidłowe u wyniszczonej</div>
+<div class="opt wrong"><span class="num">2</span> Wg ABW – dla otyłych, nie wyniszczonych</div>
+<div class="opt wrong"><span class="num">3</span> Standardowe dawkowanie jak u dorosłych</div>
+<div class="opt correct"><span class="num">4</span> Wg schematów pediatrycznych ✓</div>
+<div class="expl"><strong>Klucz: d (4)</strong> – przy BMI=15 (wyniszczenie) masa ciała jest zbliżona do dziecięcej; schematy pediatryczne (wg masy ciała w kg) są najwłaściwsze. Konieczna też analiza GFR wg Cockcrofta-Gaulta z IBW.</div>
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q38</span><div class="qtext">52-letni pacjent BMI=42 (140 kg) – propofol i.v. do sedacji. Jak dawkować?</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> Zawsze IBW dla leków lipofilnych</div>
+<div class="opt wrong"><span class="num">2</span> ABW dla leków lipofilnych u otyłych – to dla hydrofilnych z WI</div>
+<div class="opt wrong"><span class="num">3</span> 2× dawka dla 2× masy ciała</div>
+<div class="opt correct"><span class="num">4</span> Większa masa tłuszczowa może wydłużać działanie leków lipofilnych (kumulacja) ✓</div>
+<div class="expl"><strong>Klucz: c (2,4)</strong> – propofol jest lipofilny; u otyłych dawka indukcyjna = IBW/LBW, ale dystrybucja i eliminacja są zmienione. Kumulacja w tkance tłuszczowej wydłuża działanie.</div>
+</div>
+</div>
+
+<h3>Fenytoina – kinetyka nieliniowa (2025 Q35)</h3>
+<div class="pract">Fenytoina ma kinetykę MICHAELIS-MENTEN (nieliniową): małe zmiany dawki → duże zmiany stężenia. Klarytromycyna = silny inhibitor CYP3A4 → ale fenytoina metabolizowana przez CYP2C9 i CYP2C19. Klarytromycyna hamuje CYP3A4 i częściowo CYP2C19 → WZROST stężenia fenytoiny → toksyczność. Objawy: zawroty, ataksja, nystagmus.</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 04 PK / DAWKOWANIE -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="pk">
+<div class="sh"><span class="sn o">04</span><span class="st">Farmakokinetyka kliniczna i dawkowanie szczególne</span></div>
+<div class="sb">
+
+<h3>Dawka – co uwzględniać (2025 Q39)</h3>
+<div class="pract">W ustaleniu dawki jednodawkowej i schematu wielodawkowego uwzględniamy: biodostępność, objętość dystrybucji, klirens. NIE uwzględniamy wprost stężenia w stanie stacjonarnym (to wynik, nie parametr wejściowy).</div>
+
+<h3>Upośledzenie czynności nerek (2025 Q40)</h3>
+<ul>
+<li>Zmienia <strong>dystrybucję</strong> leków (retencja płynów, zmiany białek)</li>
+<li>Zmienia klirens leków wydalanych przez nerki i <strong>metabolizowanych w wątrobie do aktywnych metabolitów</strong></li>
+<li>NIE zmienia działania na poziomie procesów <strong>farmakodynamicznych</strong> (to pułapka!)</li>
+<li>Przesłanka do analizy parametrów FK wg eGFR (wzór CG) dla większości leków z wyjątkami EMA</li>
+</ul>
+
+<h3>Upośledzenie czynności wątroby</h3>
+<ul>
+<li>Zwiększa biodostępność leków o dużym efekcie pierwszego przejścia (duży klirens wątrobowy &gt;0,7) → bo mniej metabolizowane</li>
+<li>Zmniejsza skuteczność PROLEKÓW (bo nie są aktywowane)</li>
+<li>Zmienia dystrybucję (wodobrzusze, obrzęki, hipoalbuminemia) – niezależnie od drogi podania</li>
+<li>Klirens leków o NISKIM współczynniku ekstrakcji – zmniejszony (zależy od pojemności enzymatycznej wątroby)</li>
+</ul>
+
+<h3>Dawkowanie u osób w wieku podeszłym</h3>
+<ul>
+<li>Upośledzenie czynności wydzielniczej nefronu – często BEZ odzwierciedlenia w kreatyninie (używaj Cockcroft-Gault!)</li>
+<li>Zmniejszona wrażliwość baroreceptorów → ryzyko hipotensji ortostatycznej</li>
+<li>Zmiana kompozycji ciała: ↑ tk. tłuszczowa, ↓ całkowita woda ustrojowa</li>
+<li>NIE: upośledzenie wchłaniania przez dyfuzję bierną (to pułapka)</li>
+</ul>
+
+<h3>Dawkowanie u dzieci / noworodków</h3>
+<ul>
+<li>Mniejsza frakcja wolna leków wiążących się z białkami (mniej albumin) → więcej wolnego leku</li>
+<li>Wydłużony T½ leków metabolizowanych w wątrobie (niedojrzałość CYP)</li>
+<li>Wydłużony T½ leków wydalanych przez nerki (niedojrzałe GFR)</li>
+<li>Leki wg masy ciała lub BSA (koreluje z Vd)</li>
+</ul>
+
+<h3>Kinetyka liniowa vs. nieliniowa (2025 Q34)</h3>
+<div class="tw"><table>
+<tr><th>Cecha</th><th>Liniowa (pierwszorzędowa)</th><th>Nieliniowa (Michaelis-Menten)</th></tr>
+<tr><td>T½</td><td>Stały, niezależny od dawki</td><td>Zmienny, <strong>rośnie</strong> ze wzrostem dawki</td></tr>
+<tr><td>Proporcjonalność stężeń</td><td>Proporcjonalne do dawki</td><td>Nieproporcjonalne</td></tr>
+<tr><td>Dawkowanie/klirens</td><td>D/τ = Cl × Css / F (wprost proporcjonalne)</td><td>Nieprzewidywalne</td></tr>
+<tr><td>Przykład</td><td>Większość leków, pregabalina</td><td>Fenytoina, etanol, ASA (duże dawki)</td></tr>
+</table></div>
+<div class="box bi"><div class="bt">Klucz: odpowiedź d (tylko 4)</div>Dla leków z kinetyką liniową: dawkowanie = D/τ jest wprost proporcjonalne do klirensu (Cl) i odwrotnie proporcjonalne do biodostępności (F). D/τ = Cl × Css / F. Stan stacjonarny zależy od T½ (NIE od dawki).</div>
+
+<h3>Hydrofilny lek u pacjenta przewodnionego (2025 Q37 – Pip/taz)</h3>
+<div class="pract">U pacjenta przewodnionego: <strong>Vd hydrofilnego leku (pip/taz) ROŚNIE</strong> → Cmax po standardowej dawce jest OBNIŻONE → konieczne może być ZWIĘKSZENIE dawek, aby osiągnąć cel PK/PD. NIE: wydłużenie przedziału dawkowania (to dla przypadku z kumulacją u chorych z NN nerek).</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 05 BEZPIECZEŃSTWO NDL -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="safety">
+<div class="sh"><span class="sn p">05</span><span class="st">Monitoring bezpieczeństwa – NDL, NOP, Incydenty medyczne</span></div>
+<div class="sb">
+
+<h3>Do kogo zgłaszamy co?</h3>
+<div class="tw"><table>
+<tr><th>Zdarzenie</th><th>Instytucja</th></tr>
+<tr><td><strong>Działanie niepożądane leku (NDL)</strong></td><td>URPL lub podmiot odpowiedzialny (MAH)</td></tr>
+<tr><td><strong>Niepożądany odczyn poszczepienny (NOP)</strong></td><td>URPL (platforma gabinet.gov.pl – 24h od podejrzenia)</td></tr>
+<tr><td><strong>Wada jakościowa produktu leczniczego</strong> (zmiany koloru, niezgodność dawki)</td><td><strong>Wojewódzki Inspektor Farmaceutyczny (WIF)</strong></td></tr>
+<tr><td><strong>Incydent medyczny z wyrobem medycznym</strong> (stół operacyjny, endoskop, pompa)</td><td><strong>URPL</strong> (Prezes URPL)</td></tr>
+<tr><td><strong>Wypadek przy pracy medycznej</strong></td><td>Ordynator + dyrekcja szpitala</td></tr>
+</table></div>
+
+<div class="box bw"><div class="bt">Najczęstsze pułapki egzaminacyjne 2025!</div>
+<ul>
+<li>Zła etykieta z błędną dawką → <strong>WIF</strong> (wada jakościowa produktu leczniczego)</li>
+<li>Stół operacyjny zapaść → <strong>URPL</strong> (incydent medyczny z wyrobem) + ordynator/dyrekcja</li>
+<li>Blokowanie się pompy infuzyjnej → <strong>URPL</strong> (incydent z wyrobem medycznym)</li>
+<li>Buprenorfina nie działa → <strong>URPL</strong> (brak przewidzianego efektu = NDL)</li>
+<li>Brak igły w zestawie do punkcji → <strong>WIF</strong> (wada jakościowa wyrobu medycznego)</li>
+</ul>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q43</span><div class="qtext">Do Wojewódzkiej Inspekcji Farmaceutycznej zgłosisz:</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> Brak igły w zestawie – to wada wyrobu medycznego → WIF lub URPL? Dyskusja: wyroby do URPL</div>
+<div class="opt correct"><span class="num">2</span> Zła etykieta z błędną dawką na opakowaniu ✓ (wada jakościowa produktu leczniczego → WIF)</div>
+<div class="opt wrong"><span class="num">3</span> Blokowanie się pompy infuzyjnej → incydent medyczny z wyrobem → URPL</div>
+<div class="opt wrong"><span class="num">4</span> Buprenorfina nie działa → brak efektu = NDL → URPL</div>
+<div class="expl"><strong>Klucz: e (wszystkie?)</strong> – Oficjalny klucz: e=wszystkie. Kontrowersja: WIF vs URPL dla wyrobów. W Polsce: wady jakościowe leków → WIF. Incydenty z wyrobami → URPL. Zła etykieta = wada leku = WIF. Reszta to wyroby → URPL, ale klucz mówi wszystkie.</div>
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q41</span><div class="qtext">Zapalenie wewnątrzgałkowe u 3 pacjentów po SF6 – co zrobić?</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Zabezpieczyć i wstrzymać stosowanie całego zasobu SF6 ✓</div>
+<div class="opt correct"><span class="num">2</span> Zgłosić ordynatorowi i dyrekcji szpitala ✓</div>
+<div class="opt correct"><span class="num">3</span> Zgłosić wytwórcy/dystrybutorowi SF6 ✓</div>
+<div class="opt correct"><span class="num">4</span> Zgłosić incydent medyczny do Prezesa URPL ✓</div>
+<div class="expl"><strong>Klucz: e (wszystkie)</strong> – incydent seryjny z wyrobem medycznym → wszystkie 4 działania są obowiązkowe.</div>
+</div>
+</div>
+
+<h3>Typy działań niepożądanych leków</h3>
+<div class="tw"><table>
+<tr><th>Typ</th><th>Cechy</th><th>Przykłady</th></tr>
+<tr><td><strong>Typ A</strong> (Augmented)</td><td>Wynikają z mechanizmu działania leku, przewidywalne, dawkozależne, częste</td><td>Odwodnienie przy SGLT2, zaparcia przy opioidach, hipotonia przy ARNI</td></tr>
+<tr><td><strong>Typ B</strong> (Bizarre)</td><td>Nieprzewidywalne, nie wynikają z mechanizmu, idiosynkratyczne, rzadkie</td><td>Wstrząs anafilaktyczny po penicylinie, HIT, torsades de pointes przy sotalolu</td></tr>
+</table></div>
+<div class="pract">Omdlenie przy ARNI → Typ A (bo ARNI rozszerza naczynia i obniża BP). Wstrząs anafilaktyczny po cefuroksymie → Typ B. Zaparcie przy oksykodonie → Typ A.</div>
+
+<h3>Czarny odwrócony trójkąt ▼</h3>
+<ul>
+<li>Stosowany we WSZYSTKICH krajach UE (nie tylko EMA)</li>
+<li>Oznacza produkt podlegający <strong>dodatkowemu monitorowaniu bezpieczeństwa</strong></li>
+<li>Umieszczony w ulotce i ChPL</li>
+<li>NIE oznacza: leków teratogennych, bardzo częstych NDL, niebezpiecznych dla przygotowujących</li>
+</ul>
+
+<h3>NOP – niepożądany odczyn poszczepienny (2025 Q42)</h3>
+<ul>
+<li>Zgłaszać przez <strong>gabinet.gov.pl</strong> (TAK, to właściwa platforma!)</li>
+<li>Termin: <strong>w ciągu 24h od podjęcia podejrzenia</strong> (nie od wystąpienia!)</li>
+<li>NOP definiowany jest przez określony czas od szczepienia (zgon po 6 tygodniach od szczepienia: jeśli przekracza okres dla NOP → NIE kwalifikuje)</li>
+<li>Pacjent/rodzina też może sam zgłosić do URPL</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 06 CVD -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="cvd">
+<div class="sh"><span class="sn r">06</span><span class="st">Choroba wieńcowa i nadciśnienie tętnicze</span></div>
+<div class="sb">
+
+<h3>Cele terapeutyczne w CVD (2025 Q46)</h3>
+<div class="tw"><table>
+<tr><th>Cel</th><th>Wartość</th><th>Uwagi</th></tr>
+<tr><td>LDL – bardzo wysokie ryzyko (PCI, DM + CKD)</td><td><strong>&lt;55 mg/dl</strong> lub ↓ o ≥50% wartości wyjściowej</td><td>ESC 2021; klucz 2025 mówi c=2,4 → LDL &lt;70 NIE jest celem dla pacjenta po 2× PCI z DM+CKD</td></tr>
+<tr><td>BP (ogólnie)</td><td>&lt;140/90 mmHg (leczenie) → cel &lt;130/80 mmHg</td><td>ESC 2024: u większości &lt;85 rż → 120-129/70-79; &gt;85 rż → tolerancja wyższego</td></tr>
+<tr><td>HbA1c – cukrzyca t.2 + choroby towarzyszące</td><td>&lt;7%</td><td>Przy wysokim ryzyku hipogl. można do 8%</td></tr>
+<tr><td>Obwód pasa (mężczyzna)</td><td>&lt;94 cm</td><td>Prawidłowy cel dla 73-latka w pytaniu</td></tr>
+</table></div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q46</span><div class="qtext">73-letni mężczyzna: DM2, CKD, 2× PCI ze stentami. Prawidłowe cele terapeutyczne:</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> LDL &lt;70 – za wysokie dla tego pacjenta (bardzo wysokie ryzyko → &lt;55)</div>
+<div class="opt correct"><span class="num">2</span> Obwód pasa &lt;94 cm ✓</div>
+<div class="opt wrong"><span class="num">3</span> BP &lt;140/80 – może być poprawne, ale nie optymalne</div>
+<div class="opt correct"><span class="num">4</span> HbA1c &lt;7% ✓</div>
+<div class="expl"><strong>Klucz: c (2,4)</strong> – LDL &lt;55 (nie 70) dla bardzo wysokiego ryzyka. HbA1c &lt;7 OK. Obwód pasa &lt;94 dla mężczyzny OK. BP &lt;130/80 jest lepszym celem niż &lt;140/80.</div>
+</div>
+</div>
+
+<h3>Niebezpieczne kombinacje lekowe (2025 Q2)</h3>
+<div class="tw"><table>
+<tr><th>Kombinacja</th><th>Mechanizm zagrożenia</th></tr>
+<tr><td>Betaksolol + diltiazem</td><td>Beta-bloker + niedihydropirydynowy CA = bradykardia, blok AV, asystolia</td></tr>
+<tr><td>Apiksaban + ryfampicyna</td><td>Ryfampicyna = silny induktor CYP3A4 + P-gp → ↓ stężenia apiksabanu o ~54% → wzrost ryzyka zakrzepicy</td></tr>
+<tr><td>Ramipryl + trimetoprim</td><td>Oba blokują wydalanie K⁺ → hiperkaliemia (zwłaszcza z MRA)</td></tr>
+<tr><td>Telmisartan + deksketoprofen</td><td>ARB + NLPZ = ↓ efektu hipotensyjnego + ryzyko AKI (triple whammy z diuretykiem)</td></tr>
+</table></div>
+
+<h3>Beta-adrenolityki w NT (2025 Q47)</h3>
+<div class="pract">Wg ESC 2024: BB wskazane przy NT ze współistnieniem: (1) migotania przedsionków, (2) ciąży (labetalol), (3) HFrEF, (4) po zawale serca. NIE: cukrzyca/stan przedcukrzycowy (metaboliczne działania niepożądane), HFpEF (brak dowodów).</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q45</span><div class="qtext">62-letni pacjent: stabilna dławica CCS I, NT 150/90, na ASA + diltiazem. Co dołączyć?</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Atorwastatyna ✓ (statyna zawsze w stabilnej ChW!)</div>
+<div class="opt wrong"><span class="num">2</span> Klopidogrel – nie, ASA wystarczy</div>
+<div class="opt wrong"><span class="num">3</span> Ramipryl – ACEI nie jest pierwszorzędowy gdy ChW bez NS/CKD/DM</div>
+<div class="opt correct"><span class="num">4</span> Triazotan glicerolu (spray podjęzykowy) ✓ – na bóle dławicowe (doraźnie)</div>
+<div class="expl"><strong>Klucz: a (1,3,4)</strong> – Statyna → ZAWSZE w ChW. ACEI → wskazany (ChW + NT). Nitrogliceryna spray → doraźne leczenie bólu dławicowego.</div>
+</div>
+</div>
+
+<h3>Przewlekłe leczenie antyagregacyjne</h3>
+<ul>
+<li><strong>ASA</strong> (75-100 mg) – lek z wyboru w prewencji wtórnej ChW</li>
+<li><strong>Klopidogrel zamiast ASA:</strong> stan po udarze niedokrwiennym, aktywna choroba wrzodowa, nietolerancja ASA, współistnienie miażdżycy tętnic obwodowych</li>
+<li><strong>DAPT (ASA + P2Y12):</strong> po PCI ≥1 miesiąc (DES 2/3gen po planowej PCI), ≥3 miesiące (OZW), standardowo 6-12 miesięcy</li>
+<li><strong>IPP przy DAPT:</strong> wiek &gt;65 rż., choroba wrzodowa w wywiadzie, GKS jednocześnie, dyspepsja, SNRI/SSRI jednocześnie</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 07 NS I AF -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="ns">
+<div class="sh"><span class="sn b">07</span><span class="st">Niewydolność serca i migotanie przedsionków</span></div>
+<div class="sb">
+
+<h3>HFrEF – leczenie pierwszoplanowe (KWARTETY)</h3>
+<div class="g2">
+<div class="box bg"><div class="bt">I RZUT – wszyscy chorzy z HFrEF</div>
+<span class="pill pr">ACE-I / ARNI</span> <span class="pill pb">Beta-bloker</span> <span class="pill pg">MRA</span> <span class="pill po">SGLT-2</span><br>
+<small>+ diuretyki pętlowe przy retencji płynów</small>
+</div>
+<div class="box bi"><div class="bt">Kiedy zatrzymać ACE-I?</div>
+K⁺ &gt;5,5 mmol/l lub wzrost kreatyniny &gt;100% od wartości wyjściowej lub eGFR &lt;20 ml/min. Akceptowalny wzrost kreatyniny ≤50% lub do ≤266 µmol/l.
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q1</span><div class="qtext">60-letni pacjent: HFrEF NYHA II, LVEF 35%, enalapril 2×20mg (max), bisoprolol 5mg. Brak obrzęków. Kreatynina 1,8 mg/dl, eGFR=32, K⁺=5,3. Modyfikacja leczenia?</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Dołączyć dapagliflozynę ✓ (SGLT2 – bezpieczna przy eGFR≥20, nie podnosi K⁺)</div>
+<div class="opt wrong"><span class="num">2</span> Dołączyć spironolakton 25 mg – NIE! K⁺=5,3 &gt;5,0 → ryzyko hiperkaliemii + eGFR niskie</div>
+<div class="opt correct"><span class="num">3</span> Redukcja dawki enalaprylu o 50% ✓ (K⁺ podwyższone + wzrost kreatyniny od 1,0 do 1,8 = +80%, blisko 100%)</div>
+<div class="opt correct"><span class="num">4</span> Zwiększenie dawki bisoprololu do 7,5 mg ✓ (dążymy do dawki max tolerowanej; pacjent dobrze toleruje)</div>
+<div class="expl"><strong>Klucz: a (1,3,4)</strong>. Spironolakton CONTRAINDICATED przy K⁺&gt;5 (Empendium). Dapagliflozyna bezpieczna przy eGFR≥20 i nie wpływa na K⁺. Bisoprolol można zwiększać bo nie ma obrzęków ani zastoju.</div>
+</div>
+</div>
+
+<h3>SGLT-2 inhibitory – wskazania (2025 Q3)</h3>
+<div class="pract">Udokumentowane korzyści z SGLT-2 (dapagliflozyna/empagliflozyna): 1) DM2 + CKD (eGFR≥30), 2) HFpEF bez cukrzycy (EMPEROR-Preserved, DELIVER), 3) HFrEF bez cukrzycy, 4) CKD bez cukrzycy (eGFR≥30). NIE w DM1 (ryzyko DKA przy normoglikemii).</div>
+
+<h3>Iwabradyna – kiedy stosować</h3>
+<ul>
+<li>HFrEF (EF≤35%), rytm ZATOKOWY, HR ≥70/min mimo optymalnego LBA+ACEi+MRA</li>
+<li>NIE przy migotaniu przedsionków (nie działa), NIE przy EF&gt;40% (szkodliwa!)</li>
+<li>Dawka: 2×5mg → 2×7,5mg; wstrzymaj gdy HR &lt;50/min lub rozwinie się AF</li>
+</ul>
+
+<h3>Profilaktyka zakrzepowo-zatorowa w AF – CHA₂DS₂-VA</h3>
+<div class="tw"><table>
+<tr><th>Czynnik</th><th>Pkt</th><th>Czynnik</th><th>Pkt</th></tr>
+<tr><td>Niewydolność serca/dysfunkcja LK</td><td>1</td><td>Choroba naczyniowa</td><td>1</td></tr>
+<tr><td>Nadciśnienie tętnicze</td><td>1</td><td>Wiek 65-74 lat</td><td>1</td></tr>
+<tr><td>Wiek ≥75 lat</td><td><strong>2</strong></td><td>Udar/TIA/zator obwodowy</td><td><strong>2</strong></td></tr>
+<tr><td>Cukrzyca</td><td>1</td><td colspan="2"><em>Usunięto płeć żeńską (S z CHA₂DS₂-VASc)</em></td></tr>
+</table></div>
+<ul>
+<li>= 0 → nie włączaj OAC</li>
+<li>= 1 → OAC należy rozważyć (IIa)</li>
+<li>&gt;1 → OAC zalecane (I)</li>
+<li>NOAC preferowane nad VKA (z wyjątkiem mechanicznych zastawek i stenozy mitralnej)</li>
+</ul>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q49</span><div class="qtext">Uzasadnienie terapii skojarzonej: lek antyagregacyjny + przeciwzakrzepowy</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> ASA + DOAC terapeutyczny w PZW + AF – NIE, to nadmiernie ryzykowne</div>
+<div class="opt correct"><span class="num">2</span> ASA + rywaroksaban 2×2,5 mg w zaawansowanej miażdżycy wielonaczyniowej ✓ (program COMPASS)</div>
+<div class="opt correct"><span class="num">3</span> Klopidogrel + rywaroksaban 2×2,5 mg przez 6 mies. po planowej PCI (przewlekła ChW) ✓</div>
+<div class="opt wrong"><span class="num">4</span> ASA + klopidogrel + rywaroksaban terapeutyczny w OZW+AF+PCI – potrójne leczenie → NIE</div>
+<div class="expl"><strong>Klucz: c (2,4)</strong>? Dyskusja jest sprzeczna. Klucz mówi c=2,4. Rywaroksaban 2×2,5mg (Xarelto VASCULAR) + ASA = program COMPASS, zatwierdzone w miażdżycy wielonaczyniowej. Po PCI na przewlekłą ChW: schemat 3-lekowy przez 1 mies., potem 2-lekowy.</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 08 VTE -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="vte">
+<div class="sh"><span class="sn t">08</span><span class="st">ŻChZZ – profilaktyka i leczenie (2025 Q4-5)</span></div>
+<div class="sb">
+
+<h3>Zasady antykoagulacji w ŻChZZ (2025 Q4)</h3>
+<ul>
+<li>Minimalny okres leczenia: <strong>3 miesiące</strong></li>
+<li>ŻChZZ sprowokowana (przemijający czynnik, np. złamanie kończyny) → można odstawić po 3-6 miesiącach</li>
+<li>Niesprowokowana ŻChZZ → rozważyć leczenie bezterminowe</li>
+<li><strong>Zespół antyfosfolipidowy</strong> → leczenie bezterminowe z AWK (NIE NOAC!)</li>
+</ul>
+
+<h3>Leczenie ZP od 1. dnia – które leki (2025 Q5)</h3>
+<div class="tw"><table>
+<tr><th>Lek</th><th>Heparyna wstępna?</th><th>ZP niskie ryzyko od D1?</th></tr>
+<tr><td>Apiksaban 10mg 2×/d × 7dni → 5mg 2×/d</td><td>NIE</td><td><strong>TAK</strong></td></tr>
+<tr><td>Rywaroksaban 15mg 2×/d × 3tyg → 20mg 1×/d</td><td>NIE</td><td><strong>TAK</strong></td></tr>
+<tr><td>Dabigatran 150mg 2×/d</td><td><strong>TAK (5-10 dni HDCz)</strong></td><td>NIE (wymaga heparyny wstępnej)</td></tr>
+<tr><td>Edoksaban 60mg 1×/d</td><td><strong>TAK (5-10 dni HDCz)</strong></td><td>NIE (wymaga heparyny wstępnej)</td></tr>
+<tr><td>Dalteparyna (HDCz)</td><td>-</td><td><strong>TAK</strong></td></tr>
+</table></div>
+<div class="pract">Klucz 2025 Q5: a=1,3,4 czyli apiksaban (1), dalteparyna (3), rywaroksaban (4). Dabigatran (2) NIE – bo wymaga poprzedzenia heparyną.</div>
+
+<h3>Leki p/zakrzepowe a ciąża</h3>
+<div class="tw"><table>
+<tr><th>Lek</th><th>Bezpieczny w ciąży?</th><th>Karmienie?</th></tr>
+<tr><td>HDCz (LMWH)</td><td><strong>TAK</strong> – nie przechodzi przez łożysko</td><td>TAK</td></tr>
+<tr><td>HNF (UFH)</td><td>TAK</td><td>TAK</td></tr>
+<tr><td>VKA (warfaryna/acenokumarol)</td><td>NIE (wady 6-12 tydzień ciąży)</td><td>TAK</td></tr>
+<tr><td>NOAC</td><td><strong>NIE</strong> – wszystkie p/wskazane</td><td>NIE</td></tr>
+<tr><td>Fondaparynuks</td><td>Niezalecany (brak danych)</td><td>NIE</td></tr>
+</table></div>
+
+<h3>APS – Zespół antyfosfolipidowy</h3>
+<div class="box bw"><div class="bt">NOAC p/wskazane w APS!</div>
+W APS stosuj wyłącznie VKA (warfarynę) z celem INR 2-3. NOAC mają gorsze wyniki w APS (badanie TRAPS). Klarytromycyna + VKA → INTERAKCJA: klarytromycyna hamuje CYP3A4 → wzrost INR → ryzyko krwawienia.</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 09 ASTMA I POChP -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="resp">
+<div class="sh"><span class="sn g">09</span><span class="st">Astma oskrzelowa i POChP</span></div>
+<div class="sb">
+
+<h3>Astma – stopnie intensywności leczenia (GINA 2023)</h3>
+<div class="tw"><table>
+<tr><th>Stopień</th><th>Leczenie kontrolujące</th><th>Leczenie doraźne</th></tr>
+<tr><td><strong>1-2 (łagodna)</strong></td><td>Mała dawka ICS (codziennie) LUB ICS gdy potrzeba</td><td>Preferowane: ICS+formoterol doraźnie; SAba alternatywnie</td></tr>
+<tr><td><strong>3</strong></td><td>Mała dawka ICS+LABA (MART) LUB mała ICS + LABA oddzielnie</td><td>Doraźnie ICS+formoterol (MART)</td></tr>
+<tr><td><strong>4</strong></td><td>Średnia-duża dawka ICS+LABA</td><td>Doraźnie ICS+formoterol (MART) lub SABA</td></tr>
+<tr><td><strong>5</strong></td><td>Duża dawka ICS+LABA + tiotropium ± biologik (mepolizumab)</td><td>j.w.</td></tr>
+</table></div>
+
+<div class="box bw"><div class="bt">MART – kluczowe zasady</div>
+MART = Maintenance and Reliever Therapy. Tylko z <strong>FORMOTEROLEM</strong> (szybki początek działania). Beklometazon/formoterol lub Budezonid/formoterol. NIE salmeterol, NIE indakaterol, NIE aklidynium (LAMA). SABA jako monoterapia doraźna – zalecane UNIKAĆ (zwiększa ryzyko zaostrzeń i zgonu).</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q6</span><div class="qtext">W astmie:</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Zalecane zwiększanie dawki ICS w stopniu 3-5 ✓</div>
+<div class="opt wrong"><span class="num">2</span> SABA tylko jako doraźne dopuszczalne w stopniu 1 – NIE (GINA 2023 odradza monoterapię SABA)</div>
+<div class="opt correct"><span class="num">3</span> GKSw + LABA (formoterol) jako MART w stopniach 3-5 ✓</div>
+<div class="opt wrong"><span class="num">4</span> GKSo nigdy na żadnym stopniu – NIE, można w zaostrzeniach</div>
+<div class="expl"><strong>Klucz: b (1,3)</strong> – SABA jako jedyna opcja to już nie jest standard od 2019 (GINA). GKSo można w ciężkich zaostrzeniach.</div>
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q7</span><div class="qtext">W MART można zastosować kombinacje:</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> Flutykazon + salmeterol – NIE (salmeterol = nie do MART)</div>
+<div class="opt wrong"><span class="num">2</span> Aklidynium + formoterol – NIE (aklidynium = LAMA)</div>
+<div class="opt wrong"><span class="num">3</span> Mometazon + indakaterol – NIE (indakaterol nie do MART)</div>
+<div class="opt correct"><span class="num">4</span> Beklometazon + formoterol ✓ (ICS + formoterol = MART)</div>
+<div class="expl"><strong>Klucz: d (4)</strong> – Tylko formoterol ma odpowiednio szybki początek działania do stosowania doraźnego w MART. Z dostępnych: Budezonid/formoterol (Symbicort) lub Beklometazon/formoterol (Foster).</div>
+</div>
+</div>
+
+<h3>POChP – postępowanie wg GOLD (2025 Q8-9)</h3>
+<div class="tw"><table>
+<tr><th>Grupa GOLD</th><th>Objawy/Zaostrzenia</th><th>Leczenie</th></tr>
+<tr><td>A (mało obj, mało zaostrzeń)</td><td>CAT&lt;10, 0 zaostrzeń</td><td>LAMA lub LABA</td></tr>
+<tr><td>B (dużo obj, mało zaostrzeń)</td><td>CAT≥10, 0-1 zaostrzenie</td><td>LAMA + LABA</td></tr>
+<tr><td>E (dużo zaostrzeń)</td><td>≥2 zaostrzenia lub ≥1 hospitalizacja</td><td>LAMA+LABA; ICS dodaj gdy eos ≥300/μl</td></tr>
+</table></div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q8</span><div class="qtext">POChP gr. E, 1 hospitalizacja, duszność CAT=14, eozynofile 100/μl, umeklidynium. Dołączyć:</div></div>
+<div class="qbody">
+<div class="opt wrong"><span class="num">1</span> Budezonid – NIE (eozynofile &lt;300/μl → ICS nie wskazany)</div>
+<div class="opt wrong"><span class="num">2</span> Azytromycyna – tylko przy przewlekłym leczeniu p/zap, nie teraz</div>
+<div class="opt wrong"><span class="num">3</span> Roflumilast – tylko przy przewlekłym zapaleniu oskrzeli z dużą produkcją plwociny</div>
+<div class="opt correct"><span class="num">4</span> Wilanterol (LABA) ✓ – dołącz LABA do LAMA!</div>
+<div class="expl"><strong>Klucz: d (4)</strong> – pacjent jest na LAMA (umeklidynium) → dodaj LABA (wilanterol = LABA). Eozynofile 100/μl → ICS nie jest wskazany (próg 300/μl).</div>
+</div>
+</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q9</span><div class="qtext">Interwencje potencjalnie ratujące życie w POChP:</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> LTOT (stała tlenoterapia domowa) u pacjentów z przewlekłą hipoksemią ✓</div>
+<div class="opt wrong"><span class="num">2</span> Rutynowe GKSw niezależnie od fenotypu – NIE</div>
+<div class="opt correct"><span class="num">3</span> NIV u pacjentów z hiperkapnią ✓ (obniża śmiertelność u stabilnych hiperkapnicznych)</div>
+<div class="opt wrong"><span class="num">4</span> Antybiotykoterapia w zaostrzeniach – może uratować życie, ale nie jest "interwencją ratującą życie" w sensie udokumentowanego wpływu na długoterminowe przeżycie</div>
+<div class="expl"><strong>Klucz: b (1,3)</strong> – LTOT i NIV mają udokumentowany wpływ na przeżycie. Antybiotyki pomagają w zaostrzeniach, ale nie są standardowo wymieniane jako "life-saving" w wytycznych GOLD.</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 10 GI -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="gi">
+<div class="sh"><span class="sn o">10</span><span class="st">Przewód pokarmowy – IPP, H. pylori, Choroba refluksowa</span></div>
+<div class="sb">
+
+<h3>Ponadstandardowe dawki IPP – kiedy (2025 Q10)</h3>
+<div class="box bg"><div class="bt">Wskazania do dawki ponadstandardowej IPP (2× standardowa)</div>
+<ol>
+<li>Eradykacja H. pylori (schemat poczwórny)</li>
+<li>Diagnostyczno-terapeutyczna próba leczenia GERD (farmakologiczny test IPP: 2× dawka × 14 dni)</li>
+<li>Nieżylakowe krwawienie do górnego odcinka PP (wysokie dawki i.v.)</li>
+<li>GERD z objawami pozaprzełykowymi (astma, kaszel, chrypka)</li>
+<li>Gastrinoma (choroba Zollingera-Ellisona)</li>
+</ol>
+</div>
+<div class="pract">Klucz Q10 = e (wszystkie). IPP podawać 30-60 min PRZED posiłkiem. Pantoprazol i.v. w kolorze żółtozielonym = wada jakościowa → zgłosić do WIF.</div>
+
+<h3>H. pylori – eradykacja w Polsce (&gt;15% oporności)</h3>
+<ul>
+<li>Standardowa terapia poczwórna z BIZMUTEM: IPP + cytrynian bizmutu + tetracyklina + metronidazol (14 dni)</li>
+<li>14-dniowe stosowanie leków</li>
+<li>Przy ciężkiej NN nerek → zamień bizmutu na lewofloksacynę</li>
+<li>Ocena skuteczności: test oddechowy ≥4 tyg. po eradykacji, antygeny w kale ≥4 tyg.</li>
+</ul>
+
+<h3>Prawidłowe leczenie GERD (2025 Q14)</h3>
+<ul>
+<li>Empirycznie IPP przy typowych objawach przełykowych – TAK</li>
+<li>Przy brakującej odpowiedzi: sprawdź czy IPP przyjmowany 30-60 min przed posiłkiem!</li>
+<li>Barrett's esophagus → IPP bezterminowo niezależnie od objawów</li>
+<li>Ból w klatce piersiowej jako objaw przełykowy → zwiększ IPP do 2×/d (objaw przełykowy = nie pozaprzełykowy)</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 11 BÓL -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="pain">
+<div class="sh"><span class="sn p">11</span><span class="st">Ból – leki p-bólowe, opioidy, ból neuropatyczny</span></div>
+<div class="sb">
+
+<h3>Drabina analgetyczna WHO</h3>
+<ul>
+<li><strong>Stopień 1:</strong> Paracetamol ± NLPZ (NRS 1-4)</li>
+<li><strong>Stopień 2:</strong> Słabe opioidy (tramadol, kodeina, dihydrokodeina) ± stopień 1 (NRS 4-7)</li>
+<li><strong>Stopień 3:</strong> Silne opioidy (morfina, oksykodon, fentanyl, buprenorfina) ± stopień 1 (NRS 7-10)</li>
+<li><strong>Na każdym stopniu:</strong> Koanalgetyki (gabapentyna, pregabalina, duloksetyna, TCA)</li>
+</ul>
+
+<h3>Ból neuropatyczny – leczenie</h3>
+<div class="box bi"><div class="bt">Leki I rzutu w bólu neuropatycznym</div>
+<span class="pill pp">Duloksetyna</span> <span class="pill pb">Pregabalina/Gabapentyna</span> <span class="pill pk">Amitryptylina</span> <span class="pill pt">Kapsaicyna miejscowo</span><br>
+<small>NIE: drotaweryna (to rozkurczowy). Koanalgetyki mogą być stosowane samodzielnie lub z opioidami.</small>
+</div>
+
+<h3>Rotacja opioidów – przelicznik</h3>
+<div class="pract">Morfina p.o. → Fentanyl TTS: przelicznik 100:1. 60mg morfiny/dobę → 60/100 = 0,6 mg/dobę = 25 μg/h (plaster). 180mg morfiny → 75μg/h. Na zakładkę: pierwsze 12h ostatnie dawki morfiny po naklejeniu plastra.</div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q11</span><div class="qtext">60-letni mężczyzna po nefrektomii, przerzuty do kręgosłupa, NRS=7-10, ucisk na korzenie L3-L4. Terapia multimodalna:</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Oksykodon ✓ (silny opioid, stopień 3, wskazany)</div>
+<div class="opt wrong"><span class="num">2</span> Suzetrygina – NIE jest zarejestrowana w Europie + tylko w bólu ostrym</div>
+<div class="opt correct"><span class="num">3</span> Duloksetyna ✓ (koanalgetyk – ból neuropatyczny z ucisku korzeni)</div>
+<div class="opt correct"><span class="num">4</span> Zikonotyd ✓ (dokanałowy, dla trudnego bólu nowotworowego; outpatient jeśli pompa dokanałowa)</div>
+<div class="expl"><strong>Klucz: a (1,3,4)</strong> – oksykodon (silny opioid), duloksetyna (ból neuropatyczny), zikonotyd (leczenie dokanałowe dla bólu opornego). Suzetrygina nie jest zarejestrowana w UE.</div>
+</div>
+</div>
+
+<h3>Leki kontrolowane (wykaz narkotyczny)</h3>
+<div class="box bw"><div class="bt">Leki wymagające recepty z kategorii "Rpw"</div>
+Morfina · Oksykodon · Fentanyl (TTS) · Buprenorfina (TTS) · Dihydrokodeina · Ketamina · Marihuana lecznicza (susz) · Metadon<br>
+<strong>NIE wymagają:</strong> tramadol, kodeina (w małych dawkach), paracetamol
+</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 12 ZAKAŻENIA -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="inf">
+<div class="sh"><span class="sn c">12</span><span class="st">Zakażenia – PK/PD, antybiotyki, profilaktyka</span></div>
+<div class="sb">
+
+<h3>PK/PD w antybiotykoterapii (2025 Q12)</h3>
+<div class="tw"><table>
+<tr><th>Typ</th><th>Parametr PD</th><th>Leki</th><th>Optymalizacja</th></tr>
+<tr><td><strong>Zależne od czasu</strong></td><td>T&gt;MIC</td><td>Beta-laktamy (penicyliny, cefalosporyny, karbapenemy)</td><td>Wydłużone wlewy (meropenem 3h), dawkowanie co 6-8h (amoksycylina)</td></tr>
+<tr><td><strong>Zależne od stężenia</strong></td><td>Cmax/MIC lub AUC/MIC</td><td>Aminoglikozydy, fluorochinolony</td><td>Jeden raz dziennie (aminoglikozydy: EID), duże dawki jednorazowe</td></tr>
+<tr><td><strong>Zależne od AUC</strong></td><td>AUC24/MIC</td><td>Wankomycyna, linezolid</td><td>TDM, monitoring AUC/MIC 400-600 dla wankomycyny</td></tr>
+</table></div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q12</span><div class="qtext">Praktyczne wykorzystanie PK/PD do poprawy efektu klinicznego (wankomycyna, amikacyna, meropenem):</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> Wankomycyna z korektami wg monitorowania stężenia szczytu i końca dawki ✓</div>
+<div class="opt wrong"><span class="num">2</span> Azytromycyna 1×/dobę – to wygoda, nie PK/PD optymalizacja</div>
+<div class="opt correct"><span class="num">3</span> Gentamycyna/amikacyna 1×/dobę (EID – extended interval dosing) ✓</div>
+<div class="opt correct"><span class="num">4</span> Meropenem w przedłużonych 3-h wlewach ✓ (T&gt;MIC)</div>
+<div class="expl"><strong>Klucz: a (1,3,4)</strong> – 1,3,4 wszystkie są przykładami PK/PD optymalizacji.</div>
+</div>
+</div>
+
+<h3>Zapalenie płuc – wybór antybiotyku</h3>
+<div class="pract"><strong>Pozaszpitalne ZP (ambulatoryjnie, bez czynników ryzyka):</strong> Amoksycylina 3g/d × 5-7 dni. <strong>Przy nadwrażliwości na beta-laktamy:</strong> klarytromycyna lub doksycyklina × 7 dni. <strong>Starszy, choroba towarzysząca:</strong> amoksycylina + klarytromycyna lub lewofloksacyna.</div>
+
+<h3>Kiedy NIE stosować antybiotyków?</h3>
+<ul>
+<li>Ostre zapalenie oskrzeli bez objawów zapalenia płuc (bez antybiotyku!)</li>
+<li>Bezobjawowa bakteriuria (wyjątki: ciąża, zabieg urologiczny, przeszczep nerki)</li>
+<li>Biegunka ostra bez gorączki i objawów ogólnoustrojowych</li>
+</ul>
+<div class="pract">Antybiotyk WSKAZANY: 85-letni z zatrzymaniem moczu, GCS=11, gorączka, oddychanie 32/min, BP 90/50 → TO SEPSA (urosepsis) → antybiotyk natychmiast + noradrenalina!</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 13 STANY NAGŁE -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="emerg">
+<div class="sh"><span class="sn r">13</span><span class="st">Stany nagłe – algorytmy leczenia</span></div>
+<div class="sb">
+
+<h3>Stan nagły → właściwa droga podania (2025 Q43)</h3>
+<div class="box bw"><div class="bt">NAJWAŻNIEJSZE PUŁAPKI EGZAMINACYJNE!</div>
+<ul>
+<li>Adenozyna w SVT → <strong>SZYBKIE</strong> wstrzyknięcie i.v. (nie powolne!) przez dużą żyłę z popychaczem</li>
+<li>Atropina w bradykardii → <strong>i.v.</strong> (NIE i.m.!)</li>
+<li>Glukagon w hipoglikemii → <strong>i.m.</strong> (NIE i.v.!)</li>
+<li>Adrenalina w anafilaksji → <strong>i.m.</strong> (NIE i.v.! Wyjątek: zatrzymanie krążenia)</li>
+</ul>
+</div>
+
+<h3>Okna czasowe interwencji (2025 Q19)</h3>
+<div class="tw"><table>
+<tr><th>Rozpoznanie</th><th>Interwencja</th><th>Okno czasowe</th></tr>
+<tr><td>Udar niedokrwienny</td><td>Tromboliza i.v. (alteplaza)</td><td>Do <strong>4,5 h</strong> od początku objawów</td></tr>
+<tr><td>Udar niedokrwienny</td><td>Trombektomia mechaniczna</td><td>Do <strong>6-24 h</strong> (w wybranych)</td></tr>
+<tr><td>STEMI</td><td>Pierwotna PCI</td><td>Do <strong>120 min</strong> od pierwszego kontaktu medycznego</td></tr>
+<tr><td>AF bez niestabilności</td><td>Kardiowersja elektryczna (planowa)</td><td>Do <strong>48 h</strong> bez antykoagulacji; &gt;48h → OAC ≥3tyg lub TEE</td></tr>
+<tr><td>ZP wysokiego ryzyka</td><td>Tromboliza i.v.</td><td>Niezwłocznie po potwierdzeniu (bez okna czasowego!)</td></tr>
+</table></div>
+<div class="pract">Klucz Q19 = c (2,4). STEMI → 120 min (TAK). ZP wysokiego ryzyka → niezwłocznie (TAK). Tromboliza udaru → 4,5h NIE 6,5h. Kardiowersja AF bez niestabilności → do 48h, NIE 72h.</div>
+
+<h3>Wstrząs anafilaktyczny (Zadanie 2 z egzaminu – 45-letnia kobieta)</h3>
+<div class="tw"><table>
+<tr><th>Lek</th><th>Droga</th><th>Komentarz</th></tr>
+<tr><td><strong>Adrenalina</strong></td><td><strong>i.m.</strong></td><td>LEK NAJWAŻNIEJSZY – udo boczne, dawka 0,5 mg (1:1000)</td></tr>
+<tr><td><strong>Prednizolon</strong></td><td>i.v.</td><td>Lek najważniejszy (zapobiega nawrotowi)</td></tr>
+<tr><td><strong>Klemastyna</strong></td><td>i.v.</td><td>Lek najważniejszy (antyhistaminowy)</td></tr>
+<tr><td>Krystaloid</td><td>i.v.</td><td>Uzupełnienie wolemii</td></tr>
+<tr><td>Tlen</td><td>Maska z rezerwuarem</td><td>10-15 l/min</td></tr>
+<tr><td>Salbutamol</td><td>Nebulizacja</td><td>Przy skurczu oskrzeli</td></tr>
+<tr><td colspan="3">+ Wpis do dokumentacji o nadwrażliwości na penicyliny</td></tr>
+<tr><td colspan="3">+ Wstrzymanie podawania piperacyliny + kontynuacja leczenia ZP alternatywnym lekiem</td></tr>
+</table></div>
+
+<h3>Zatrucie – postępowanie (2025 Q16 – Thiocodin)</h3>
+<div class="pract">Syrop Thiocodin zawiera: kodeina (opioid) + butamirat lub inny składnik. Objawy zatrucia opioidem: śpiączka, bezdech, zwężone źrenice. Postępowanie: 1) Nalokson i.v. (antidotum), 2) Tlenoterapia maską z rezerwuarem, 3) Fenoterol+ipratropium jeśli skurcz oskrzeli. Płukanie żołądka z węglem aktywowanym – TYLKO do 1h od zatrucia i u przytomnego!</div>
+
+<h3>NZK w hipotermii (2025 Q20)</h3>
+<ul>
+<li>Temperatura &lt;30°C → <strong>nie podawaj leków</strong> (nie 32°C – to błąd!)</li>
+<li>30-35°C → wydłuż odstępy między dawkami leków 2-krotnie</li>
+<li>&gt;35°C → normalny protokół ALS</li>
+<li>Uciskanie klatki i wentylacja jak u normotermika (ta sama częstość)</li>
+</ul>
+<div class="pract">Klucz Q20 = c (2,4). Nie podajemy leków &lt;30°C (NIE &lt;32°C jak mówi odpowiedź 1). Przy 30-35°C dwukrotne odstępy. Resuscytacja bez ogrzewania NIE jest skuteczna → odpowiedź 2 i 4 poprawne.</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 14 EBM -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="stats">
+<div class="sh"><span class="sn t">14</span><span class="st">EBM i statystyka medyczna</span></div>
+<div class="sb">
+
+<h3>Podstawowe miary efektu terapeutycznego (2025 Q24)</h3>
+<div class="tw"><table>
+<tr><th>Miara</th><th>Wzór</th><th>Interpretacja</th></tr>
+<tr><td><strong>ARR</strong> (bezwzględna redukcja ryzyka)</td><td>Ryzyko_kontrola − Ryzyko_lek</td><td>8% − 5% = <strong>3%</strong></td></tr>
+<tr><td><strong>RR</strong> (ryzyko względne)</td><td>Ryzyko_lek / Ryzyko_kontrola</td><td>5%/8% = <strong>0,625</strong> (NIE 1,6!)</td></tr>
+<tr><td><strong>RRR</strong> (względna redukcja ryzyka)</td><td>(RK−RL)/RK</td><td>3%/8% = <strong>37,5%</strong></td></tr>
+<tr><td><strong>NNT</strong></td><td>1/ARR</td><td>1/0,03 = <strong>33</strong> (NIE 333!)</td></tr>
+<tr><td><strong>HR</strong> (hazard ratio)</td><td>-</td><td>HR=0,7 → ryzyko zdarzenia w grupie leku jest o 30% mniejsze ✓</td></tr>
+<tr><td><strong>I²</strong> (heterogenność meta-analizy)</td><td>-</td><td>I²=15% = NISKA zmienność (NIE wysoka!). &gt;75% = wysoka heterogenność.</td></tr>
+<tr><td><strong>NNT=1</strong></td><td>-</td><td>Każdy pacjent odnosi korzyść ✓</td></tr>
+</table></div>
+
+<div class="qcard">
+<div class="qhead"><span class="qnum">2025 Q24</span><div class="qtext">Które stwierdzenia są prawidłowe?</div></div>
+<div class="qbody">
+<div class="opt correct"><span class="num">1</span> HR=0,7 oznacza ryzyko o 30% mniejsze w grupie leku ✓</div>
+<div class="opt wrong"><span class="num">2</span> I²=15% = wysoka zmienność – NIE! 15% = niska heterogenność</div>
+<div class="opt correct"><span class="num">3</span> NNT=1 = każdy pacjent odnosi korzyść ✓</div>
+<div class="opt correct"><span class="num">4</span> AAR=10% = ryzyko bez leczenia 20%, z leczeniem 10% ✓ (20−10=10% = ARR)</div>
+<div class="expl"><strong>Klucz: a (1,3,4)</strong></div>
+</div>
+</div>
+
+<h3>Typy zaślepienia w badaniach klinicznych</h3>
+<div class="tw"><table>
+<tr><th>Typ</th><th>Definicja</th></tr>
+<tr><td>Triple blind (potrójne)</td><td>Zaślepienie: uczestnicy + badacze + osoby analizujące wyniki</td></tr>
+<tr><td>PROBE (prospective randomized open, blinded endpoint)</td><td>Otwarte leczenie, ale TYLKO ocena skuteczności zaślepiona (osoby analizujące wyniki)</td></tr>
+<tr><td>Dummy (maskowane)</td><td>Różne drogi podania lub częstości → technika zaślepiania przez przygotowanie leków</td></tr>
+<tr><td>Pragmatyczne</td><td>Warunki identyczne z codzienną praktyką; niski stopień sztucznych interwencji</td></tr>
+</table></div>
+
+<h3>Leki w ciąży – co odstawić? (2025 Q23)</h3>
+<div class="tw"><table>
+<tr><th>Lek</th><th>Ryzyko</th><th>Decyzja</th></tr>
+<tr><td><strong>Izotretynoina</strong></td><td>Silna teratogenność (wady OUN, serca, twarzoczaszki)</td><td><strong>ODSTAWIĆ → bezwzględnie</strong></td></tr>
+<tr><td>Labetalol</td><td>Beta-bloker – stosowany w NT w ciąży; nieadekwatna tachykardia ≠ wskazanie do BB</td><td>Ocenić</td></tr>
+<tr><td><strong>Węglan litu</strong></td><td>Ebstein anomaly (wada trójdzielna); neonatal Li toxicity</td><td><strong>ODSTAWIĆ/ZAMIENIĆ</strong></td></tr>
+<tr><td>L-tyroksyna</td><td>Bezpieczna, niedoczynność tarczycy w ciąży wymaga leczenia</td><td>Kontynuować (zwiększyć dawkę)</td></tr>
+</table></div>
+<div class="pract">Klucz Q23 = b (1,3). Izotretynoina (teratogen klasy X!) i węglan litu do odstawienia. Labetalol – stosuje się w NT w ciąży. L-tyroksyna – konieczna w ciąży!</div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- 15 KLUCZ 2025 -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="exam2025">
+<div class="sh"><span class="sn r">15</span><span class="st">PEŁNY KLUCZ ODPOWIEDZI – Egzamin I termin 2025</span></div>
+<div class="sb">
+
+<div class="keycard">
+<div class="keycard-title">Legenda klucza: a=1,3,4 · b=1,3 · c=2,4 · d=4 · e=wszystkie (1,2,3,4)</div>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Odpowiedź</th><th>Prawidłowe</th><th>Temat</th></tr>
+<tr><td>1</td><td><strong>a</strong></td><td>1,3,4</td><td>HFrEF – modyfikacja leczenia (dapagliflozyna, redukcja ACEi, zwiększenie BB)</td></tr>
+<tr><td>2</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Niebezpieczne kombinacje (betaksolol+diltiazem, apiksaban+ryfampicyna, ramipryl+TMP, telmisartan+deksketoprofen)</td></tr>
+<tr><td>3</td><td><strong>a</strong></td><td>1,3,4</td><td>SGLT-2 korzyści: DM2+CKD, HFpEF bez DM, CKD bez DM (NIE DM1)</td></tr>
+<tr><td>4</td><td><strong>e</strong></td><td>1,2,3,4</td><td>ŻChZZ – zasady antykoagulacji (3 mies. min, APS = AWK bezterminowo)</td></tr>
+<tr><td>5</td><td><strong>a</strong></td><td>1,3,4</td><td>ZP d.1: apiksaban, dalteparyna, rywaroksaban (NIE dabigatran – wymaga heparyny)</td></tr>
+<tr><td>6</td><td><strong>b</strong></td><td>1,3</td><td>Astma: ICS w stopniu 3-5 + MART (NIE SABA monoterapia, NIE nigdy GKSo)</td></tr>
+<tr><td>7</td><td><strong>d</strong></td><td>4</td><td>MART: tylko beklometazon+formoterol (NIE salmeterol, NIE aklidynium, NIE indakaterol)</td></tr>
+<tr><td>8</td><td><strong>d</strong></td><td>4</td><td>POChP gr.E + LAMA → dołącz LABA (wilanterol); eos &lt;300 → bez ICS</td></tr>
+<tr><td>9</td><td><strong>b</strong></td><td>1,3</td><td>POChP interwencje ratujące życie: LTOT + NIV w hiperkapnii</td></tr>
+<tr><td>10</td><td><strong>e</strong></td><td>1,2,3,4</td><td>IPP ponadstandardowe: eradykacja, test GERD, krwawienie GI, GERD pozaprzełykowe</td></tr>
+<tr><td>11</td><td><strong>a</strong></td><td>1,3,4</td><td>Ból nowotworowy korzeniowy: oksykodon, duloksetyna, zikonotyd (NIE suzetrygina)</td></tr>
+<tr><td>12</td><td><strong>a</strong></td><td>1,3,4</td><td>PK/PD antybiotyki: wankomycyna TDM, amikacyna EID, meropenem 3h wlew</td></tr>
+<tr><td>13</td><td><strong>c</strong></td><td>2,4</td><td>Miareczkowanie morfiny w bólu przewlekłym</td></tr>
+<tr><td>14</td><td><strong>b</strong></td><td>1,3</td><td>GERD: empirycznie IPP + weryfikuj sposób przyjmowania (NIE zawsze 2×/d przy bólu klatki)</td></tr>
+<tr><td>15</td><td><strong>e</strong></td><td>2,4</td><td>Profilaktyka farmakologiczna: amoksycylina w bakteriurii ciężarnej, oseltamiwir dla starszego z POChP</td></tr>
+<tr><td>16</td><td><strong>a</strong></td><td>1,3,4</td><td>Zatrucie Thiocodin: nalokson i.v., tlenoterapia, bronchodilatacja (NIE płukanie po 1h)</td></tr>
+<tr><td>17</td><td><strong>a</strong></td><td>1,3,4</td><td>Ryzyko choroby wrzodowej przy NLPZ: ASA+NS, SNRI+palenie, GKS+palenie, przebyty wrzód+alkohol</td></tr>
+<tr><td>18</td><td><strong>c</strong></td><td>2,4</td><td>Miareczkowanie opioidów w bólu przewlekłym</td></tr>
+<tr><td>19</td><td><strong>c</strong></td><td>2,4</td><td>Okna czasowe: STEMI→120min, ZP wys.ryzyko→niezwłocznie (NIE 6,5h dla udaru, NIE 72h dla AF)</td></tr>
+<tr><td>20</td><td><strong>c</strong></td><td>2,4</td><td>NZK hipotermia: brak ogrzewania = nieskuteczna resuscytacja; przy 30-35°C dwukrotne odstępy</td></tr>
+<tr><td>21</td><td><strong>a</strong></td><td>1,3,4</td><td>Majaczenie alkoholowe: długodziałające BZD + trzeźwy pacjent + szybkie nasycanie (NIE nalokson)</td></tr>
+<tr><td>22</td><td><strong>a</strong></td><td>1,3,4</td><td>Obrzęk płuc + RR&lt;85: morfina, furosemid, dobutamina+adrenalina</td></tr>
+<tr><td>23</td><td><strong>b</strong></td><td>1,3</td><td>Planowanie ciąży: odstawić izotretynoinę i lit (NIE labetalol, NIE L-tyroksyna)</td></tr>
+<tr><td>24</td><td><strong>a</strong></td><td>1,3,4</td><td>EBM: HR=0,7→30% mniej, NNT=1→każdy korzyść, AAR=10%→ryzyko 20→10% (NIE I²=15%=wysoka)</td></tr>
+<tr><td>25</td><td><strong>b</strong></td><td>1,3</td><td>ICH GCP: ochrona praw uczestników + wiarygodność danych (NIE koszty, NIE szybkie zatwierdzanie)</td></tr>
+<tr><td>26</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Badania kliniczne w Polsce: CTIS od 31.01.2025, KB+URPL, migracja badań, odpowiedzialność badacza+sponsora</td></tr>
+<tr><td>27</td><td><strong>a</strong></td><td>1,3,4</td><td>Placebo: uzasadnione gdy nie szkodzi + uczestnik musi wiedzieć + każda faza jeśli etyczne (NIE tylko gdy brak terapii)</td></tr>
+<tr><td>28</td><td><strong>a</strong></td><td>1,3,4</td><td>Obowiązki badacza: zgodność z protokołem, zgłaszanie SAE, CRF (NIE marketing)</td></tr>
+<tr><td>29</td><td><strong>d</strong></td><td>4</td><td>Deklaracja Helsińska 2024: przejrzystość i zaangażowanie społeczności (NIE wyłącznie dla lekarzy, NIE tylko WMA)</td></tr>
+<tr><td>30</td><td><strong>a</strong></td><td>1,3,4</td><td>Faza IV: rzadkie NDL, długoterminowe bezpieczeństwo, porównania z innymi lekami (NIE obowiązkowe dla onkologii)</td></tr>
+<tr><td>31</td><td><strong>d</strong></td><td>4</td><td>Off-label macytentan (wytyczne IIbB): powołać się na wytyczne + zgoda pacjenta (NIE KB, NIE KW)</td></tr>
+<tr><td>32</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Eksperyment leczniczy (sekukinumab bez wytycznych): zgoda pacjenta + KB + KW + OC szpitala</td></tr>
+<tr><td>33</td><td><strong>c</strong></td><td>2,4</td><td>DCP: RMS ocenia dokumentację + DCP pozwala na rejestrację jednocześnie w kilku krajach</td></tr>
+<tr><td>34</td><td><strong>d</strong></td><td>4</td><td>Eksperyment leczniczy w szpitalu publicznym: rodzina może dochodzić od OC placówki</td></tr>
+<tr><td>35</td><td><strong>b</strong></td><td>1,3</td><td>Fenytoina + klarytromycyna: toksyczność (kinetyka nieliniowa) + interakcja CYP (nie monitorowanie stężeń nie potrzebne)</td></tr>
+<tr><td>36</td><td><strong>d</strong></td><td>4</td><td>96-letnia wyniszczona: dawkowanie wg schematów pediatrycznych (BMI=15)</td></tr>
+<tr><td>37</td><td><strong>b</strong></td><td>1,3</td><td>Pip/taz u przewodnionego: Vd rośnie + konieczne może być zwiększenie dawek (NIE wydłużanie odstępów)</td></tr>
+<tr><td>38</td><td><strong>c</strong></td><td>2,4</td><td>Propofol u otyłego: ABW dla lipofilnych otyłych + wydłużone działanie (kumulacja w tk. tłuszczowej)</td></tr>
+<tr><td>39</td><td><strong>b</strong></td><td>1,3</td><td>Ustalenie dawki: biodostępność + objętość dystrybucji + klirens (stężenie w SS to wynik, nie parametr)</td></tr>
+<tr><td>40</td><td><strong>c</strong></td><td>2,4</td><td>Sertralina + SIADH + hiponatremia: zgłosić do podmiotu odpowiedzialnego I/LUB do URPL</td></tr>
+<tr><td>41</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Seria incydentów z SF6: zabezpiecz gaz + zgłoś ordynator + wytwórca + URPL (incydent z WM)</td></tr>
+<tr><td>42</td><td><strong>c</strong></td><td>2,4</td><td>NOP: gabinet.gov.pl tak. Zgon po sekcji = poza oknem NOP. Pacjentka może sama zgłosić do URPL.</td></tr>
+<tr><td>43</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Do WIF: wada jakościowa leku (zła etykieta, brak igły). Do URPL: wyroby medyczne (pompa), brak efektu (NDL)</td></tr>
+<tr><td>44</td><td><strong>d</strong></td><td>4</td><td>Obowiązki raportowania: wszystkie NOP (nie tylko ciężkie/nowe NDL)</td></tr>
+<tr><td>45</td><td><strong>a</strong></td><td>1,3,4</td><td>Stabilna dławica + NT: statyna + ACEI + nitrogliceryna spray (NIE klopidogrel, wystarczy ASA)</td></tr>
+<tr><td>46</td><td><strong>c</strong></td><td>2,4</td><td>73-letni DM+CKD+2×PCI: obwód pasa &lt;94 + HbA1c &lt;7% (LDL cel &lt;55 mg/dl, nie 70)</td></tr>
+<tr><td>47</td><td><strong>b</strong></td><td>1,3</td><td>BB w NT wg ESC 2024: przy AF i ciąży (labetalol) – NIE DM, NIE HFpEF</td></tr>
+<tr><td>48</td><td><strong>e</strong></td><td>1,2,3,4</td><td>Czynniki ryzyka zgonu s-n: kokaina, snusy (kontrowersja!), marihuana, mefedron</td></tr>
+<tr><td>49</td><td><strong>c</strong></td><td>2,4</td><td>Terapia skojarzona p/zakrz+p/płytkowa: ASA+rywaroksaban 2×2,5 (COMPASS) + klopidogrel+rywaroksaban 2×2,5 po PCI</td></tr>
+<tr><td>50</td><td><strong>a</strong></td><td>1,3,4</td><td>Prasugrel contraindications: NSTEMI bez anatomii tętnicy, przebyty udar/TIA, kwalifikacja do CABG (NIE DM)</td></tr>
+</table></div>
+</div>
+
+<h3>Zadanie praktyczne 1 – Komentarz do modyfikacji farmakoterapii</h3>
+<div class="pract">Stabilna dławica + NT + DM2 + NS: włącz statynę (zawsze!), zredukuj ASA do 75-100mg, włącz empagliflozynę (redukcja ryzyka s-n w DM2), odstaw gliklazyd (nie optymalna terapia DM2 przy NS), zamień celekoksyb na paracetamol (NLPZ wzmacnia NS i ↑ryzyko s-n), odstaw nicergolinę (brak dowodów skuteczności). Zalecenia pozafarmakologiczne: szczepienia, aktywność fizyczna, dieta DASH, zaprzestanie palenia.</div>
+
+<h3>Zadanie praktyczne 2 – Wstrząs anafilaktyczny po piperacylinie</h3>
+<div class="pract">45-letnia kobieta, BMI=32, zapalenie płuc + antybiogram → pip/taz → wstrząs anafilaktyczny (pokrzywka, obrzęk naczynioruchowy, stridor, spadek BP, skurcz oskrzeli). LECZENIE: 1) Adrenalina i.m., 2) Prednizolon i.v., 3) Klemastyna i.v., 4) Krystaloid i.v., 5) Tlen maska z rezerwuarem, 6) Salbutamol nebulizacja. + WSTRZYMANIE PIPERACYLINY + WPIS O NADWRAŻLIWOŚCI NA PENICYLINY + KONTYNUACJA LECZENIA ZP innym antybiotykiem (np. ceftriakson jeśli brak krzyżowej lub lewofloksacyna).</div>
+
+<h3>Zadanie praktyczne 3 – CAP, CRB-65=0, Leczenie ambulatoryjne</h3>
+<div class="tw"><table>
+<tr><th>Wariant</th><th>Schemat</th></tr>
+<tr><td>Wariant 1</td><td>Amoksycylina 3g/d p.o. × 7 dni (CRB-65=0 → ambulatoryjnie)</td></tr>
+<tr><td>Wariant 2 (nadwrażl. na beta-laktamy)</td><td>Lewofloksacyna 500mg/d × 7 dni</td></tr>
+<tr><td>Wariant 3 (hospitalizacja wg CRB-65)</td><td>Ceftriakson i.v. + klarytromycyna × 7 dni</td></tr>
+</table></div>
+
+</div>
+</div>
+
+<div class="footer">
+  Megaskrypt Farmakologii Klinicznej WUM · Na podstawie: Bazy 2024, Egzaminów 2019-2025 · Wytycznych ESC/GOLD/GINA/ASH<br>
+  Materiał edukacyjny – weryfikuj z aktualnymi wytycznymi przed egzaminem
+</div>
+</div>
+</body>
+</html>
